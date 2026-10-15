@@ -128,7 +128,7 @@ const ORBIT_RADIUS_FACTOR = 1.04;
  * the logo as suspended inside the sphere. Dark mode stays higher because the
  * near-black background already eats into the mark's contrast.
  */
-const CORE_OPACITY = { light: 0.55, dark: 0.7 };
+const CORE_OPACITY = { light: 0.85, dark: 0.92 };
 
 /** Per-frame rotation basis — trig hoisted out of the ~900-point inner loops. */
 type FrameRotation = {
@@ -217,7 +217,7 @@ export const AnimatedSphere: React.FC = () => {
     // Cached CSS size — avoids a forced layout read on every animation frame.
     let width = 0;
     let height = 0;
-    let coreSize = 120;
+    let coreSize = 240;
     let badgeSize = 44;
 
     const resize = () => {
@@ -234,7 +234,7 @@ export const AnimatedSphere: React.FC = () => {
       // so every badge resizes without touching their inline styles per frame.
       const span = Math.min(width, height);
       badgeSize = Math.round(Math.min(50, Math.max(24, span * 0.066)));
-      coreSize = Math.round(Math.min(172, Math.max(76, span * 0.24)));
+      coreSize = Math.round(Math.min(320, Math.max(160, span * 0.42)));
       root.style.setProperty("--sphere-badge", `${badgeSize}px`);
       root.style.setProperty("--sphere-core", `${coreSize}px`);
     };
@@ -251,7 +251,7 @@ export const AnimatedSphere: React.FC = () => {
       const rot = rotationAt(time);
       const orbitRadius = radius * ORBIT_RADIUS_FACTOR;
       // Orbiting badges must never cover the centre plate.
-      const keepOut = coreSize * 0.5 + badgeSize * 0.75;
+      const keepOut = coreSize * 0.52 + badgeSize * 0.5;
 
       for (let i = 0; i < layout.length; i += 1) {
         const el = badgeRefs.current[i];
@@ -302,7 +302,7 @@ export const AnimatedSphere: React.FC = () => {
 
     const drawCore = (cx: number, cy: number) => {
       if (!coreImg) return;
-      const box = coreSize * 0.8;
+      const box = coreSize;
       const ratio = coreImg.naturalWidth / coreImg.naturalHeight || 1;
       const w = ratio >= 1 ? box : box * ratio;
       const h = ratio >= 1 ? box / ratio : box;
@@ -314,7 +314,7 @@ export const AnimatedSphere: React.FC = () => {
       ctx.shadowColor = darkRef.current
         ? "rgba(56, 189, 248, 0.55)"
         : "rgba(2, 32, 71, 0.16)";
-      ctx.shadowBlur = box * 0.22;
+      ctx.shadowBlur = box * 0.16;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(coreImg, cx - w / 2, cy - h / 2, w, h);
       ctx.restore();
@@ -419,7 +419,7 @@ export const AnimatedSphere: React.FC = () => {
   return (
     <div
       ref={rootRef}
-      className="relative isolate h-full w-full [--sphere-badge:44px] [--sphere-core:120px]"
+      className="relative isolate h-full w-full [--sphere-badge:44px] [--sphere-core:260px]"
       role="img"
       aria-label="Rotating sphere of CoreEnact and Microsoft 365, Dynamics and Power Platform services orbiting the Dynamics 365 Business Central logo at its centre"
     >
@@ -433,7 +433,7 @@ export const AnimatedSphere: React.FC = () => {
           style={coreGlowStyle}
         >
           <div className="grid h-[var(--sphere-core)] w-[var(--sphere-core)] place-items-center">
-            <BusinessCentralIcon className="h-[80%] w-[80%]" />
+            <BusinessCentralIcon className="h-[96%] w-[96%]" />
           </div>
         </div>
       )}

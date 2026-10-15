@@ -342,28 +342,43 @@ export const PowerPlatformIcon: React.FC<{ className?: string }> = ({ className 
   </svg>
 );
 
-export const BusinessCentralIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
-  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Dynamics 365 Business Central" role="img">
-    <defs>
-      <linearGradient id="bcGrad1" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#00A4EF" />
-        <stop offset="100%" stopColor="#0078D4" />
-      </linearGradient>
-      <linearGradient id="bcGrad2" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#0078D4" />
-        <stop offset="100%" stopColor="#004E8C" />
-      </linearGradient>
-      <linearGradient id="bcTeal" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#00B7C3" />
-        <stop offset="100%" stopColor="#0078D4" />
-      </linearGradient>
-    </defs>
-    <path d="M4 8l12-5 12 5-12 5z" fill="url(#bcTeal)" />
-    <path d="M4 8v16l12 5V13z" fill="url(#bcGrad1)" />
-    <path d="M28 8v16l-12 5V13z" fill="url(#bcGrad2)" opacity="0.9" />
-    <circle cx="16" cy="13" r="2.5" fill="#fff" opacity="0.9" />
-  </svg>
-);
+export const BusinessCentralIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => {
+  const [imgError, setImgError] = React.useState(false);
+
+  if (!imgError) {
+    return (
+      <img
+        src="/logos/dynamics-365-business-central.png"
+        alt="Microsoft Dynamics 365 Business Central"
+        className={`${className} object-contain inline-block shrink-0`}
+        onError={() => setImgError(true)}
+      />
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Dynamics 365 Business Central" role="img">
+      <defs>
+        <linearGradient id="bcGrad1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#00A4EF" />
+          <stop offset="100%" stopColor="#0078D4" />
+        </linearGradient>
+        <linearGradient id="bcGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#0078D4" />
+          <stop offset="100%" stopColor="#004E8C" />
+        </linearGradient>
+        <linearGradient id="bcTeal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#00B7C3" />
+          <stop offset="100%" stopColor="#0078D4" />
+        </linearGradient>
+      </defs>
+      <path d="M4 8l12-5 12 5-12 5z" fill="url(#bcTeal)" />
+      <path d="M4 8v16l12 5V13z" fill="url(#bcGrad1)" />
+      <path d="M28 8v16l-12 5V13z" fill="url(#bcGrad2)" opacity="0.9" />
+      <circle cx="16" cy="13" r="2.5" fill="#fff" opacity="0.9" />
+    </svg>
+  );
+};
 
 export const DataverseIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
   <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Dataverse" role="img">
@@ -418,7 +433,7 @@ export const MicrosoftAppBadge: React.FC<{
   const badgeMap = {
     "business-central": {
       name: "Dynamics 365 Business Central",
-      icon: <BusinessCentralIcon className={size === "sm" ? "w-3.5 h-3.5" : "w-4 h-4"} />,
+      icon: <BusinessCentralIcon className={size === "sm" ? "w-4 h-4" : "w-5 h-5"} />,
       bg: "bg-blue-50/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 border-blue-200 dark:border-blue-800",
     },
     copilot: {
