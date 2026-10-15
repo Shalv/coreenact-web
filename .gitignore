@@ -1,0 +1,12 @@
+node_modules
+
+# Employee data — must never be committed to this public repo
+/Employees_Master_List_*.csv
+
+# Loose brand-asset downloads kept at the repo root. The processed, trimmed
+# copies live in public/logos/, so these are only ever working files.
+/*.zip
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp

@@ -197,6 +197,151 @@ export const EntraIcon: React.FC<{ className?: string }> = ({ className = "w-5 h
   </svg>
 );
 
+/* ------------------------------------------------------------------ */
+/*  Microsoft 365 collaboration marks                                  */
+/*  Simplified brand recreations (same approach as the marks above):   */
+/*  official geometry approximated, colours taken from the published   */
+/*  product palettes. Drop licensed SVGs into public/logos/ to upgrade.*/
+/* ------------------------------------------------------------------ */
+
+export const OneDriveIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft OneDrive" role="img">
+    <defs>
+      <linearGradient id="oneDriveDeep" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#0364B8" />
+        <stop offset="100%" stopColor="#0078D4" />
+      </linearGradient>
+      <linearGradient id="oneDriveLight" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#50B0F0" />
+        <stop offset="100%" stopColor="#2886DD" />
+      </linearGradient>
+    </defs>
+    <circle cx="20" cy="14.5" r="9" fill="url(#oneDriveDeep)" />
+    <circle cx="11.5" cy="17.5" r="6.5" fill="url(#oneDriveLight)" />
+    <rect x="5" y="18" width="24" height="6.5" rx="3.25" fill="url(#oneDriveDeep)" />
+  </svg>
+);
+
+export const SharePointIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft SharePoint" role="img">
+    <defs>
+      <linearGradient id="sharePointTeal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#038387" />
+        <stop offset="100%" stopColor="#008272" />
+      </linearGradient>
+    </defs>
+    <circle cx="24" cy="8.5" r="4.5" fill="#6BE4CB" />
+    <circle cx="14.5" cy="18" r="11" fill="url(#sharePointTeal)" />
+    <path
+      d="M19.4 13.2c-1.1-1.3-2.8-2-4.6-2-2.7 0-4.6 1.4-4.6 3.4 0 3.1 6.9 2.2 6.9 5.4 0 1.5-1.5 2.5-3.6 2.5-2 0-3.6-.8-4.5-2.1"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+export const VivaIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Viva" role="img">
+    <defs>
+      <linearGradient id="vivaViolet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#B053D8" />
+        <stop offset="100%" stopColor="#742774" />
+      </linearGradient>
+      <linearGradient id="vivaMagenta" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#E3008C" />
+        <stop offset="100%" stopColor="#B053D8" />
+      </linearGradient>
+    </defs>
+    <path d="M3 6h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 5z" fill="url(#vivaViolet)" />
+    <path d="M14 13h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-6 5v-5a3 3 0 0 1-3-3z" fill="url(#vivaMagenta)" opacity="0.9" />
+  </svg>
+);
+
+export const LoopIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Loop" role="img">
+    <defs>
+      <linearGradient id="loopBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#0078D4" />
+        <stop offset="100%" stopColor="#50E6FF" />
+      </linearGradient>
+      <linearGradient id="loopViolet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#8764B8" />
+        <stop offset="100%" stopColor="#B053D8" />
+      </linearGradient>
+      <linearGradient id="loopMagenta" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#E3008C" />
+        <stop offset="100%" stopColor="#FCB6D9" />
+      </linearGradient>
+    </defs>
+    <circle cx="16" cy="8.5" r="6" fill="none" stroke="url(#loopBlue)" strokeWidth="3" />
+    <circle cx="8" cy="21" r="6" fill="none" stroke="url(#loopViolet)" strokeWidth="3" />
+    <circle cx="24" cy="21" r="6" fill="none" stroke="url(#loopMagenta)" strokeWidth="3" />
+  </svg>
+);
+
+/**
+ * Fallback-only marks. The sphere prefers the licensed files in public/logos/;
+ * these render if an asset request fails, so a badge is never left empty.
+ */
+export const SqlServerIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft SQL Server" role="img">
+    <defs>
+      <linearGradient id="sqlBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="#9FB6C1" />
+        <stop offset="45%" stopColor="#DCE9EF" />
+        <stop offset="100%" stopColor="#8FA9B6" />
+      </linearGradient>
+    </defs>
+    <ellipse cx="16" cy="7" rx="11" ry="4" fill="#C9DDE4" />
+    <path d="M5 7v18c0 2.2 4.9 4 11 4s11-1.8 11-4V7z" fill="url(#sqlBody)" />
+    <ellipse cx="16" cy="25" rx="11" ry="4" fill="#2F5D70" opacity="0.35" />
+    <path d="M5 13c0 2.2 4.9 4 11 4s11-1.8 11-4" fill="none" stroke="#8FA9B6" strokeWidth="1.4" />
+  </svg>
+);
+
+export const VisualStudioIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Visual Studio" role="img">
+    <defs>
+      <linearGradient id="vsRibbon" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#8764B8" />
+        <stop offset="100%" stopColor="#5C2D91" />
+      </linearGradient>
+    </defs>
+    <path d="M4 6l12 10L4 26z" fill="url(#vsRibbon)" />
+    <path d="M4 6l12 10 12-8v16l-12-8L4 26z" fill="url(#vsRibbon)" opacity="0.75" />
+  </svg>
+);
+
+/** Fallback for the Power Platform badge; the real mark is a brandlogos WebP. */
+export const PowerPlatformIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
+  <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Power Platform" role="img">
+    <defs>
+      <linearGradient id="ppRibbon" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stopColor="#57D36A" />
+        <stop offset="52%" stopColor="#0E978F" />
+        <stop offset="100%" stopColor="#0B4C8C" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M8 7h12a6 6 0 0 1 0 12h-8"
+      fill="none"
+      stroke="url(#ppRibbon)"
+      strokeWidth="6"
+      strokeLinecap="round"
+    />
+    <path
+      d="M18 19 9 28"
+      fill="none"
+      stroke="url(#ppRibbon)"
+      strokeWidth="6"
+      strokeLinecap="round"
+      opacity="0.82"
+    />
+  </svg>
+);
+
 export const BusinessCentralIcon: React.FC<{ className?: string }> = ({ className = "w-5 h-5" }) => (
   <svg viewBox="0 0 32 32" className={className} aria-label="Microsoft Dynamics 365 Business Central" role="img">
     <defs>
@@ -362,11 +507,14 @@ export const MicrosoftGenericIcon: React.FC<{ className?: string }> = ({ classNa
 
 const ICON_MAP: Array<{ match: RegExp; Icon: React.FC<{ className?: string }> }> = [
   { match: /business central/i, Icon: BusinessCentralIcon },
+  { match: /sql server/i, Icon: SqlServerIcon },
+  { match: /visual studio/i, Icon: VisualStudioIcon },
   { match: /azure|synapse|onelake|purview|defender/i, Icon: AzureIcon },
   { match: /entra/i, Icon: EntraIcon },
   { match: /power\s*bi/i, Icon: PowerBIIcon },
   { match: /fabric/i, Icon: FabricIcon },
   { match: /power\s*automate/i, Icon: PowerAutomateIcon },
+  { match: /power\s*platform/i, Icon: PowerPlatformIcon },
   { match: /power\s*apps|power\s*pages/i, Icon: PowerAppsIcon },
   { match: /dataverse/i, Icon: DataverseIcon },
   { match: /copilot\s*studio/i, Icon: CopilotStudioIcon },

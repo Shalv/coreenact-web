@@ -121,8 +121,10 @@ export const Hero: React.FC<HeroProps> = () => {
     <>
     <section id="hero" className="relative isolate flex min-h-screen flex-col justify-center pt-32 sm:pt-36 lg:pt-40 pb-20 bg-white dark:bg-[#0b0f19] border-b border-slate-200/80 dark:border-slate-800/80 text-left overflow-hidden">
 
-      {/* Animated ASCII sphere background (ported from Optimus reference) */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-[420px] sm:w-[520px] sm:h-[520px] lg:w-[760px] lg:h-[760px] opacity-70 dark:opacity-60 pointer-events-none -z-10 [-webkit-mask-image:radial-gradient(circle_at_center,black_35%,transparent_72%)] [mask-image:radial-gradient(circle_at_center,black_35%,transparent_72%)]">
+      {/* Animated ASCII sphere background with orbiting Microsoft service icons.
+          Glyph fade-mask and opacity now live inside AnimatedSphere, so the
+          central logo and icon badges stay crisp and fully opaque. */}
+      <div className="pointer-events-none absolute right-0 top-1/2 h-[420px] w-[420px] -z-10 -translate-y-1/2 sm:h-[520px] sm:w-[520px] lg:h-[760px] lg:w-[760px]">
         <AnimatedSphere />
       </div>
 
