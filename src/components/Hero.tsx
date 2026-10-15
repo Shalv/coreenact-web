@@ -120,14 +120,6 @@ export const Hero: React.FC<HeroProps> = () => {
   return (
     <>
     <section id="hero" className="relative isolate flex min-h-screen flex-col justify-center pt-32 sm:pt-36 lg:pt-40 pb-20 bg-white dark:bg-[#0b0f19] border-b border-slate-200/80 dark:border-slate-800/80 text-left overflow-hidden">
-      {/* Crisp subtle architectural grid */}
-      <div
-        className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04] pointer-events-none -z-10"
-        style={{
-          backgroundImage: `linear-gradient(to right, #005a9e 1px, transparent 1px), linear-gradient(to bottom, #005a9e 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
-        }}
-      />
 
       {/* Animated ASCII sphere background (ported from Optimus reference) */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-[420px] sm:w-[520px] sm:h-[520px] lg:w-[760px] lg:h-[760px] opacity-70 dark:opacity-60 pointer-events-none -z-10 [-webkit-mask-image:radial-gradient(circle_at_center,black_35%,transparent_72%)] [mask-image:radial-gradient(circle_at_center,black_35%,transparent_72%)]">

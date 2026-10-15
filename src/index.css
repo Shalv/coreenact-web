@@ -175,7 +175,7 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 
 @media (width >= 40rem) {
   .sm\:pt-36 {
-    padding-top: calc(var(--spacing) * 52);
+    padding-top: calc(var(--spacing) * 38);
   }
 }
 

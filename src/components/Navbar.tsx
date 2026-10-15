@@ -123,16 +123,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="h-8 sm:h-9 xl:h-10 w-auto object-contain shrink-0"
               />
             </div>
-            {/* Microsoft Partner Badge */}
-            <div className="hidden xl:flex items-center gap-1.5 border-l border-slate-200 dark:border-slate-800 pl-2.5 shrink-0">
-              <MicrosoftLogo className="w-4 h-4 shrink-0" />
-              <div className="flex flex-col text-left leading-tight">
-                <span className="text-[10px] font-extrabold tracking-wider text-blue-700 dark:text-sky-400 uppercase font-mono whitespace-nowrap">
-                  Microsoft Solutions Partner
-                </span>
-                <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap">
-                  Dynamics 365
-                </span>
+            {/* Official Attached Microsoft Solutions Partner Logo */}
+            <div className="hidden sm:flex lg:hidden xl:flex items-center border-l border-slate-200 dark:border-slate-800 pl-2.5 sm:pl-3 shrink-0">
+              <div className="flex items-center dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-lg dark:shadow-2xs">
+                <img
+                  src="/Microsoft-Solutions-Partner.png"
+                  alt="Microsoft Solutions Partner"
+                  className="h-6 sm:h-7 xl:h-8 w-auto object-contain shrink-0"
+                />
               </div>
             </div>
           </div>
@@ -233,8 +231,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </a>
               </div>
 
-              <div className="text-[11px] text-slate-500 text-center pt-1">
-                Offices: Haryana, India • Mississauga, Canada
+              <div className="pt-2 flex flex-col items-center justify-center gap-1.5 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-lg">
+                  <img
+                    src="/Microsoft-Solutions-Partner.png"
+                    alt="Microsoft Solutions Partner"
+                    className="h-6 w-auto object-contain"
+                  />
+                </div>
+                <div className="text-[11px] text-slate-500 text-center">
+                  Offices: Haryana, India • Mississauga, Canada
+                </div>
               </div>
             </div>
           </motion.div>
