@@ -19,8 +19,7 @@ import { AddonsListCard } from "./components/AddonsListCard";
 import { AddonDetailModal } from "./components/AddonDetailModal";
 import { AddonsDrawer } from "./components/AddonsDrawer";
 import { AddonItem } from "./data/addonsData";
-import { GeminiChatbot, ChatRole } from "./components/GeminiChatbot";
-import { ChatLauncherButton } from "./components/ChatLauncherButton";
+import { ChatWidget } from "./components/ChatWidget";
 import { PageType } from "./types";
 import {
   ArrowLeft,
@@ -46,7 +45,6 @@ export default function App() {
   const [historyStack, setHistoryStack] = useState<PageType[]>(["home"]);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [chatInitialRole, setChatInitialRole] = useState<ChatRole>("consultant");
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
 
   useEffect(() => {
@@ -264,7 +262,6 @@ export default function App() {
         onNavigate={handleNavigate}
         onSelectAddon={handleSelectAddon}
         onOpenChat={() => {
-          setChatInitialRole("consultant");
           setIsChatOpen(true);
         }}
       />
@@ -653,8 +650,7 @@ export default function App() {
           <div className="pt-4">
             <AiAgentsPage
               onOpenContact={handleOpenContact}
-              onOpenChat={(role) => {
-                setChatInitialRole(role || "ai_specialist");
+              onOpenChat={() => {
                 setIsChatOpen(true);
               }}
             />
@@ -748,23 +744,14 @@ export default function App() {
         </button>
       </div>
 
-      {/* Floating Gemini Copilot Launcher */}
-      <ChatLauncherButton
+      {/* Attached Copilot Studio Site Chat Agent */}
+      <ChatWidget
         isOpen={isChatOpen}
-        onClick={() => {
-          setChatInitialRole("consultant");
-          setIsChatOpen(true);
-        }}
-      />
-
-      {/* Multi-Turn Gemini Enterprise Chatbot */}
-      <GeminiChatbot
-        isOpen={isChatOpen}
+        onOpen={() => setIsChatOpen(true)}
         onClose={() => setIsChatOpen(false)}
-        initialRole={chatInitialRole}
-        onOpenContactWithSpec={(specText) => {
-          handleOpenContact(specText);
-        }}
+        agentName="Coreenact Copilot"
+        logoUrl="/copilot-agent-logo.webp"
+        onOpenContact={handleOpenContact}
       />
 
       {/* Add-on Detailed Modal */}

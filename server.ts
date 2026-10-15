@@ -275,6 +275,211 @@ app.get("/api/email-status", (_req, res) => {
   });
 });
 
+// In-Memory Leads Store for Copilot Studio Site Agent
+interface ServerLeadRecord {
+  id: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  interest: string;
+  timeframe?: string;
+  notes?: string;
+  source: string;
+  score: number;
+  stage: "new" | "qualified" | "contacted" | "scheduled" | "closed";
+  chatSnippet?: string;
+}
+
+const leadsStore: ServerLeadRecord[] = [
+  {
+    id: "LEAD-101",
+    createdAt: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    name: "Rajiv Malhotra",
+    email: "r.malhotra@apexlogistics.in",
+    phone: "+91 98112 45890",
+    company: "Apex Global Logistics",
+    interest: "Dynamics NAV to Business Central Cloud Migration",
+    timeframe: "Next 3 months",
+    notes: "Currently on NAV 2016 with heavy custom C/AL code. Need cloud migration with India GST localization.",
+    source: "Copilot Site Agent",
+    score: 95,
+    stage: "qualified",
+  },
+  {
+    id: "LEAD-102",
+    createdAt: new Date(Date.now() - 3600000 * 18).toISOString(),
+    name: "Catherine Dupuis",
+    email: "c.dupuis@mapleprecision.ca",
+    phone: "+1 (905) 555-0144",
+    company: "Maple Precision Engineering",
+    interest: "Manufacturing & Discrete Assembly ERP (BC Premium)",
+    timeframe: "Immediate discovery",
+    notes: "Requires BOM routing, shop-floor scanning, and Power BI operational dashboards for Ontario plant.",
+    source: "Copilot Site Agent",
+    score: 90,
+    stage: "scheduled",
+  },
+  {
+    id: "LEAD-103",
+    createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+    name: "Dr. Ananya Sen",
+    email: "director@stxaviersgroup.edu.in",
+    phone: "+91 99340 12890",
+    company: "St. Xavier's Educational Group",
+    interest: "EdCore Education ERP on Dynamics 365",
+    timeframe: "Academic session 2026-27",
+    notes: "4 campuses, 6,200 students. Needs automated fee billing, parent portal, RFID attendance, and GPS tracking.",
+    source: "Copilot Site Agent",
+    score: 85,
+    stage: "new",
+  },
+];
+
+// Agent Configuration endpoint for embedded chat widgets
+app.get("/api/agent/config", (_req, res) => {
+  res.json({
+    id: "coreenact-copilot-agent",
+    name: "Coreenact Copilot Studio Agent",
+    title: "Dynamics 365 & ERP Advisory Agent",
+    avatarUrl: "/copilot-agent-logo.webp",
+    primaryColor: "#0078D4",
+    welcomeMessage:
+      "Hello! I am Coreenact's Copilot Studio Agent. I help businesses explore Microsoft Dynamics 365 Business Central, cloud ERP migrations, India GST statutory localization, EdCore Education ERP, and AI automation. How can I help you today?",
+    samplePrompts: [
+      "NAV 2016 to Business Central migration steps",
+      "India GST & real-time e-Invoicing integration",
+      "EdCore Education ERP for schools & colleges",
+      "Business Central Essential vs Premium pricing",
+    ],
+    enableLeadCapture: true,
+    leadCapturePrompt: "Would you like our certified Microsoft Solution Architects to prepare a free estimate or schedule a discovery session?",
+    targetNotificationEmail: TARGET_NOTIFICATION_EMAIL,
+    poweredBy: "Microsoft Solutions Partner - Coreenact Technologies",
+  });
+});
+
+// Capture Lead from Chat Agent
+app.post("/api/leads", async (req, res) => {
+  try {
+    const {
+      name,
+      email,
+      phone = "",
+      company = "",
+      interest = "Dynamics 365 Business Central",
+      timeframe = "Within 3 months",
+      notes = "",
+      source = "Copilot Site Agent",
+      chatSnippet = "",
+    } = req.body;
+
+    if (!name || !email) {
+      return res.status(400).json({
+        success: false,
+        error: "Name and work email are required to capture lead.",
+      });
+    }
+
+    // Lead scoring
+    let score = 40;
+    if (email && !email.endsWith("@gmail.com") && !email.endsWith("@yahoo.com")) score += 20;
+    if (phone && phone.trim().length >= 8) score += 20;
+    if (company && company.trim().length > 1) score += 10;
+    if (notes && notes.trim().length > 10) score += 10;
+
+    const leadId = `LEAD-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 100)}`;
+    const newLead: ServerLeadRecord = {
+      id: leadId,
+      createdAt: new Date().toISOString(),
+      name,
+      email,
+      phone,
+      company,
+      interest,
+      timeframe,
+      notes,
+      source,
+      score: Math.min(100, score),
+      stage: score >= 70 ? "qualified" : "new",
+      chatSnippet,
+    };
+
+    leadsStore.unshift(newLead);
+
+    // Also attempt email notification to TARGET_NOTIFICATION_EMAIL
+    const smtpHost = process.env.SMTP_HOST || "smtp.office365.com";
+    const smtpPort = Number(process.env.SMTP_PORT) || 587;
+    const smtpUser = process.env.SMTP_USER || "Info@coreenact.com";
+    const smtpPass = process.env.SMTP_PASS;
+
+    if (smtpPass) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpPort === 465,
+          requireTLS: true,
+          auth: { user: smtpUser, pass: smtpPass },
+          tls: { ciphers: "SSLv3", rejectUnauthorized: false },
+        });
+
+        await transporter.sendMail({
+          from: `"Coreenact Copilot Agent" <${smtpUser}>`,
+          to: TARGET_NOTIFICATION_EMAIL,
+          replyTo: `${name} <${email}>`,
+          subject: `[High-Intent Lead: ${newLead.score}/100] ${name} (${company || "Company"}) - ${interest}`,
+          text: `
+NEW QUALIFIED LEAD CAPTURED VIA COREENACT COPILOT STUDIO AGENT
+==============================================================
+Lead ID: ${newLead.id}
+Score: ${newLead.score}/100 (${newLead.stage.toUpperCase()})
+Date: ${new Date(newLead.createdAt).toLocaleString()}
+
+PROSPECT DETAILS:
+• Name: ${name}
+• Email: ${email}
+• Phone: ${phone || "N/A"}
+• Company: ${company || "N/A"}
+• Area of Interest: ${interest}
+• Timeline: ${timeframe}
+• Requirements & Notes: ${notes || "None provided"}
+${chatSnippet ? `\n• Chat Context:\n${chatSnippet}\n` : ""}
+==============================================================
+Routed automatically to Coreenact Enterprise CRM.
+          `,
+        });
+        console.log(`[LEAD NOTIFICATION SENT] Dispatched lead ${leadId} to ${TARGET_NOTIFICATION_EMAIL}`);
+      } catch (err: any) {
+        console.warn(`[LEAD NOTIFICATION EMAIL FAILED]:`, err.message);
+      }
+    }
+
+    return res.json({
+      success: true,
+      message: "Lead successfully recorded in Coreenact CRM pipeline.",
+      lead: newLead,
+    });
+  } catch (err: any) {
+    console.error("Lead submission error:", err);
+    return res.status(500).json({
+      success: false,
+      error: err.message || "Failed to save lead.",
+    });
+  }
+});
+
+// Retrieve Leads for CRM / Admin View
+app.get("/api/leads", (_req, res) => {
+  res.json({
+    total: leadsStore.length,
+    qualified: leadsStore.filter((l) => l.stage === "qualified" || l.stage === "scheduled").length,
+    averageScore: Math.round(leadsStore.reduce((acc, l) => acc + l.score, 0) / (leadsStore.length || 1)),
+    leads: leadsStore,
+  });
+});
+
 // Official Coreenact Website Knowledge Base for RAG and accurate answers
 const COREENACT_WEBSITE_KNOWLEDGE = `
 [COREENACT ENTERPRISE KNOWLEDGE BASE - OFFICIAL WEBSITE CONTENT]
