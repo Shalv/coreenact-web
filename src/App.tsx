@@ -19,7 +19,8 @@ import { AddonsListCard } from "./components/AddonsListCard";
 import { AddonDetailModal } from "./components/AddonDetailModal";
 import { AddonsDrawer } from "./components/AddonsDrawer";
 import { AddonItem } from "./data/addonsData";
-import { ChatWidget } from "./components/ChatWidget";
+import { WhatsAppLiveChatWidget } from "./components/WhatsAppLiveChatWidget";
+import { ConsultantReplyPortal } from "./components/ConsultantReplyPortal";
 import { PageType } from "./types";
 import {
   ArrowLeft,
@@ -44,8 +45,18 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageType>("home");
   const [historyStack, setHistoryStack] = useState<PageType[]>(["home"]);
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [isChatOpen, setIsChatOpen] = useState(false);
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
+  const [replySessionId, setReplySessionId] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const session = params.get("replySession") || params.get("reply");
+      if (session) {
+        setReplySessionId(session);
+      }
+    } catch {}
+  }, []);
 
   useEffect(() => {
     const handleQuotaExceeded = () => setGmpQuotaExceeded(true);
@@ -261,9 +272,6 @@ export default function App() {
         onOpenContact={handleOpenContact}
         onNavigate={handleNavigate}
         onSelectAddon={handleSelectAddon}
-        onOpenChat={() => {
-          setIsChatOpen(true);
-        }}
       />
 
       {/* Page Breadcrumb / Bar for Subpages */}
@@ -650,9 +658,6 @@ export default function App() {
           <div className="pt-4">
             <AiAgentsPage
               onOpenContact={handleOpenContact}
-              onOpenChat={() => {
-                setIsChatOpen(true);
-              }}
             />
           </div>
         )}
@@ -744,14 +749,10 @@ export default function App() {
         </button>
       </div>
 
-      {/* Attached Copilot Studio Site Chat Agent */}
-      <ChatWidget
-        isOpen={isChatOpen}
-        onOpen={() => setIsChatOpen(true)}
-        onClose={() => setIsChatOpen(false)}
-        agentName="Coreenact Copilot"
-        logoUrl="/copilot-agent-logo.webp"
-        onOpenContact={handleOpenContact}
+      {/* WhatsApp Real-Time Live Chat with Consultant (+91 84487 96169) */}
+      <WhatsAppLiveChatWidget
+        consultantPhone="918448796169"
+        displayPhone="+91 84487 96169"
       />
 
       {/* Add-on Detailed Modal */}
@@ -779,6 +780,22 @@ export default function App() {
         onClose={() => setIsContactOpen(false)}
         initialInterest={contactInterest}
       />
+
+      {/* One-Tap Consultant Live Reply Portal from WhatsApp link */}
+      {replySessionId && (
+        <ConsultantReplyPortal
+          sessionId={replySessionId}
+          onClose={() => {
+            setReplySessionId(null);
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.delete("replySession");
+              url.searchParams.delete("reply");
+              window.history.replaceState({}, "", url.pathname);
+            } catch {}
+          }}
+        />
+      )}
     </div>
   );
 }

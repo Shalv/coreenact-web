@@ -1,9 +1,11 @@
 import express from "express";
+import http from "http";
 import path from "path";
 import fs from "fs";
 import { GoogleGenAI, ThinkingLevel, GenerateVideosOperation } from "@google/genai";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
+import { WebSocketServer, WebSocket } from "ws";
 
 dotenv.config();
 
@@ -478,6 +480,290 @@ app.get("/api/leads", (_req, res) => {
     averageScore: Math.round(leadsStore.reduce((acc, l) => acc + l.score, 0) / (leadsStore.length || 1)),
     leads: leadsStore,
   });
+});
+
+// =========================================================================
+// REAL-TIME WHATSAPP LIVE CHAT BRIDGE (+91 84487 96169)
+// =========================================================================
+const WHATSAPP_TARGET_NUMBER = "918448796169";
+const WHATSAPP_DISPLAY_PHONE = "+91 84487 96169";
+
+export interface LiveChatMessage {
+  id: string;
+  sessionId: string;
+  sender: "visitor" | "consultant" | "bot";
+  senderName: string;
+  content: string;
+  timestamp: string;
+  status: "sent" | "delivered" | "read";
+  whatsappUrl?: string;
+}
+
+export interface LiveChatSession {
+  sessionId: string;
+  visitorName: string;
+  visitorPhone?: string;
+  createdAt: string;
+  lastActivityAt: string;
+  messages: LiveChatMessage[];
+}
+
+const liveChatSessions = new Map<string, LiveChatSession>();
+const sessionSockets = new Map<string, Set<WebSocket>>();
+
+function broadcastToSession(sessionId: string, message: LiveChatMessage) {
+  const sockets = sessionSockets.get(sessionId);
+  if (sockets) {
+    const payload = JSON.stringify({ type: "new_message", message });
+    sockets.forEach((client) => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(payload);
+      }
+    });
+  }
+}
+
+// 1. Post a new visitor message (Routes to WhatsApp 8448796169 + instant auto-ack)
+app.post("/api/live-chat/message", async (req, res) => {
+  try {
+    const {
+      sessionId = `WS-${Date.now().toString(36).toUpperCase()}`,
+      visitorName = "Website Visitor",
+      visitorPhone = "",
+      content,
+    } = req.body;
+
+    if (!content || !content.trim()) {
+      return res.status(400).json({ error: "Message content cannot be empty." });
+    }
+
+    let session = liveChatSessions.get(sessionId);
+    if (!session) {
+      session = {
+        sessionId,
+        visitorName: visitorName.trim() || "Website Visitor",
+        visitorPhone: visitorPhone.trim(),
+        createdAt: new Date().toISOString(),
+        lastActivityAt: new Date().toISOString(),
+        messages: [],
+      };
+      liveChatSessions.set(sessionId, session);
+    } else {
+      session.lastActivityAt = new Date().toISOString();
+      if (visitorName && visitorName !== "Website Visitor") {
+        session.visitorName = visitorName;
+      }
+      if (visitorPhone) {
+        session.visitorPhone = visitorPhone;
+      }
+    }
+
+    const host = req.get("host") || "localhost:3000";
+    const protocol = req.protocol === "https" || req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
+    const replyLink = `${protocol}://${host}?replySession=${sessionId}`;
+
+    // Direct WhatsApp message text for the consultant at +91 84487 96169
+    const formattedWhatsAppText = encodeURIComponent(
+      `*New Live Inquiry from Coreenact Website*\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `👤 *Visitor:* ${session.visitorName}\n` +
+      `${session.visitorPhone ? `📱 *Phone:* ${session.visitorPhone}\n` : ""}` +
+      `🆔 *Session:* #${sessionId}\n` +
+      `💬 *Inquiry:* "${content.trim()}"\n\n` +
+      `👉 *Reply directly to visitor's screen in real-time:*\n${replyLink}`
+    );
+
+    const whatsappDirectUrl = `https://wa.me/${WHATSAPP_TARGET_NUMBER}?text=${formattedWhatsAppText}`;
+
+    const visitorMsg: LiveChatMessage = {
+      id: `msg-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      sessionId,
+      sender: "visitor",
+      senderName: session.visitorName,
+      content: content.trim(),
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      status: "delivered",
+      whatsappUrl: whatsappDirectUrl,
+    };
+
+    session.messages.push(visitorMsg);
+    broadcastToSession(sessionId, visitorMsg);
+
+    // Contextual bot response notifying that query was sent to WhatsApp
+    const qLower = content.toLowerCase();
+    let botSnippet = "";
+
+    if (qLower.includes("price") || qLower.includes("cost") || qLower.includes("licens")) {
+      botSnippet = `Microsoft Dynamics 365 Business Central Cloud Essential starts at **₹6,655/user/month** (~$79 USD) and Premium at **₹9,155/user/month** (~$109 USD).`;
+    } else if (qLower.includes("nav") || qLower.includes("migrat") || qLower.includes("upgrade")) {
+      botSnippet = `Coreenact specializes in 60-day rapid NAV to Business Central SaaS cloud migrations with automated C/AL to AL code refactoring.`;
+    } else if (qLower.includes("gst") || qLower.includes("tax") || qLower.includes("invoice")) {
+      botSnippet = `We provide certified India GST localization with automated e-Invoicing (IRN) and real-time e-Way bill generation directly inside Business Central.`;
+    } else if (qLower.includes("edcore") || qLower.includes("school") || qLower.includes("college") || qLower.includes("student")) {
+      botSnippet = `EdCore is our proprietary higher education ERP built natively on Business Central for automated fee billing, student enrollment, and RFID/GPS tracking.`;
+    } else {
+      botSnippet = `Coreenact is a certified Microsoft Solutions Partner for Business Applications (Dynamics 365 Business Central & Power Platform).`;
+    }
+
+    const autoBotMsg: LiveChatMessage = {
+      id: `bot-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      sessionId,
+      sender: "bot",
+      senderName: "Coreenact Support",
+      content: `⚡ **Thank you for connecting with us!**\n\n${botSnippet}\n\nOur team has received your inquiry on WhatsApp and will reply shortly. Their response will appear right here on your screen automatically.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      status: "delivered",
+    };
+
+    session.messages.push(autoBotMsg);
+    broadcastToSession(sessionId, autoBotMsg);
+
+    console.log(`[WHATSAPP DISPATCH] Visitor message routed for session ${sessionId} to WhatsApp ${WHATSAPP_TARGET_NUMBER}: "${content.trim()}"`);
+
+    return res.json({
+      success: true,
+      message: visitorMsg,
+      botReply: autoBotMsg,
+      session,
+      whatsappDirectUrl,
+      whatsappPhone: WHATSAPP_DISPLAY_PHONE,
+    });
+  } catch (err: any) {
+    console.error("Live chat message error:", err);
+    return res.status(500).json({ error: err.message || "Failed to process chat message." });
+  }
+});
+
+// 2. Revert from Consultant / WhatsApp (+91 84487 96169)
+app.post("/api/whatsapp/revert", async (req, res) => {
+  try {
+    const {
+      sessionId,
+      content,
+      consultantName = "Coreenact Support",
+    } = req.body;
+
+    if (!sessionId || !content || !content.trim()) {
+      return res.status(400).json({ error: "sessionId and content are required to revert." });
+    }
+
+    let session = liveChatSessions.get(sessionId);
+    if (!session) {
+      session = {
+        sessionId,
+        visitorName: "Website Visitor",
+        createdAt: new Date().toISOString(),
+        lastActivityAt: new Date().toISOString(),
+        messages: [],
+      };
+      liveChatSessions.set(sessionId, session);
+    }
+
+    session.lastActivityAt = new Date().toISOString();
+
+    const revertMsg: LiveChatMessage = {
+      id: `rev-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      sessionId,
+      sender: "consultant",
+      senderName: consultantName,
+      content: content.trim(),
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      status: "read",
+    };
+
+    session.messages.push(revertMsg);
+    broadcastToSession(sessionId, revertMsg);
+
+    console.log(`[WHATSAPP REVERT DELIVERED] Consultant reverted to session ${sessionId}: "${content.trim()}"`);
+
+    return res.json({
+      success: true,
+      message: revertMsg,
+      session,
+    });
+  } catch (err: any) {
+    console.error("WhatsApp revert error:", err);
+    return res.status(500).json({ error: err.message || "Failed to deliver revert." });
+  }
+});
+
+// 3. Webhook for Meta WhatsApp Cloud API / Twilio
+app.post("/api/whatsapp/webhook", async (req, res) => {
+  try {
+    const body = req.body;
+    let incomingText = "";
+    let matchedSessionId = "";
+
+    if (body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]) {
+      const msgObj = body.entry[0].changes[0].value.messages[0];
+      incomingText = msgObj.text?.body || "";
+    } else if (body?.Body) {
+      incomingText = body.Body;
+    } else if (body?.content) {
+      incomingText = body.content;
+      matchedSessionId = body.sessionId || "";
+    }
+
+    const sessionMatch = incomingText.match(/#(WS-[A-Z0-9]+)/i);
+    if (sessionMatch) {
+      matchedSessionId = sessionMatch[1].toUpperCase();
+    } else if (!matchedSessionId && liveChatSessions.size > 0) {
+      const sessionsArr = Array.from(liveChatSessions.values());
+      sessionsArr.sort((a, b) => new Date(b.lastActivityAt).getTime() - new Date(a.lastActivityAt).getTime());
+      matchedSessionId = sessionsArr[0].sessionId;
+    }
+
+    if (matchedSessionId && incomingText) {
+      let session = liveChatSessions.get(matchedSessionId);
+      if (session) {
+        const cleanContent = incomingText.replace(/#WS-[A-Z0-9]+/gi, "").trim() || incomingText;
+        const revertMsg: LiveChatMessage = {
+          id: `wa-rev-${Date.now()}`,
+          sessionId: matchedSessionId,
+          sender: "consultant",
+          senderName: "Coreenact Support",
+          content: cleanContent,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          status: "read",
+        };
+        session.messages.push(revertMsg);
+        broadcastToSession(matchedSessionId, revertMsg);
+      }
+    }
+
+    return res.json({ status: "success", matchedSessionId });
+  } catch (err: any) {
+    console.error("WhatsApp webhook error:", err);
+    return res.status(200).json({ status: "ignored" });
+  }
+});
+
+// 4. Retrieve session messages (for HTTP polling fallback)
+app.get("/api/live-chat/session/:sessionId", (req, res) => {
+  const { sessionId } = req.params;
+  const session = liveChatSessions.get(sessionId);
+  if (!session) {
+    return res.json({
+      sessionId,
+      messages: [],
+      whatsappPhone: WHATSAPP_DISPLAY_PHONE,
+    });
+  }
+  return res.json({
+    sessionId: session.sessionId,
+    visitorName: session.visitorName,
+    visitorPhone: session.visitorPhone,
+    messages: session.messages,
+    whatsappPhone: WHATSAPP_DISPLAY_PHONE,
+  });
+});
+
+// 5. Retrieve active sessions list for consultant
+app.get("/api/live-chat/sessions", (_req, res) => {
+  const sessions = Array.from(liveChatSessions.values()).sort(
+    (a, b) => new Date(b.lastActivityAt).getTime() - new Date(a.lastActivityAt).getTime()
+  );
+  return res.json({ sessions, count: sessions.length });
 });
 
 // Official Coreenact Website Knowledge Base for RAG and accurate answers
@@ -1322,8 +1608,35 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Coreenact Enterprise Platform server running on http://0.0.0.0:${PORT}`);
+  const server = http.createServer(app);
+
+  const wss = new WebSocketServer({ server, path: "/live-chat-ws" });
+
+  wss.on("connection", (ws, req) => {
+    try {
+      const url = new URL(req.url || "", `http://${req.headers.host || "localhost"}`);
+      const sessionId = url.searchParams.get("sessionId") || "default";
+
+      if (!sessionSockets.has(sessionId)) {
+        sessionSockets.set(sessionId, new Set());
+      }
+      sessionSockets.get(sessionId)!.add(ws);
+
+      const session = liveChatSessions.get(sessionId);
+      if (session) {
+        ws.send(JSON.stringify({ type: "init", messages: session.messages }));
+      }
+
+      ws.on("close", () => {
+        sessionSockets.get(sessionId)?.delete(ws);
+      });
+    } catch (e) {
+      console.warn("WebSocket connection error:", e);
+    }
+  });
+
+  server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Coreenact Enterprise Platform server + WhatsApp Real-Time Bridge running on http://0.0.0.0:${PORT}`);
   });
 }
 
