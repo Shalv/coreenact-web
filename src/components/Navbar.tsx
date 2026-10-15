@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <MicrosoftLogo className="w-4 h-4 shrink-0" />
               <div className="flex flex-col text-left leading-tight">
                 <span className="text-[10px] font-extrabold tracking-wider text-blue-700 dark:text-sky-400 uppercase font-mono whitespace-nowrap">
-                  Microsoft Partner
+                  Microsoft Solutions Partner
                 </span>
                 <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap">
                   Dynamics 365
