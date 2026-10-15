@@ -173,9 +173,13 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
 
+:root {
+  --spacing: 0.25rem;
+}
+
 @media (width >= 40rem) {
   .sm\:pt-36 {
-    padding-top: calc(var(--spacing) * 38);
+    padding-top: calc(var(--spacing, 0.25rem) * 38);
   }
 }
 
