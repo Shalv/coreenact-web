@@ -149,7 +149,7 @@ export const Hero: React.FC<HeroProps> = () => {
             <div className="space-y-4 max-w-[16em] sm:max-w-[18em] lg:max-w-none">
               <h1 className="font-medium text-slate-900 dark:text-slate-50 tracking-[-0.035em] leading-[1.15]">
                 <span className="block text-[clamp(1.9rem,5.6vw,5rem)]">
-                  <AnimatedWords text="Architecting with" startDelay={0} />
+                  <AnimatedWords text="Orchestrate with" startDelay={0} />
                   <AnimatedWords
                     text="Microsoft"
                     startDelay={990}
@@ -187,7 +187,7 @@ export const Hero: React.FC<HeroProps> = () => {
               {/* <AnimatedWords text={ROTATING_WORDS[wordIndex]} startDelay={1990} className="text-[#005a9e] dark:text-sky-400" /> */}
 
               <p className="text-lg sm:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
-                Coreenact guides mid-market and enterprise organizations through full-lifecycle ERP modernization: zero-loss legacy Dynamics NAV cutovers, native India GST & e-invoicing compliance, and automated Copilot workflows.
+                Coreenact is a business consulting and digital transformation partner helping mid-market and enterprise organizations translate strategic ambition into operational results. We combine business process redesign, enterprise technology advisory and end-to-end implementation to modernize ERP ecosystems, connect business functions and embed AI-driven automation. From transformation strategy through execution and continuous improvement, we align people, processes, data and technology to build agile operations and deliver measurable business value.
               </p>
             </div>
           </motion.div>
