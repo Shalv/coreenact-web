@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import {
   Mail,
   Phone,
@@ -287,12 +287,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   }&travelmode=${travelMode.toLowerCase()}`;
   const [statusInfo, setStatusInfo] = useState<{
     message: string;
-    mailtoUrl?: string;
     enquiryId?: string;
     database?: { saved: boolean; storage: string; recordId: string };
     targetEmail?: string;
     emailDispatched?: boolean;
     smtpNote?: string;
+    autoReply?: { sent: boolean; to?: string; reason?: string };
   } | null>(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -325,12 +325,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       const data = await res.json();
       setStatusInfo({
         message: data.message || "Inquiry received and routed successfully",
-        mailtoUrl: data.mailtoUrl,
         enquiryId: data.enquiryId,
         database: data.database,
         targetEmail: data.targetEmail || "info@coreenact.com",
         emailDispatched: data.emailDispatched,
         smtpNote: data.smtpNote,
+        autoReply: data.autoReply,
       });
       setSubmitted(true);
       confetti({
@@ -343,7 +343,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       setStatusInfo({
         message: "Inquiry recorded for info@coreenact.com",
         targetEmail: "info@coreenact.com",
-        mailtoUrl: `mailto:info@coreenact.com?subject=${encodeURIComponent(`[Coreenact Contact Lead] ${formData.name} - ${formData.service}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\nService: ${formData.service}\nOffice: ${formData.office}\nNotes: ${formData.notes}`)}`,
       });
       setSubmitted(true);
     } finally {
@@ -579,16 +578,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     Our Microsoft Solutions Architects will follow up directly at <span className="font-mono font-bold text-blue-700">{formData.email}</span> within 4 business hours.
                   </p>
 
+                  {statusInfo?.autoReply?.sent && (
+                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 max-w-md mx-auto">
+                      A confirmation copy has been emailed to {formData.email}.
+                    </p>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    {statusInfo?.mailtoUrl && (
-                      <a
-                        href={statusInfo.mailtoUrl}
-                        className="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition inline-flex items-center gap-1.5"
-                      >
-                        <Mail className="w-3.5 h-3.5 text-slate-500" />
-                        <span>Open in Email Client</span>
-                      </a>
-                    )}
                     <button
                       onClick={() => setSubmitted(false)}
                       className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition cursor-pointer"
@@ -900,70 +896,104 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </form>
 
-            {/* Google Map Canvas */}
+            {/* Google Map Canvas.
+
+                The map is only mounted when a key exists, and it is wrapped in a
+                Suspense boundary of its own instead of relying on the single
+                page-level boundary in App.tsx (L576). Without its own boundary,
+                anything the map subtree suspends on takes the whole page down with
+                it - form included - and a form that unmounts mid-edit is a form
+                that loses the field you are typing in.
+
+                With no API key the scripted map is not mounted at all - the
+                keyless ?output=embed iframe below covers that case, so a visitor
+                still gets a real pan/zoom map instead of a placeholder panel. */}
             <div className="w-full h-[380px] sm:h-[420px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 relative bg-slate-100 dark:bg-slate-800">
-              <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
-                <Map
-                  key={selectedOffice.id}
-                  mapId="DEMO_MAP_ID"
-                  defaultCenter={selectedOffice.coords}
-                  defaultZoom={15}
-                  gestureHandling="cooperative"
-                  internalUsageAttributionIds={[
-                    "gmp_mcp_codeassist_v1_aistudio",
-                  ]}
-                  className="w-full h-full"
+              {GOOGLE_MAPS_API_KEY ? (
+                <Suspense
+                  fallback={
+                    <div className="w-full h-full animate-pulse bg-slate-200 dark:bg-slate-800" />
+                  }
                 >
-                  {routeTriggerKey === 0 && (
-                    <AdvancedMarker
-                      position={selectedOffice.coords}
-                      title={`Coreenact - ${selectedOffice.city} Office`}
-                      onClick={() => setInfoWindowOpen(true)}
+                  <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
+                    <Map
+                      key={selectedOffice.id}
+                      mapId="DEMO_MAP_ID"
+                      defaultCenter={selectedOffice.coords}
+                      defaultZoom={15}
+                      gestureHandling="cooperative"
+                      internalUsageAttributionIds={[
+                        "gmp_mcp_codeassist_v1_aistudio",
+                      ]}
+                      className="w-full h-full"
                     >
-                      <Pin
-                        background="#005a9e"
-                        borderColor="#003b66"
-                        glyphColor="#ffffff"
-                      />
-                    </AdvancedMarker>
-                  )}
-
-                  {infoWindowOpen && routeTriggerKey === 0 && (
-                    <InfoWindow
-                      position={selectedOffice.coords}
-                      onCloseClick={() => setInfoWindowOpen(false)}
-                      pixelOffset={[0, -36]}
-                    >
-                      <div className="p-1 max-w-[240px] text-slate-900 space-y-1.5">
-                        <div className="font-bold text-xs text-[#005a9e]">
-                          Coreenact {selectedOffice.city} ({selectedOffice.region})
-                        </div>
-                        <div className="text-[11px] text-slate-700 leading-snug">
-                          {selectedOffice.address}
-                        </div>
-                        <a
-                          href={googleMapsDirectionsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline pt-0.5"
+                      {routeTriggerKey === 0 && (
+                        <AdvancedMarker
+                          position={selectedOffice.coords}
+                          title={`Coreenact - ${selectedOffice.city} Office`}
+                          onClick={() => setInfoWindowOpen(true)}
                         >
-                          <span>Get Directions</span>
-                          <ExternalLink className="w-2.5 h-2.5" />
-                        </a>
-                      </div>
-                    </InfoWindow>
-                  )}
+                          <Pin
+                            background="#005a9e"
+                            borderColor="#003b66"
+                            glyphColor="#ffffff"
+                          />
+                        </AdvancedMarker>
+                      )}
 
-                  <RouteDirectionsController
-                    originQuery={activeOriginQuery}
-                    destinationCoords={selectedOffice.coords}
-                    travelMode={travelMode}
-                    triggerKey={routeTriggerKey}
-                    onRouteComputed={setRouteSummary}
-                    onRouteError={setRouteError}
-                  />
-                </Map>
-              </APIProvider>
+                      {infoWindowOpen && routeTriggerKey === 0 && (
+                        <InfoWindow
+                          position={selectedOffice.coords}
+                          onCloseClick={() => setInfoWindowOpen(false)}
+                          pixelOffset={[0, -36]}
+                        >
+                          <div className="p-1 max-w-[240px] text-slate-900 space-y-1.5">
+                            <div className="font-bold text-xs text-[#005a9e]">
+                              Coreenact {selectedOffice.city} ({selectedOffice.region})
+                            </div>
+                            <div className="text-[11px] text-slate-700 leading-snug">
+                              {selectedOffice.address}
+                            </div>
+                            <a
+                              href={googleMapsDirectionsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline pt-0.5"
+                            >
+                              <span>Get Directions</span>
+                              <ExternalLink className="w-2.5 h-2.5" />
+                            </a>
+                          </div>
+                        </InfoWindow>
+                      )}
+
+                      <RouteDirectionsController
+                        originQuery={activeOriginQuery}
+                        destinationCoords={selectedOffice.coords}
+                        travelMode={travelMode}
+                        triggerKey={routeTriggerKey}
+                        onRouteComputed={setRouteSummary}
+                        onRouteError={setRouteError}
+                      />
+                    </Map>
+                  </APIProvider>
+                </Suspense>
+              ) : (
+                /* Keyless embed: google.com/maps?q=<lat>,<lng>&output=embed needs no
+                   API key and no billing account, yet still renders a full draggable
+                   map. Coordinates come from the selected hub rather than a fixed
+                   pair, and the key is the office id so switching hubs rebuilds the
+                   frame on the right location instead of panning a stale document. */
+                <iframe
+                  key={selectedOffice.id}
+                  title={`Coreenact ${selectedOffice.city} office location`}
+                  src={`https://www.google.com/maps?q=${selectedOffice.coords.lat},${selectedOffice.coords.lng}&z=17&output=embed`}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              )}
             </div>
           </div>
         </div>

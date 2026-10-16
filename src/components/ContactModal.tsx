@@ -18,13 +18,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusInfo, setStatusInfo] = useState<{
     message: string;
-    mailtoUrl?: string;
     enquiryId?: string;
     database?: { saved: boolean; storage: string; recordId: string };
     targetEmail?: string;
     emailDispatched?: boolean;
     provider?: string;
     smtpNote?: string;
+    autoReply?: { sent: boolean; to?: string; reason?: string };
   } | null>(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -67,12 +67,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       const data = await res.json();
       setStatusInfo({
         message: data.message || "Inquiry received and routed successfully",
-        mailtoUrl: data.mailtoUrl,
         enquiryId: data.enquiryId,
         database: data.database,
         targetEmail: data.targetEmail || "info@coreenact.com",
         emailDispatched: data.emailDispatched,
         smtpNote: data.smtpNote,
+        autoReply: data.autoReply,
       });
       setSubmitted(true);
       confetti({
@@ -85,7 +85,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       setStatusInfo({
         message: "Inquiry recorded for info@coreenact.com",
         targetEmail: "info@coreenact.com",
-        mailtoUrl: `mailto:info@coreenact.com?subject=${encodeURIComponent(`[Coreenact Consultation Booking] ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\nService: ${formData.interest}\nTimeframe: ${formData.timeframe}\nNotes: ${formData.notes}`)}`,
       });
       setSubmitted(true);
     } finally {
@@ -159,16 +158,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                     Our Principal Solutions Architects will follow up at <span className="font-semibold text-blue-700">{formData.email}</span> within 4 business hours.
                   </p>
+                  {statusInfo?.autoReply?.sent && (
+                    <p className="text-[10px] text-emerald-600 dark:text-emerald-400 max-w-md mx-auto">
+                      A confirmation copy has been emailed to {formData.email}.
+                    </p>
+                  )}
                   <div className="flex items-center justify-center gap-3 pt-2">
-                    {statusInfo?.mailtoUrl && (
-                      <a
-                        href={statusInfo.mailtoUrl}
-                        className="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition inline-flex items-center gap-1.5"
-                      >
-                        <Mail className="w-3.5 h-3.5 text-slate-500" />
-                        <span>Open in Email Client</span>
-                      </a>
-                    )}
                     <button
                       onClick={() => {
                         setSubmitted(false);

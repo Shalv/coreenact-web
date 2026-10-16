@@ -16,153 +16,32 @@ import {
   Cpu,
 } from "lucide-react";
 import { SOLUTION_PILLARS } from "../data/coreenactData";
+// Only MicrosoftLogo is used directly here now; the product-icon dispatcher
+// that needed the rest moved to data/solutionsMeta with the other shared tables.
+import { MicrosoftLogo } from "./icons/MicrosoftIcons";
 import {
-  MicrosoftLogo,
-  DynamicsIcon,
-  BusinessCentralIcon,
-  CopilotIcon,
-  PowerAppsIcon,
-  PowerBIIcon,
-  PowerAutomateIcon,
-  FabricIcon,
-  AzureIcon,
-  TeamsIcon,
-  ExcelIcon,
-  EntraIcon,
-  TechIcon,
-  MicrosoftAppBadge,
-} from "./icons/MicrosoftIcons";
-import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
-import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
-import aiProductivityImg from "../assets/images/ai_productivity_copilot_1790754545049.jpg";
-
-const PILLAR_BANNER_IMAGES: Record<string, string> = {
-  "run-transform": dynamicsCoreImg,
-  "data-ai-insights": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1600&q=80",
-  "scale-localize": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80",
-  "secure-govern": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80",
-  "ai-productivity": aiProductivityImg,
-  "edcore-solution": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80",
-};
-
-const PILLAR_GRADIENTS: Record<string, string> = {
-  "run-transform": "from-blue-600 via-indigo-600 to-cyan-500",
-  "data-ai-insights": "from-purple-600 via-pink-600 to-indigo-600",
-  "scale-localize": "from-emerald-500 via-teal-500 to-cyan-500",
-  "secure-govern": "from-amber-500 via-orange-500 to-red-500",
-  "ai-productivity": "from-cyan-500 via-blue-600 to-indigo-600",
-  "edcore-solution": "from-rose-600 via-red-600 to-amber-500",
-};
-
-const SOLUTION_ITEM_IMAGES: Record<string, string> = {
-  // Run & Transform (Microsoft Dynamics 365 Core)
-  "Dynamics 365 Business Central": dynamicsCoreImg,
-  "Dynamics 365 Finance & Operations": "https://images.unsplash.com/photo-1580983218765-f663bec07b37?auto=format&fit=crop&w=800&q=80",
-  "Dynamics 365 CRM": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80",
-  "AI Agent in ERP": agenticAiImg,
-  "AI-OCR Document Recognition": "https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=800&q=80",
-  "Power Apps & Power Automate": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
-
-  // Data, AI & Insights
-  "Power BI Executive Dashboards": "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80",
-  "Jet Reports for Business Central": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-  "Microsoft Fabric & OneLake": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  "Data & AI Advisory": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
-
-  // Scale & Localize
-  "Global ERP Rollouts": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
-  "India Localization & Statutory Compliance": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80",
-  "NAV to Cloud Migration": "https://images.unsplash.com/photo-1619410283995-43d9134e7656?auto=format&fit=crop&w=800&q=80",
-
-  // Secure & Govern
-  "Security & Role Governance (RBAC)": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
-  "ERP Audit & Health Check": "https://images.unsplash.com/photo-1573166364366-3f4f8b1857ea?auto=format&fit=crop&w=800&q=80",
-  "24/7 Managed Services & Support": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
-
-  // AI & Productivity (Agentic AI)
-  "Microsoft Copilot for Business Central": aiProductivityImg,
-  "Custom Agentic AI Solutions": agenticAiImg,
-  "Digital Transformation Advisory": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
-
-  // EdCore
-  "Student Lifecycle & Admissions": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
-  "Automated Fee & Financial Accounting": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
-  "Academic Planning & Timetable Engine": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-  "Integrated LMS & Student Portal": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
-};
-
-/** Helper to render authentic, best-in-class Microsoft product icons for each solution item */
-const getSolutionItemIcon = (name: string) => {
-  if (name.includes("Business Central") || name.includes("NAV")) {
-    return <BusinessCentralIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Dynamics") || name.includes("CRM") || name.includes("ERP")) {
-    return <DynamicsIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Copilot") || name.includes("AI Agent") || name.includes("Agentic")) {
-    return <CopilotIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Power Apps")) {
-    return <PowerAppsIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Power Automate")) {
-    return <PowerAutomateIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Power BI")) {
-    return <PowerBIIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Fabric") || name.includes("OneLake")) {
-    return <FabricIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Azure") || name.includes("Synapse") || name.includes("Cloud")) {
-    return <AzureIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Security") || name.includes("Governance") || name.includes("RBAC")) {
-    return <EntraIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("Jet Reports") || name.includes("Accounting") || name.includes("Financial")) {
-    return <ExcelIcon className="w-4 h-4 shrink-0" />;
-  }
-  if (name.includes("LMS") || name.includes("Student") || name.includes("Academic")) {
-    return <TeamsIcon className="w-4 h-4 shrink-0" />;
-  }
-  return <MicrosoftLogo className="w-4 h-4 shrink-0" />;
-};
-
-const ITEM_TAGS: Record<string, string> = {
-  "Dynamics 365 Business Central": "Cloud ERP",
-  "Dynamics 365 Finance & Operations": "Enterprise Supply Chain",
-  "Dynamics 365 CRM": "Customer Engagement",
-  "AI Agent in ERP": "Autonomous Agents",
-  "AI-OCR Document Recognition": "Deep-Learning OCR",
-  "Power Apps & Power Automate": "Low-Code Apps",
-  "Power BI Executive Dashboards": "Executive Telemetry",
-  "Jet Reports for Business Central": "Financial Modeling",
-  "Microsoft Fabric & OneLake": "Unified Lakehouse",
-  "Data & AI Advisory": "Enterprise Governance",
-  "Global ERP Rollouts": "Multi-Entity Core",
-  "India Localization & Statutory Compliance": "NIC GST & e-Invoice",
-  "NAV to Cloud Migration": "C/AL to AL Refactoring",
-  "Security & Role Governance (RBAC)": "Entra ID & SoD",
-  "ERP Audit & Health Check": "Architectural Diagnostics",
-  "24/7 Managed Services & Support": "SLA Operations Desk",
-  "Microsoft Copilot for Business Central": "Generative Copilot",
-  "Custom Agentic AI Solutions": "Multi-Agent Orchestration",
-  "Digital Transformation Advisory": "Executive Roadmap",
-  "Student Lifecycle & Admissions": "Admissions & Registry",
-  "Automated Fee & Financial Accounting": "Bank Payment Gateways",
-  "Academic Planning & Timetable Engine": "Conflict-Free Engine",
-  "Integrated LMS & Student Portal": "Self-Service LMS",
-};
+  PILLAR_BANNER_IMAGES,
+  PILLAR_GRADIENTS,
+  SOLUTION_ITEM_IMAGES,
+  ITEM_TAGS,
+  getSolutionItemIcon,
+  solutionItemSlug,
+} from "../data/solutionsMeta";
 
 interface SolutionsGridProps {
   onSelectSolution: (solutionTitle: string) => void;
   onOpenContact: () => void;
+  /** Routes to /solutions/:slug for a whole pillar. */
+  onOpenPillar?: (id: string) => void;
+  /** Routes to /solutions/:slug for one capability item. */
+  onOpenItem?: (slug: string) => void;
 }
 
 export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
   onSelectSolution,
   onOpenContact,
+  onOpenPillar,
+  onOpenItem,
 }) => {
   const [activePillarId, setActivePillarId] = useState<string>("all");
 
@@ -203,7 +82,10 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
           >
             All Solutions + EdCore
           </button>
-          {SOLUTION_PILLARS.map((pillar) => (
+          {/* "Run & Transform" is no longer offered as its own filter chip. It is
+              still part of the data and keeps rendering under
+              "All Solutions + EdCore". */}
+          {SOLUTION_PILLARS.filter((pillar) => pillar.id !== "run-transform").map((pillar) => (
             <button
               key={pillar.id}
               onClick={() => setActivePillarId(pillar.id)}
@@ -393,8 +275,19 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
                             <div
                               className={`${
                                 isFourCards ? "p-4 sm:p-4.5 xl:p-5" : "p-5 sm:p-6"
-                              } pt-0`}
+                              } pt-0 space-y-2.5`}
                             >
+                              {/* Each module is a page of its own, so the card
+                                  offers the way onto it before the pitch. */}
+                              {onOpenItem && (
+                                <button
+                                  onClick={() => onOpenItem(solutionItemSlug(item.name))}
+                                  className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer group/more shadow-xs"
+                                >
+                                  <span className="truncate">See More</span>
+                                  <ArrowRight className="w-3.5 h-3.5 group-hover/more:translate-x-1 transition-transform shrink-0" />
+                                </button>
+                              )}
                               <button
                                 onClick={() =>
                                   onSelectSolution(`${pillar.title} - ${item.name}`)
@@ -413,6 +306,19 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
                         );
                       })}
                     </div>
+
+                    {/* Every pillar is a dedicated page at /solutions/:slug. */}
+                    {onOpenPillar && (
+                      <div className="flex justify-end">
+                        <button
+                          onClick={() => onOpenPillar(pillar.id)}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 text-blue-700 dark:text-sky-300 text-xs sm:text-sm font-bold transition cursor-pointer group/pillar"
+                        >
+                          <span>View the full {pillar.title} page</span>
+                          <ArrowRight className="w-4 h-4 group-hover/pillar:translate-x-1 transition-transform shrink-0" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
             );

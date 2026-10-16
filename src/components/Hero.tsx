@@ -186,7 +186,12 @@ export const Hero: React.FC<HeroProps> = () => {
               {/* Animated word line — per-character reveal cycling through action verbs */}
               {/* <AnimatedWords text={ROTATING_WORDS[wordIndex]} startDelay={1990} className="text-[#005a9e] dark:text-sky-400" /> */}
 
-              <p className="text-lg sm:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
+              {/* Below sm the 420px sphere is wider than the viewport, so it sits
+                  behind the whole body copy and the grey text becomes unreadable.
+                  A soft scrim gives the paragraph something to sit on; from sm up
+                  the graphic is anchored clear of the text column and the panel
+                  drops away entirely. */}
+              <p className="text-lg sm:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed -mx-4 rounded-2xl bg-white/85 px-4 py-4 backdrop-blur-[3px] sm:mx-0 sm:rounded-none sm:bg-transparent sm:p-0 sm:backdrop-blur-none dark:bg-[#0b0f19]/85 sm:dark:bg-transparent">
                 Coreenact is a business consulting and digital transformation partner helping mid-market and enterprise organizations translate strategic ambition into operational results. We combine business process redesign, enterprise technology advisory and end-to-end implementation to modernize ERP ecosystems, connect business functions and embed AI-driven automation. From transformation strategy through execution and continuous improvement, we align people, processes, data and technology to build agile operations and deliver measurable business value.
               </p>
             </div>

@@ -26,7 +26,8 @@ const ADVISOR_AVATARS = [
 ];
 
 interface FooterProps {
-  onNavigate?: (page: PageType) => void;
+  /** A page name or a catalog detail path such as /services/erp-audit. */
+  onNavigate?: (target: PageType | string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
@@ -64,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     return () => clearInterval(interval);
   }, []);
 
-  const handleLink = (page: PageType, hash?: string) => {
+  const handleLink = (page: PageType | string, hash?: string) => {
     if (onNavigate) {
       onNavigate(page);
     }
@@ -425,7 +426,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
               <li>
                 <button
-                  onClick={() => handleLink("solutions")}
+                  onClick={() => handleLink("/services/erp-consulting")}
                   className="hover:text-blue-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-cyan-400 transition" />
@@ -434,7 +435,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("services")}
+                  onClick={() => handleLink("/services/nav-migration")}
                   className="hover:text-blue-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-cyan-400 transition" />
@@ -443,7 +444,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("solutions")}
+                  onClick={() => handleLink("/solutions/run-transform")}
                   className="hover:text-blue-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-cyan-400 transition" />
@@ -452,7 +453,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("solutions")}
+                  onClick={() => handleLink("/solutions/run-transform")}
                   className="hover:text-blue-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-cyan-400 transition" />
@@ -461,7 +462,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("solutions")}
+                  onClick={() => handleLink("/solutions/data-ai-insights")}
                   className="hover:text-blue-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-cyan-400 transition" />
@@ -496,7 +497,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
               <li>
                 <button
-                  onClick={() => handleLink("services")}
+                  onClick={() => handleLink("/services/erp-audit")}
                   className="hover:text-indigo-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-400 transition" />
@@ -505,7 +506,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("services")}
+                  onClick={() => handleLink("/services/india-localization")}
                   className="hover:text-indigo-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-400 transition" />
@@ -514,7 +515,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("services")}
+                  onClick={() => handleLink("/services/managed-services")}
                   className="hover:text-indigo-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-400 transition" />
@@ -532,7 +533,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("solutions")}
+                  onClick={() => handleLink("/solutions/run-transform")}
                   className="hover:text-indigo-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-400 transition" />
@@ -555,7 +556,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("solutions")}
+                  onClick={() => handleLink("/solutions/data-ai-insights")}
                   className="hover:text-indigo-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-400 transition" />
@@ -736,10 +737,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3 text-slate-500 text-xs">
               <button
-                onClick={() => handleLink("contact")}
+                onClick={() => handleLink("privacy-policy")}
                 className="hover:text-slate-900 dark:hover:text-slate-300 transition cursor-pointer"
               >
-                Privacy & Data
+                Privacy &amp; Data
               </button>
               <span>•</span>
               <button

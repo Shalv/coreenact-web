@@ -128,7 +128,7 @@ const ORBIT_RADIUS_FACTOR = 1.04;
  * the logo as suspended inside the sphere. Dark mode stays higher because the
  * near-black background already eats into the mark's contrast.
  */
-const CORE_OPACITY = { light: 0.85, dark: 0.92 };
+const CORE_OPACITY = { light: 0.5, dark: 0.65 };
 
 /** Per-frame rotation basis — trig hoisted out of the ~900-point inner loops. */
 type FrameRotation = {

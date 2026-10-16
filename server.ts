@@ -4,7 +4,11 @@ import path from "path";
 import fs from "fs";
 import { GoogleGenAI, ThinkingLevel, GenerateVideosOperation } from "@google/genai";
 import dotenv from "dotenv";
-import nodemailer from "nodemailer";
+import {
+  mailTransportStatus,
+  sendNotificationMail,
+  startOutboxTimer,
+} from "./mailTransport";
 import { WebSocketServer, WebSocket } from "ws";
 
 dotenv.config();
@@ -14,6 +18,16 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
+
+// Boot-time mail report. Prints the length of the loaded secret, never the
+// value: a truncated or absent credential is otherwise indistinguishable from
+// a rejected one when reading a deploy log.
+const bootGraphSecret = (process.env.GRAPH_CLIENT_SECRET || "").trim();
+console.log(
+  `[MAIL BOOT] transport=${mailTransportStatus().activeTransport} graphSecret=${
+    bootGraphSecret ? `${bootGraphSecret.length} chars` : "absent"
+  }`
+);
 
 // Lazy initializer for Gemini client
 let genAIClient: GoogleGenAI | null = null;
@@ -41,14 +55,301 @@ app.get("/api/health", (_req, res) => {
     status: "ok",
     service: "Coreenact Enterprise Platform",
     hasApiKey: Boolean(process.env.GEMINI_API_KEY),
-    emailIntegration: "Microsoft 365 (Info@coreenact.com)",
+    emailIntegration: `Microsoft 365 (${mailTransportStatus().activeTransport})`,
     timestamp: new Date().toISOString(),
   });
 });
 
 // 2. Microsoft 365 Form Mailer Integration (/api/enquiry)
-// All inquiries and consultation requests are directed to Info@coreenact.com
-const TARGET_NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || "Info@coreenact.com";
+// Delivery addresses are a comma-separated list, so one enquiry can reach the
+// shared inbox and a named recipient at the same time.
+const NOTIFICATION_EMAILS = (process.env.NOTIFICATION_EMAIL ||
+  process.env.CRM_ADMIN_EMAIL ||
+  "Info@coreenact.com,shivam.yadav@coreenact.com")
+  .split(",")
+  .map((entry) => entry.trim())
+  .filter(Boolean);
+const TARGET_NOTIFICATION_EMAIL = NOTIFICATION_EMAILS.join(", ");
+// What the visitor is told. The internal distribution list stays out of the
+// browser, and out of any mailto link a prospect can copy.
+const PUBLIC_INBOX_EMAIL = process.env.PUBLIC_INBOX_EMAIL || "Info@coreenact.com";
+
+/** Values below come straight from a browser and end up inside an HTML mail. */
+function escapeHtml(value: string): string {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** The diagnostic endpoints are public, so the internal list never appears in them. */
+const redactRecipients = (text: string): string =>
+  text.split(TARGET_NOTIFICATION_EMAIL).join(PUBLIC_INBOX_EMAIL);
+
+// ---------------------------------------------------------------------------
+// Prospect confirmation copy
+//
+// A visitor who hears nothing assumes their form vanished, so each enquiry also
+// mails the address they typed. That makes this backend a sender to arbitrary
+// addresses, which is a spam vector: the body is a fixed template with escaped
+// values only, and sends are throttled per address and per hour so a scripted
+// flood cannot exhaust the tenant's Graph mail quota.
+// ---------------------------------------------------------------------------
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const CONFIRMATION_COOLDOWN_MS = 10 * 60 * 1000;
+const CONFIRMATIONS_PER_HOUR_CAP = 50;
+const CONFIRMATION_HOUR_MS = 60 * 60 * 1000;
+
+const confirmationCooldown = new Map<string, number>();
+let confirmationHourStartedAt = 0;
+let confirmationsThisHour = 0;
+
+/** Returns null when the confirmation may go out, otherwise the reason it will not. */
+function claimConfirmationSlot(address: string): string | null {
+  const now = Date.now();
+
+  if (!EMAIL_PATTERN.test(address)) {
+    return "The work email supplied does not look deliverable.";
+  }
+  if (process.env.SEND_ENQUIRY_CONFIRMATION === "false") {
+    return "Prospect confirmations are disabled by SEND_ENQUIRY_CONFIRMATION=false.";
+  }
+
+  const lastSentAt = confirmationCooldown.get(address) || 0;
+  if (now - lastSentAt < CONFIRMATION_COOLDOWN_MS) {
+    return `A confirmation attempt already went out for this address ${Math.round((now - lastSentAt) / 60000)} minute(s) ago.`;
+  }
+
+  if (now - confirmationHourStartedAt > CONFIRMATION_HOUR_MS) {
+    confirmationHourStartedAt = now;
+    confirmationsThisHour = 0;
+  }
+  if (confirmationsThisHour >= CONFIRMATIONS_PER_HOUR_CAP) {
+    return "Hourly confirmation limit reached. The inquiry itself still reached the Coreenact inbox.";
+  }
+
+  confirmationCooldown.set(address, now);
+  confirmationsThisHour += 1;
+
+  // The map is process-scoped, so it is trimmed rather than left to grow.
+  if (confirmationCooldown.size > 500) {
+    for (const [key, at] of confirmationCooldown) {
+      if (now - at > CONFIRMATION_COOLDOWN_MS) confirmationCooldown.delete(key);
+    }
+  }
+
+  return null;
+}
+
+async function sendEnquiryConfirmation(input: {
+  name: string;
+  email: string;
+  service: string;
+  enquiryId: string;
+  receivedAt: string;
+}): Promise<{ sent: boolean; to: string; reason?: string; transport?: string }> {
+  const blockedReason = claimConfirmationSlot(input.email);
+  if (blockedReason) {
+    return { sent: false, to: input.email, reason: blockedReason };
+  }
+
+  const safeName = escapeHtml(input.name.trim().split(/\s+/)[0] || "there");
+  const safeService = escapeHtml(input.service);
+
+  const result = await sendNotificationMail({
+    to: [input.email],
+    subject: `We have received your enquiry - Coreenact Technologies`,
+    text:
+      `Hello ${input.name},\n\n` +
+      `Thank you for contacting Coreenact Technologies about ${input.service}. ` +
+      `Your enquiry reference is ${input.enquiryId}, received ${input.receivedAt}.\n\n` +
+      `What happens next:\n` +
+      `1. A Microsoft Solutions Practice Lead reviews your requirements.\n` +
+      `2. We reply to this address within 4 business hours with next steps.\n` +
+      `3. For time-sensitive work, call or WhatsApp +91 84487 96169.\n\n` +
+      `Coreenact Technologies - Microsoft Solutions Partner\n` +
+      `Global Delivery: Faridabad / New Delhi NCR, India - North America: Mississauga, Canada\n`,
+    html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Your enquiry with Coreenact</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b;">
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0;">
+    <div style="background: linear-gradient(135deg, #005a9e 0%, #0078D4 100%); padding: 24px 32px; color: #ffffff;">
+      <h1 style="margin: 0 0 6px 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">Coreenact Technologies</h1>
+      <p style="margin: 0; font-size: 13px; opacity: 0.9;">Enquiry received • Ref ${input.enquiryId}</p>
+    </div>
+    <div style="padding: 28px 32px;">
+      <p style="font-size: 14px; line-height: 1.6; margin: 0 0 16px 0; color: #475569;">Hello <strong style="color: #0f172a;">${safeName}</strong>,</p>
+      <p style="font-size: 14px; line-height: 1.6; margin: 0 0 22px 0; color: #475569;">
+        Thank you for reaching out about <strong style="color: #005a9e;">${safeService}</strong>. Your enquiry was logged on ${escapeHtml(input.receivedAt)} and has been routed to our Microsoft Solutions Practice Leads.
+      </p>
+      <div style="background-color: #f1f5f9; border-radius: 10px; padding: 18px 20px; margin-bottom: 22px;">
+        <p style="margin: 0 0 10px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b;">What happens next</p>
+        <ol style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: #334155;">
+          <li>A practice lead reviews your requirements and current ERP footprint.</li>
+          <li>We reply to this address within 4 business hours with next steps or a calendar link.</li>
+          <li>Time-sensitive? Call or WhatsApp <a href="tel:+918448796169" style="color: #005a9e;">+91 84487 96169</a>.</li>
+        </ol>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #64748b;">Keep reference <strong>${input.enquiryId}</strong> for any follow-up on this enquiry.</p>
+    </div>
+    <div style="background-color: #f8fafc; padding: 14px 32px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; text-align: center;">
+      Coreenact Technologies • Microsoft Solutions Partner<br>
+      Global Delivery HQ: SRS Corporate Tower, Faridabad, New Delhi NCR, India • North America Hub: Mississauga, Canada
+    </div>
+  </div>
+</body>
+</html>
+`,
+  });
+
+  return {
+    sent: result.delivered,
+    to: input.email,
+    transport: result.transport,
+    ...(result.delivered ? {} : { reason: result.detail }),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Live-chat visitor messages reach the inbox too
+//
+// The widget hands the visitor a wa.me link and stores the session in memory,
+// which means an unread chat can sit there invisibly. One mail per session per
+// cooldown window keeps a fast conversation from flooding the inbox while still
+// putting a human on notice.
+// ---------------------------------------------------------------------------
+const LIVE_CHAT_ALERT_COOLDOWN_MS = 10 * 60 * 1000;
+const LIVE_CHAT_ALERTS_PER_HOUR_CAP = 30;
+
+const liveChatAlertCooldown = new Map<string, number>();
+let liveChatHourStartedAt = 0;
+let liveChatAlertsThisHour = 0;
+
+/** Returns null when an alert may go out, otherwise the reason it will not. */
+function claimLiveChatAlertSlot(sessionId: string): string | null {
+  const now = Date.now();
+
+  if (process.env.SEND_LIVE_CHAT_ALERT === "false") {
+    return "Live-chat alerts are disabled by SEND_LIVE_CHAT_ALERT=false.";
+  }
+
+  const lastSentAt = liveChatAlertCooldown.get(sessionId) || 0;
+  if (now - lastSentAt < LIVE_CHAT_ALERT_COOLDOWN_MS) {
+    return `An alert for this session went out ${Math.round((now - lastSentAt) / 60000)} minute(s) ago.`;
+  }
+
+  if (now - liveChatHourStartedAt > CONFIRMATION_HOUR_MS) {
+    liveChatHourStartedAt = now;
+    liveChatAlertsThisHour = 0;
+  }
+  if (liveChatAlertsThisHour >= LIVE_CHAT_ALERTS_PER_HOUR_CAP) {
+    return "Hourly live-chat alert limit reached.";
+  }
+
+  liveChatAlertCooldown.set(sessionId, now);
+  liveChatAlertsThisHour += 1;
+
+  if (liveChatAlertCooldown.size > 500) {
+    for (const [key, at] of liveChatAlertCooldown) {
+      if (now - at > LIVE_CHAT_ALERT_COOLDOWN_MS) liveChatAlertCooldown.delete(key);
+    }
+  }
+
+  return null;
+}
+
+async function sendLiveChatAlert(input: {
+  sessionId: string;
+  visitorName: string;
+  visitorPhone: string;
+  content: string;
+  replyLink: string;
+  whatsappUrl: string;
+  messageCount: number;
+}): Promise<{ delivered: boolean; transport: string; reason?: string }> {
+  const blockedReason = claimLiveChatAlertSlot(input.sessionId);
+  if (blockedReason) {
+    return { delivered: false, transport: "throttled", reason: blockedReason };
+  }
+
+  const safeName = escapeHtml(input.visitorName.slice(0, 80) || "Website Visitor");
+  const safePhone = escapeHtml(input.visitorPhone.slice(0, 40));
+  // Chat text is the visitor's own words, so it is escaped and clipped before it
+  // is rendered into a mail that lands in the company inbox.
+  const safeMessage = escapeHtml(input.content.slice(0, 2000));
+
+  const result = await sendNotificationMail({
+    to: NOTIFICATION_EMAILS,
+    subject: `[Live Chat] ${input.visitorName.slice(0, 40)} - session #${input.sessionId}`,
+    text:
+      `A visitor opened the live chat on coreenact.com.\n\n` +
+      `Visitor: ${input.visitorName}\n` +
+      `${input.visitorPhone ? `Phone: ${input.visitorPhone}\n` : ""}` +
+      `Session: #${input.sessionId} (${input.messageCount} message(s) so far)\n\n` +
+      `Message:\n"${input.content}"\n\n` +
+      `Reply live on their screen: ${input.replyLink}\n` +
+      `Or continue on WhatsApp: ${input.whatsappUrl}\n\n` +
+      `Note: nothing reaches the visitor until a consultant replies - the chat is not forwarded automatically.`,
+    html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Live chat enquiry - Coreenact</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b;">
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0;">
+    <div style="background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); padding: 22px 32px; color: #ffffff;">
+      <h1 style="margin: 0 0 6px 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">New live chat enquiry</h1>
+      <p style="margin: 0; font-size: 13px; opacity: 0.92;">Session #${escapeHtml(input.sessionId)} • ${input.messageCount} message(s)</p>
+    </div>
+    <div style="padding: 26px 32px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px;">
+        <tr>
+          <td style="padding: 7px 0; color: #64748b; width: 92px; vertical-align: top;">Visitor</td>
+          <td style="padding: 7px 0; color: #0f172a; font-weight: 600;">${safeName}</td>
+        </tr>
+        ${
+          safePhone
+            ? `<tr>
+          <td style="padding: 7px 0; color: #64748b; vertical-align: top;">Phone</td>
+          <td style="padding: 7px 0; color: #0f172a; font-weight: 600;">${safePhone}</td>
+        </tr>`
+            : ""
+        }
+      </table>
+      <div style="background-color: #f1f5f9; border-left: 3px solid #14b8a6; border-radius: 8px; padding: 16px 18px; margin-bottom: 22px;">
+        <p style="margin: 0 0 8px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b;">Their message</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #0f172a; white-space: pre-wrap;">${safeMessage}</p>
+      </div>
+      <p style="margin: 0 0 14px 0; font-size: 12px; line-height: 1.6; color: #b45309; background-color: #fffbeb; border-radius: 8px; padding: 12px 14px;">
+        This chat is <strong>not</strong> forwarded to your phone automatically. The visitor sees an acknowledgement, then waits. Answer below and it appears on their screen in real time.
+      </p>
+      <a href="${escapeHtml(input.replyLink)}" style="display: block; background-color: #005a9e; color: #ffffff; text-decoration: none; padding: 13px 18px; border-radius: 9px; font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 10px;">Reply on their screen now</a>
+      <a href="${escapeHtml(input.whatsappUrl)}" style="display: block; background-color: #f1f5f9; color: #0f172a; text-decoration: none; padding: 12px 18px; border-radius: 9px; font-size: 12px; font-weight: 600; text-align: center;">Open the WhatsApp thread instead</a>
+    </div>
+    <div style="background-color: #f8fafc; padding: 14px 32px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; text-align: center;">
+      Coreenact Technologies • Microsoft Solutions Partner • <a href="tel:+918448796169" style="color: #005a9e;">+91 84487 96169</a>
+    </div>
+  </div>
+</body>
+</html>
+`,
+  });
+
+  return {
+    delivered: result.delivered,
+    transport: result.transport,
+    ...(result.delivered ? {} : { reason: redactRecipients(result.detail) }),
+  };
+}
 
 app.post("/api/enquiry", async (req, res) => {
   try {
@@ -173,49 +474,28 @@ Reply directly to this email to follow up with ${name} (${email}).
 
     let emailDispatched = false;
     let smtpNote = "";
+    let deliveryTransport = "none";
 
-    // Microsoft 365 (Office 365) SMTP configuration
-    // Default SMTP host is smtp.office365.com, port 587 with STARTTLS
-    const smtpHost = process.env.SMTP_HOST || "smtp.office365.com";
-    const smtpPort = Number(process.env.SMTP_PORT) || 587;
-    const smtpUser = process.env.SMTP_USER || "Info@coreenact.com";
-    const smtpPass = process.env.SMTP_PASS;
+    // Hand the message to the configured transport: Microsoft Graph first, SMTP
+    // second. The outcome is reported to the browser but never thrown here -
+    // the enquiry itself is already accepted, and a mailbox hiccup must not
+    // look like a failed submission to the prospect.
+    const delivery = await sendNotificationMail({
+      to: NOTIFICATION_EMAILS,
+      replyTo: { name, email },
+      subject: emailSubject,
+      text: emailText,
+      html: emailHtml,
+    });
 
-    if (smtpPass) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: smtpHost,
-          port: smtpPort,
-          secure: smtpPort === 465,
-          requireTLS: true,
-          auth: {
-            user: smtpUser,
-            pass: smtpPass,
-          },
-          tls: {
-            ciphers: "SSLv3",
-            rejectUnauthorized: false,
-          },
-        });
+    emailDispatched = delivery.delivered;
+    deliveryTransport = delivery.transport;
+    smtpNote = delivery.detail;
 
-        await transporter.sendMail({
-          from: `"Coreenact Form Inquiries" <${smtpUser}>`,
-          to: recipient,
-          replyTo: `${name} <${email}>`,
-          subject: emailSubject,
-          text: emailText,
-          html: emailHtml,
-        });
-
-        emailDispatched = true;
-        smtpNote = `Direct email successfully dispatched to ${recipient} via Microsoft 365 plan.`;
-        console.log(`[MICROSOFT 365 SMTP SUCCESS] Form submission dispatched to ${recipient} from ${email}`);
-      } catch (smtpErr: any) {
-        console.error("[MICROSOFT 365 SMTP ERROR]:", smtpErr.message);
-        smtpNote = `Microsoft 365 SMTP delivery attempt returned: ${smtpErr.message}.`;
-      }
-    } else {
-      console.log(`[FORM SUBMISSION FOR ${recipient}]`, {
+    if (!delivery.delivered) {
+      // Keep the submission readable in the server log so an enquiry is never
+      // lost, even when no mail transport is configured.
+      console.log(`[FORM SUBMISSION STORED BUT NOT MAILED TO ${recipient}]`, {
         ref: enquiryId,
         source: sourceTitle,
         name,
@@ -226,13 +506,22 @@ Reply directly to this email to follow up with ${name} (${email}).
         office: selectedOfficeOrTime,
         notes,
       });
-      smtpNote = `Inquiry processed for ${recipient}. To enable automated background SMTP dispatch, specify SMTP_PASS in environment variables.`;
     }
+
+    // Copy the prospect, independent of the internal notification: one failing
+    // does not decide the other.
+    const confirmation = await sendEnquiryConfirmation({
+      name,
+      email,
+      service: selectedService,
+      enquiryId,
+      receivedAt: formattedDate,
+    });
 
     // Generate pre-filled mailto URL for immediate 1-click fallback in Outlook or any email client
     const mailtoSubject = encodeURIComponent(`[Coreenact ${sourceTag}] ${name} - ${selectedService}`);
     const mailtoBody = encodeURIComponent(
-      `Hello Coreenact Team (Info@coreenact.com),\n\n` +
+      `Hello Coreenact Team (${PUBLIC_INBOX_EMAIL}),\n\n` +
       `Here is a new consultation inquiry from the Coreenact web portal:\n\n` +
       `• Name: ${name}\n` +
       `• Work Email: ${email}\n` +
@@ -243,16 +532,20 @@ Reply directly to this email to follow up with ${name} (${email}).
       `• Requirements / Notes:\n${notes || "N/A"}\n\n` +
       `Reference ID: ${enquiryId}`
     );
-    const mailtoUrl = `mailto:${recipient}?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const mailtoUrl = `mailto:${PUBLIC_INBOX_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
     return res.json({
       success: true,
-      message: `Inquiry successfully routed to ${recipient}`,
-      targetEmail: recipient,
+      message: `Inquiry successfully routed to ${PUBLIC_INBOX_EMAIL}`,
+      targetEmail: PUBLIC_INBOX_EMAIL,
       enquiryId,
       emailDispatched,
       provider: "Microsoft 365",
-      smtpNote,
+      transport: deliveryTransport,
+      // Redacted because delivery.detail names every recipient, and this field
+      // is readable in the browser's network tab.
+      smtpNote: redactRecipients(smtpNote),
+      autoReply: confirmation,
       mailtoUrl,
     });
   } catch (err: any) {
@@ -264,17 +557,77 @@ Reply directly to this email to follow up with ${name} (${email}).
   }
 });
 
-// Diagnostic endpoint to check Microsoft 365 email configuration
+// Diagnostic endpoint to check Microsoft 365 email configuration.
+// Reports readiness only - never a credential, and never the internal list.
 app.get("/api/email-status", (_req, res) => {
+  const transport = mailTransportStatus();
   res.json({
-    targetEmail: TARGET_NOTIFICATION_EMAIL,
-    provider: "Microsoft 365 Email Plan",
-    smtpHost: process.env.SMTP_HOST || "smtp.office365.com",
-    smtpPort: Number(process.env.SMTP_PORT) || 587,
-    smtpUser: process.env.SMTP_USER || "Info@coreenact.com",
-    smtpConfigured: Boolean(process.env.SMTP_PASS),
-    status: "active",
+    provider: "Microsoft 365",
+    publicInbox: PUBLIC_INBOX_EMAIL,
+    recipientCount: NOTIFICATION_EMAILS.length,
+    status: transport.activeTransport === "none" ? "not_configured" : "active",
+    ...transport,
   });
+});
+
+// Operator-triggered delivery check. Sends one message to the configured
+// recipients so Graph permissions and the secret can be verified without
+// filling in the contact form. Rate-limited because it is reachable without a
+// login and every call costs a real mailbox write.
+let lastTestMailAt = 0;
+
+app.post("/api/email-test", async (_req, res) => {
+  try {
+    const transport = mailTransportStatus();
+    if (transport.activeTransport === "none") {
+      return res.status(503).json({
+        success: false,
+        error: "No mail transport is configured. Set GRAPH_CLIENT_SECRET for Microsoft Graph, or SMTP_PASS for SMTP.",
+        missingGraphSettings: transport.graph.missingSettings,
+      });
+    }
+
+    const sinceLastTest = Date.now() - lastTestMailAt;
+    if (lastTestMailAt > 0 && sinceLastTest < 30_000) {
+      return res.status(429).json({
+        success: false,
+        error: `A test message was sent ${Math.round(sinceLastTest / 1000)}s ago. Wait 30 seconds between tests.`,
+      });
+    }
+
+    const stamp = new Date().toLocaleString("en-US", { timeZoneName: "short" });
+    const result = await sendNotificationMail({
+      to: NOTIFICATION_EMAILS,
+      subject: "[Coreenact Mail Test] Delivery check",
+      text: `Coreenact mail delivery test sent at ${stamp} through the active transport.`,
+      html: `
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b;">
+  <div style="max-width: 560px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow:hidden;">
+    <div style="background: linear-gradient(135deg, #005a9e 0%, #0078D4 100%); padding: 20px 28px; color: #ffffff;">
+      <h2 style="margin: 0; font-size: 18px;">Mail delivery test</h2>
+    </div>
+    <div style="padding: 22px 28px; font-size: 13px; line-height: 1.7; color: #334155;">
+      <p style="margin: 0 0 10px 0;">If this message reached the inbox, the Microsoft 365 credential and permissions are both working.</p>
+      <p style="margin: 0; color: #64748b;">Sent ${stamp} from the Coreenact web backend.</p>
+    </div>
+  </div>
+</div>`,
+    });
+
+    lastTestMailAt = Date.now();
+    return res.status(result.delivered ? 200 : 502).json({
+      success: result.delivered,
+      transport: result.transport,
+      detail: redactRecipients(result.detail),
+      pendingRetries: mailTransportStatus().pendingRetries.length,
+    });
+  } catch (err: any) {
+    console.error("Mail test error:", err);
+    return res.status(500).json({
+      success: false,
+      error: err.message || "Failed to run the mail test.",
+    });
+  }
 });
 
 // In-Memory Leads Store for Copilot Studio Site Agent
@@ -357,7 +710,7 @@ app.get("/api/agent/config", (_req, res) => {
     ],
     enableLeadCapture: true,
     leadCapturePrompt: "Would you like our certified Microsoft Solution Architects to prepare a free estimate or schedule a discovery session?",
-    targetNotificationEmail: TARGET_NOTIFICATION_EMAIL,
+    targetNotificationEmail: PUBLIC_INBOX_EMAIL,
     poweredBy: "Microsoft Solutions Partner - Coreenact Technologies",
   });
 });
@@ -410,58 +763,75 @@ app.post("/api/leads", async (req, res) => {
 
     leadsStore.unshift(newLead);
 
-    // Also attempt email notification to TARGET_NOTIFICATION_EMAIL
-    const smtpHost = process.env.SMTP_HOST || "smtp.office365.com";
-    const smtpPort = Number(process.env.SMTP_PORT) || 587;
-    const smtpUser = process.env.SMTP_USER || "Info@coreenact.com";
-    const smtpPass = process.env.SMTP_PASS;
+    // Notify the same inbox the contact forms use, so a lead captured by the
+    // site agent lands beside a form enquiry rather than in a separate pile.
+    const leadDigest = [
+      `Lead ID: ${newLead.id}`,
+      `Score: ${newLead.score}/100 (${newLead.stage.toUpperCase()})`,
+      `Captured: ${new Date(newLead.createdAt).toLocaleString("en-US", { timeZoneName: "short" })}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "N/A"}`,
+      `Company: ${company || "N/A"}`,
+      `Area of Interest: ${interest}`,
+      `Timeline: ${timeframe}`,
+      `Requirements & Notes: ${notes || "None provided"}`,
+      ...(chatSnippet ? [`Chat Context: ${chatSnippet}`] : []),
+    ];
 
-    if (smtpPass) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: smtpHost,
-          port: smtpPort,
-          secure: smtpPort === 465,
-          requireTLS: true,
-          auth: { user: smtpUser, pass: smtpPass },
-          tls: { ciphers: "SSLv3", rejectUnauthorized: false },
-        });
-
-        await transporter.sendMail({
-          from: `"Coreenact Copilot Agent" <${smtpUser}>`,
-          to: TARGET_NOTIFICATION_EMAIL,
-          replyTo: `${name} <${email}>`,
-          subject: `[High-Intent Lead: ${newLead.score}/100] ${name} (${company || "Company"}) - ${interest}`,
-          text: `
+    const leadDelivery = await sendNotificationMail({
+      to: NOTIFICATION_EMAILS,
+      replyTo: { name, email },
+      subject: `[High-Intent Lead: ${newLead.score}/100] ${name} (${company || "Company"}) - ${interest}`,
+      text: `
 NEW QUALIFIED LEAD CAPTURED VIA COREENACT COPILOT STUDIO AGENT
 ==============================================================
-Lead ID: ${newLead.id}
-Score: ${newLead.score}/100 (${newLead.stage.toUpperCase()})
-Date: ${new Date(newLead.createdAt).toLocaleString()}
+${leadDigest.join("\n")}
 
-PROSPECT DETAILS:
-• Name: ${name}
-• Email: ${email}
-• Phone: ${phone || "N/A"}
-• Company: ${company || "N/A"}
-• Area of Interest: ${interest}
-• Timeline: ${timeframe}
-• Requirements & Notes: ${notes || "None provided"}
-${chatSnippet ? `\n• Chat Context:\n${chatSnippet}\n` : ""}
 ==============================================================
 Routed automatically to Coreenact Enterprise CRM.
-          `,
-        });
-        console.log(`[LEAD NOTIFICATION SENT] Dispatched lead ${leadId} to ${TARGET_NOTIFICATION_EMAIL}`);
-      } catch (err: any) {
-        console.warn(`[LEAD NOTIFICATION EMAIL FAILED]:`, err.message);
-      }
+      `,
+      // Graph delivers a single HTML body, so the lead needs one too. Values are
+      // escaped because every field here arrived from a browser.
+      html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>[High-Intent Lead] ${escapeHtml(name)}</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b;">
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0;">
+    <div style="background: linear-gradient(135deg, #005a9e 0%, #0078D4 100%); padding: 24px 32px; color: #ffffff;">
+      <h1 style="margin: 0 0 6px 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">High-Intent Lead • Site Agent</h1>
+      <p style="margin: 0; font-size: 13px; opacity: 0.9;">Score ${newLead.score}/100 • ${newLead.stage.toUpperCase()} • Ref ${escapeHtml(newLead.id)}</p>
+    </div>
+    <div style="padding: 24px 32px; font-size: 13px; line-height: 1.8; color: #334155;">
+${leadDigest.map((line) => `      <div>${escapeHtml(line)}</div>`).join("\n")}
+    </div>
+    <div style="background-color: #f8fafc; padding: 14px 32px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; text-align: center;">
+      Coreenact Technologies • Microsoft Solutions Partner • Reply goes to ${escapeHtml(email)}
+    </div>
+  </div>
+</body>
+</html>
+`,
+    });
+
+    if (leadDelivery.delivered) {
+      console.log(`[LEAD NOTIFICATION SENT] Dispatched lead ${leadId} to ${TARGET_NOTIFICATION_EMAIL}`);
+    } else {
+      console.warn(`[LEAD NOTIFICATION EMAIL FAILED]:`, leadDelivery.detail);
     }
 
     return res.json({
       success: true,
       message: "Lead successfully recorded in Coreenact CRM pipeline.",
       lead: newLead,
+      notification: {
+        delivered: leadDelivery.delivered,
+        transport: leadDelivery.transport,
+      },
     });
   } catch (err: any) {
     console.error("Lead submission error:", err);
@@ -618,7 +988,35 @@ app.post("/api/live-chat/message", async (req, res) => {
     session.messages.push(autoBotMsg);
     broadcastToSession(sessionId, autoBotMsg);
 
-    console.log(`[WHATSAPP DISPATCH] Visitor message routed for session ${sessionId} to WhatsApp ${WHATSAPP_TARGET_NUMBER}: "${content.trim()}"`);
+    const visitorMessageCount = session.messages.filter((entry) => entry.sender === "visitor").length;
+
+    // The only real path from this chat to a human: a wa.me link stays in the
+    // visitor's browser until they choose to open it, so mail the team instead
+    // of pretending the message was forwarded.
+    let notification: { delivered: boolean; transport: string; reason?: string };
+    try {
+      notification = await sendLiveChatAlert({
+        sessionId,
+        visitorName: session.visitorName,
+        visitorPhone: session.visitorPhone || "",
+        content: content.trim(),
+        replyLink,
+        whatsappUrl: whatsappDirectUrl,
+        messageCount: visitorMessageCount,
+      });
+    } catch (alertError: any) {
+      notification = {
+        delivered: false,
+        transport: "none",
+        reason: alertError?.message || "Live-chat alert failed.",
+      };
+    }
+
+    console.log(
+      notification.delivered
+        ? `[LIVE CHAT ALERT MAILED] session ${sessionId} (${visitorMessageCount} visitor message(s)) via ${notification.transport}`
+        : `[LIVE CHAT ALERT NOT MAILED] session ${sessionId}: ${notification.reason || notification.transport}`
+    );
 
     return res.json({
       success: true,
@@ -627,6 +1025,7 @@ app.post("/api/live-chat/message", async (req, res) => {
       session,
       whatsappDirectUrl,
       whatsappPhone: WHATSAPP_DISPLAY_PHONE,
+      notification,
     });
   } catch (err: any) {
     console.error("Live chat message error:", err);
@@ -1609,6 +2008,10 @@ async function startServer() {
   }
 
   const server = http.createServer(app);
+
+  // Retry anything the mail outbox is holding, so a Graph or SMTP blip during
+  // a quiet hour still gets delivered while this process is up.
+  startOutboxTimer();
 
   const wss = new WebSocketServer({ server, path: "/live-chat-ws" });
 

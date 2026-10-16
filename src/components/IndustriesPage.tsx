@@ -2,81 +2,38 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
   Factory,
-  GraduationCap,
-  ShoppingBag,
-  Zap,
-  Briefcase,
-  HardHat,
-  Ship,
-  Stethoscope,
-  Truck,
   CheckCircle2,
   AlertTriangle,
   ArrowRight,
   Calendar,
-  Layers,
 } from "lucide-react";
 import { INDUSTRIES_CATALOG } from "../data/coreenactData";
+import {
+  INDUSTRY_IMAGES,
+  INDUSTRY_MS_APP,
+  getIndustryIcon,
+} from "../data/industriesMeta";
 import { DynamicsIcon, MicrosoftLogo, MicrosoftAppBadge } from "./icons/MicrosoftIcons";
-
-const INDUSTRY_IMAGES: Record<string, string> = {
-  manufacturing: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=75",
-  fmcg: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=75",
-  retail: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=75",
-  education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=75",
-  "professional-services": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=75",
-  construction: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=75",
-  "maritime-logistics": "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1400&q=75",
-  healthcare: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=75",
-  distribution: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
-};
-
-const INDUSTRY_MS_APP: Record<string, "business-central" | "power-bi" | "copilot" | "teams" | "power-apps" | "azure" | "dataverse" | "power-automate"> = {
-  manufacturing: "business-central",
-  fmcg: "power-bi",
-  retail: "business-central",
-  education: "business-central",
-  "professional-services": "teams",
-  construction: "power-apps",
-  "maritime-logistics": "azure",
-  healthcare: "dataverse",
-  distribution: "power-automate",
-};
 
 interface IndustriesPageProps {
   onOpenContact: () => void;
+  /** Sends the visitor to the industry's own page. Omitted, cards stay tabs. */
+  onOpenIndustry?: (id: string) => void;
 }
 
 export const IndustriesPage: React.FC<IndustriesPageProps> = ({
   onOpenContact,
+  onOpenIndustry,
 }) => {
   const [selectedIndustryId, setSelectedIndustryId] = useState<string>(INDUSTRIES_CATALOG[0].id);
   const activeIndustry =
     INDUSTRIES_CATALOG.find((ind) => ind.id === selectedIndustryId) || INDUSTRIES_CATALOG[0];
 
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case "Factory":
-        return <Factory className="w-5 h-5" />;
-      case "GraduationCap":
-        return <GraduationCap className="w-5 h-5" />;
-      case "ShoppingBag":
-        return <ShoppingBag className="w-5 h-5" />;
-      case "Zap":
-        return <Zap className="w-5 h-5" />;
-      case "Briefcase":
-        return <Briefcase className="w-5 h-5" />;
-      case "HardHat":
-        return <HardHat className="w-5 h-5" />;
-      case "Ship":
-        return <Ship className="w-5 h-5" />;
-      case "Stethoscope":
-        return <Stethoscope className="w-5 h-5" />;
-      case "Truck":
-        return <Truck className="w-5 h-5" />;
-      default:
-        return <Layers className="w-5 h-5" />;
-    }
+  // A card is a tab first and a page link second: without a router it can only
+  // swap the spotlight below it.
+  const handleCardSelect = (id: string) => {
+    setSelectedIndustryId(id);
+    onOpenIndustry?.(id);
   };
 
   return (
@@ -113,7 +70,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
               }`}
             >
               <div className="w-7 h-7 rounded flex items-center justify-center">
-                {getIcon(ind.iconName)}
+                {getIndustryIcon(ind.iconName)}
               </div>
               <span className="text-xs font-semibold leading-tight line-clamp-1">
                 {ind.name}
@@ -161,7 +118,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                {getIcon(activeIndustry.iconName)}
+                {getIndustryIcon(activeIndustry.iconName)}
               </div>
               <div>
                 <p className="text-sm sm:text-base text-blue-700 dark:text-sky-400 font-bold mt-0.5">
@@ -269,7 +226,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
           {INDUSTRIES_CATALOG.map((ind) => (
             <div
               key={ind.id}
-              onClick={() => setSelectedIndustryId(ind.id)}
+              onClick={() => handleCardSelect(ind.id)}
               className={`rounded-2xl cursor-pointer transition-all duration-300 border text-left overflow-hidden group hover:shadow-lg ${
                 ind.id === selectedIndustryId
                   ? "bg-slate-50 dark:bg-slate-800/80 border-blue-600 dark:border-sky-500 shadow-md ring-2 ring-blue-500/20"
@@ -301,7 +258,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
               <div className="p-5 sm:p-6">
               <div className="flex items-center justify-between mb-3">
                 <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-blue-600 dark:text-sky-400 shadow-2xs">
-                  {getIcon(ind.iconName)}
+                  {getIndustryIcon(ind.iconName)}
                 </div>
                 <span className="text-xs font-mono font-bold text-blue-600 dark:text-sky-400">
                   {ind.resultMetric.value}
@@ -310,7 +267,11 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
               <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">{ind.name}</h4>
               <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed">{ind.tagline}</p>
               <div className="text-xs font-semibold text-blue-600 dark:text-sky-400 flex items-center gap-1 group-hover:text-blue-700 transition">
-                <span>View Full Industry Blueprint</span>
+                <span>
+                  {onOpenIndustry
+                    ? "See More: Full Industry Page"
+                    : "View Full Industry Blueprint"}
+                </span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </div>
               </div>

@@ -2,41 +2,27 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
   Briefcase,
-  CloudLightning,
-  ShieldCheck,
-  Globe2,
-  FileCheck,
-  Lock,
-  Headphones,
   CheckCircle2,
   ArrowRight,
   Calendar,
-  Layers,
   Award,
-  TrendingUp,
 } from "lucide-react";
 import { SERVICES_CATALOG } from "../data/coreenactData";
+import { SERVICE_MS_APP, getServiceIcon } from "../data/solutionsMeta";
+import { ServiceItem } from "../types";
 import { MicrosoftAppBadge, MicrosoftLogo } from "./icons/MicrosoftIcons";
-
-const SERVICE_MS_APP: Record<string, "business-central" | "azure" | "partner" | "teams" | "power-bi"> = {
-  "erp-consulting": "business-central",
-  "nav-migration": "azure",
-  "erp-audit": "partner",
-  "global-rollouts": "teams",
-  "india-localization": "business-central",
-  "security-governance": "azure",
-  "managed-services": "partner",
-  "digital-marketing": "power-bi",
-};
 
 interface ServicesPageProps {
   onOpenContact: () => void;
   onNavigateDigitalMarketing?: () => void;
+  /** Routes to /services/:slug. Falls back to the inline tab view when absent. */
+  onOpenService?: (id: string) => void;
 }
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({
   onOpenContact,
   onNavigateDigitalMarketing,
+  onOpenService,
 }) => {
   const coreErpServices = SERVICES_CATALOG.filter(
     (s) => s.id !== "digital-marketing"
@@ -55,27 +41,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     setActiveServiceId(serviceId);
   };
 
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case "Briefcase":
-        return <Briefcase className="w-5 h-5" />;
-      case "CloudLightning":
-        return <CloudLightning className="w-5 h-5" />;
-      case "ShieldCheck":
-        return <ShieldCheck className="w-5 h-5" />;
-      case "Globe2":
-        return <Globe2 className="w-5 h-5" />;
-      case "FileCheck":
-        return <FileCheck className="w-5 h-5" />;
-      case "Lock":
-        return <Lock className="w-5 h-5" />;
-      case "Headphones":
-        return <Headphones className="w-5 h-5" />;
-      case "TrendingUp":
-        return <TrendingUp className="w-5 h-5" />;
-      default:
-        return <Layers className="w-5 h-5" />;
+  /**
+   * The quick-access grid means a dedicated page now, so it navigates. Digital
+   * Marketing is the one practice that predates /services/:slug and keeps its own
+   * address, and without a router wired in the card still switches the tab view.
+   */
+  const openPracticePage = (svc: ServiceItem) => {
+    if (svc.id === "digital-marketing" || !onOpenService) {
+      handleServiceSelect(svc.id);
+      return;
     }
+    onOpenService(svc.id);
   };
 
   return (
@@ -114,7 +90,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800"
               }`}
             >
-              {getIcon(svc.iconName)}
+              {getServiceIcon(svc.iconName, "w-4 h-4")}
               <span>{svc.title}</span>
               {isDigitalMarketing && (
                 <ArrowRight className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -264,7 +240,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             return (
               <div
                 key={svc.id}
-                onClick={() => handleServiceSelect(svc.id)}
+                onClick={() => openPracticePage(svc)}
                 className={`rounded-2xl cursor-pointer transition-all duration-200 border text-left overflow-hidden flex flex-col ${
                   svc.id === activeServiceId
                     ? "bg-blue-50/50 dark:bg-slate-800 border-blue-400 shadow-md"
@@ -283,7 +259,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/95 backdrop-blur border border-blue-200 flex items-center justify-center text-blue-600 shadow-sm">
-                    {getIcon(svc.iconName)}
+                    {getServiceIcon(svc.iconName)}
                   </div>
                   <div className="absolute top-3 right-3">
                     <MicrosoftAppBadge app={SERVICE_MS_APP[svc.id] || "business-central"} size="sm" />
@@ -304,7 +280,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     <span>
                       {isDigitalMarketing
                         ? "Open Dedicated Digital Marketing Page"
-                        : "View Full Practice Scope"}
+                        : onOpenService
+                          ? "Open Dedicated Practice Page"
+                          : "View Full Practice Scope"}
                     </span>
                     <ArrowRight className="w-3 h-3" />
                   </div>
