@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import confetti from "canvas-confetti";
 import {
   Sparkles,
   ArrowRight,
@@ -11,7 +10,6 @@ import {
   RefreshCw,
   FileCheck2,
   Sliders,
-  Search,
   Bot,
   Code2,
   ShieldCheck,
@@ -236,7 +234,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("nav-migration");
   const [activeTab, setActiveTab] = useState<"topology" | "copilot" | "statutory" | "code">("topology");
   const [isGenerating, setIsGenerating] = useState(false);
-  const [customPrompt, setCustomPrompt] = useState("");
   const [copiedCode, setCopiedCode] = useState(false);
   const [activeDraggableWidgets, setActiveDraggableWidgets] = useState<string[]>([
     "gl-revenue",
@@ -258,23 +255,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
     setTimeout(() => {
       setIsGenerating(false);
     }, 450);
-  };
-
-  const handleSimulateCustomGenerate = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customPrompt.trim()) return;
-    setIsGenerating(true);
-    try {
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ["#0078D4", "#005a9e", "#38bdf8", "#60a5fa"],
-      });
-    } catch {}
-    setTimeout(() => {
-      setIsGenerating(false);
-    }, 600);
   };
 
   const handleCopyCode = () => {
@@ -481,7 +461,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <Sparkles className="w-4 h-4 text-blue-600 dark:text-sky-400" />
-                  <span>Choose or Simulate an Enterprise Blueprint Scenario:</span>
+                  <span>Choose an Enterprise Blueprint Scenario:</span>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -510,28 +490,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                   );
                 })}
               </div>
-
-              {/* Custom Prompt Input */}
-              <form onSubmit={handleSimulateCustomGenerate} className="flex gap-2">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={customPrompt}
-                    onChange={(e) => setCustomPrompt(e.target.value)}
-                    placeholder="Or type custom prompt: e.g. 'Automate Shopify orders into Business Central GL with GST'..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={isGenerating}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center gap-2 transition cursor-pointer disabled:opacity-50"
-                >
-                  <Wand2 className="w-4 h-4" />
-                  <span>{isGenerating ? "Synthesizing..." : "Generate"}</span>
-                </button>
-              </form>
             </div>
 
             {/* Blueprint Simulator Body */}
