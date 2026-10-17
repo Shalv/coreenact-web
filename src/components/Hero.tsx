@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { RefreshCw, Coins, FileCheck2 } from "lucide-react";
 import { TechIcon, CopilotIcon } from "./icons/MicrosoftIcons";
 
@@ -13,6 +13,13 @@ import { TechIcon, CopilotIcon } from "./icons/MicrosoftIcons";
  */
 const HERO_VIDEO_SRC = "/hero-sphere.mp4";
 const HERO_POSTER_SRC = "/hero-sphere-poster.jpg";
+
+/**
+ * How long the stage stays pinned, as a multiple of the viewport. The copy
+ * cross-fade is driven by scroll progress across this distance, so a taller
+ * track means a slower, calmer swap.
+ */
+const HERO_TRACK_VH = 250;
 
 // Microsoft certified practice badges (order preserved for the carousel)
 const CERTIFIED_PRACTICES = [
@@ -69,6 +76,7 @@ const PILLAR_CARDS: {
 export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   // Honour reduced-motion: hold the still poster frame and never start the loop.
   useEffect(() => {
@@ -85,69 +93,137 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
     }
   }, [prefersReducedMotion]);
 
+  // --- Scroll choreography -------------------------------------------------
+  // The stage below is pinned for the length of the track, so scroll progress
+  // across it becomes the clock for the copy: the first block holds, then lifts
+  // away as the second arrives. Same shape as the Squarespace reference, where
+  // the two taglines are fixed-position blocks whose opacity and translate are
+  // rewritten from scroll position.
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start start", "end end"],
+  });
+
+  // The first block fades in place rather than lifting away: it sits directly
+  // under the headline, so any upward drift would smear it across the type.
+  const primaryOpacity = useTransform(scrollYProgress, [0, 0.18, 0.4, 0.5], [1, 1, 0, 0]);
+  const secondaryOpacity = useTransform(scrollYProgress, [0.42, 0.64, 1], [0, 1, 1]);
+  const secondaryY = useTransform(scrollYProgress, [0.42, 0.64], [44, 0]);
+  // The prompt only earns its place while the hero is untouched.
+  const promptOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
+
   return (
     <>
-      <section
-        id="hero"
-        className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-black pt-32 text-white sm:pt-36 lg:pt-40"
-      >
-        {/* Background: white particle sphere looping on black. The top offset
-            matches the section's pt-*, so the padding band above reads as empty
-            black and the sphere sits clear of the top edge. object-cover keeps
-            the sphere centred and filling its box at any aspect ratio. */}
-        <video
-          ref={videoRef}
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-32 -z-20 w-full object-cover sm:top-36 lg:top-40"
-          poster={HERO_POSTER_SRC}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source src={HERO_VIDEO_SRC} type="video/mp4" />
-        </video>
-
-        {/* Edge vignette: keeps the sphere bright, sinks the corners. */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.5)_72%,rgba(0,0,0,0.88)_100%)]" />
-
-        {/* Centre wash: gives the copy something to sit on without hiding the
-            sphere. Without it the subtext fights the densest part of the cloud. */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_66%_48%_at_50%_52%,rgba(0,0,0,0.55),rgba(0,0,0,0)_72%)]" />
-
-        {/* Centred proposition. The 36rem cap keeps the copy inside the ~700px
-            particle sphere; 25px of padding on all sides insets the copy from
-            the block edges. */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 mx-auto w-full max-w-[36rem] p-[25px] text-center"
-        >
-          <h1 className="text-balance font-normal leading-[1.12] tracking-[-0.02em] text-[clamp(1.5rem,2.6vw,2.35rem)] [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">
-            Orchestrate your business with
-            <br />
-            Microsoft Dynamics 365
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-[34rem] text-balance text-base leading-[1.65] text-white/[0.72] [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]">
-            Microsoft Solutions Partner for Business Applications — ERP
-            modernization, India GST &amp; e&#8209;Invoicing localization, and
-            24/7 managed support.
-          </p>
-
-          <div className="mt-10">
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="inline-flex items-center justify-center rounded-md bg-white px-9 py-3.5 text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-black transition-colors duration-300 hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+      <section id="hero" className="relative isolate w-full bg-black text-white">
+        {/* Scroll track. The stage sticks to the top for this distance, which is
+            what gives the copy room to cross-fade rather than blink. */}
+        <div ref={trackRef} className="relative" style={{ height: `${HERO_TRACK_VH}vh` }}>
+          <div className="sticky top-0 isolate flex h-screen items-center justify-center overflow-hidden pt-32 sm:pt-36 lg:pt-40">
+            {/* Background: white particle sphere looping on black. The top offset
+                matches the stage's pt-*, so the padding band above reads as empty
+                black and the sphere sits clear of the top edge. object-cover keeps
+                the sphere centred and filling its box at any aspect ratio. */}
+            <video
+              ref={videoRef}
+              className="pointer-events-none absolute inset-x-0 bottom-0 top-32 -z-20 w-full object-cover sm:top-36 lg:top-40"
+              poster={HERO_POSTER_SRC}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              tabIndex={-1}
             >
-              Get Started
-            </button>
+              <source src={HERO_VIDEO_SRC} type="video/mp4" />
+            </video>
+
+            {/* Edge vignette: keeps the sphere bright, sinks the corners. */}
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.5)_72%,rgba(0,0,0,0.88)_100%)]" />
+
+            {/* Centre wash: gives the copy something to sit on without hiding the
+                sphere. Without it the subtext fights the densest part of the cloud. */}
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_66%_48%_at_50%_52%,rgba(0,0,0,0.55),rgba(0,0,0,0)_72%)]" />
+
+            {/* The 36rem cap keeps the copy inside the ~700px particle sphere;
+                25px of padding on all sides insets it from the block edges. */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+              className="relative z-10 mx-auto w-full max-w-[36rem] p-[25px] text-center"
+            >
+              <h1 className="text-balance font-normal leading-[1.12] tracking-[-0.02em] text-[clamp(1.5rem,2.6vw,2.35rem)] [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">
+                Orchestrate your business with
+                <br />
+                Microsoft Dynamics 365
+              </h1>
+
+              {/* Both blocks occupy the same grid cell, so the swap is a fade
+                  rather than a reflow and the column height stays put. */}
+              <div className="mt-6 grid">
+                <motion.div
+                  style={prefersReducedMotion ? undefined : { opacity: primaryOpacity }}
+                  className="col-start-1 row-start-1"
+                >
+                  <p className="mx-auto max-w-[34rem] text-balance text-base leading-[1.65] text-white/[0.72] [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]">
+                    Microsoft Solutions Partner for Business Applications — ERP
+                    modernization, India GST &amp; e&#8209;Invoicing localization,
+                    and 24/7 managed support.
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  style={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: secondaryOpacity, y: secondaryY }
+                  }
+                  className="col-start-1 row-start-1"
+                >
+                  <p className="mx-auto max-w-[34rem] text-balance text-base leading-[1.65] text-white/[0.72] [text-shadow:0_2px_18px_rgba(0,0,0,0.6)]">
+                    Ready to modernize? Talk to our Microsoft Solutions Partner
+                    team about your migration.
+                  </p>
+
+                  <div className="mt-8">
+                    <button
+                      type="button"
+                      onClick={onOpenContact}
+                      className="inline-flex items-center justify-center rounded-md bg-white px-9 py-3.5 text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-black transition-colors duration-300 hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                    >
+                      Get Started
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Scroll prompt: bounces, and gets out of the way once you scroll. */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 1.2, ease: "easeOut" }}
+              className="pointer-events-none absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+            >
+              <motion.div style={prefersReducedMotion ? undefined : { opacity: promptOpacity }}>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.4}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-7 w-7 animate-bounce text-white/60 motion-reduce:animate-none"
+                >
+                  <path d="M12 4v15" />
+                  <path d="M6 13l6 6 6-6" />
+                </svg>
+              </motion.div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Below-the-fold band: pillar cards + certified practices carousel */}
