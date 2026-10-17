@@ -33,7 +33,12 @@ type ExpressApp = (req: Request, res: Response) => unknown;
 
 async function loadApp(): Promise<ExpressApp> {
   if (!pendingApp) {
-    pendingApp = import("../server")
+    // "../server.js", not "../server": the function runs as an ES module, and
+    // ESM resolution never appends an extension, so an extension-less specifier
+    // fails with ERR_MODULE_NOT_FOUND on /var/task/server even when the
+    // transpiled server.js sits right there. TypeScript maps .js back to the
+    // .ts source, so this still typechecks and still bundles.
+    pendingApp = import("../server.js")
       .then((mod: any) => {
         const handler = mod?.default ?? mod?.app;
         if (typeof handler !== "function") {
