@@ -6,6 +6,7 @@ import { CaseStudies } from "./components/CaseStudies";
 import { GlobalHubs } from "./components/GlobalHubs";
 import { TechStackShowcase } from "./components/TechStackShowcase";
 import { Footer } from "./components/Footer";
+import { MorePossibilitiesSection } from "./components/MorePossibilitiesSection";
 import { ContactModal } from "./components/ContactModal";
 import { AddonsListCard } from "./components/AddonsListCard";
 import { AddonDetailModal } from "./components/AddonDetailModal";
@@ -895,6 +896,9 @@ export default function App() {
               onGroundLocation={handleGroundLocation}
               onOpenContact={() => handleOpenContact()}
             />
+
+            {/* 8. More possibilities. Always your control. (Section before Footer) */}
+            <MorePossibilitiesSection onOpenContact={handleOpenContact} />
           </>
         )}
 
