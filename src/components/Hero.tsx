@@ -89,13 +89,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
     <>
       <section
         id="hero"
-        className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-black text-white"
+        className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-black pt-32 text-white sm:pt-36 lg:pt-40"
       >
-        {/* Background: white particle sphere looping on black. object-cover keeps
-            the sphere centred and filling the viewport at any aspect ratio. */}
+        {/* Background: white particle sphere looping on black. The top offset
+            matches the section's pt-*, so the padding band above reads as empty
+            black and the sphere sits clear of the top edge. object-cover keeps
+            the sphere centred and filling its box at any aspect ratio. */}
         <video
           ref={videoRef}
-          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-32 -z-20 w-full object-cover sm:top-36 lg:top-40"
           poster={HERO_POSTER_SRC}
           autoPlay
           muted
