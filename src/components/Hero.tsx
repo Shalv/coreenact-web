@@ -116,13 +116,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_66%_48%_at_50%_52%,rgba(0,0,0,0.55),rgba(0,0,0,0)_72%)]" />
 
         {/* Centred proposition. The 36rem cap keeps the copy inside the ~700px
-            particle sphere; the heavier top padding drops it below the vertical
-            centre so it clears the nav and the sphere's top arc. */}
+            particle sphere; 25px of padding on all sides insets the copy from
+            the block edges. */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 mx-auto w-full max-w-[36rem] px-6 pt-40 pb-20 text-center"
+          className="relative z-10 mx-auto w-full max-w-[36rem] p-[25px] text-center"
         >
           <h1 className="text-balance font-normal leading-[1.12] tracking-[-0.02em] text-[clamp(1.5rem,2.6vw,2.35rem)] [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">
             Orchestrate your business with
