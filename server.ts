@@ -4,11 +4,18 @@ import path from "path";
 import fs from "fs";
 import { GoogleGenAI, ThinkingLevel, GenerateVideosOperation } from "@google/genai";
 import dotenv from "dotenv";
+// The .js suffix on this local module is not a typo and not optional for the
+// deployment: on Vercel server.ts is transpiled and executed as an ES module,
+// where a specifier must name the file Node really resolves. Node reported it
+// verbatim: "Cannot find module '/var/task/mailTransport' imported from
+// /var/task/server.js. Did you mean to import ./mailTransport.js?".
+// TypeScript with moduleResolution "bundler", tsx in dev and esbuild for
+// dist/server.cjs all map the .js specifier back onto mailTransport.ts.
 import {
   mailTransportStatus,
   sendNotificationMail,
   startOutboxTimer,
-} from "./mailTransport";
+} from "./mailTransport.js";
 import { WebSocketServer, WebSocket } from "ws";
 
 dotenv.config();
