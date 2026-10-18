@@ -132,7 +132,6 @@ const useServiceLayout = (nodes: ServiceNode[]) =>
 
 export const AnimatedSphere: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
   const frameRef = useRef(0);
   const { isDark } = useTheme();
@@ -140,21 +139,6 @@ export const AnimatedSphere: React.FC = () => {
   const [failedAssets, setFailedAssets] = useState<Record<string, boolean>>({});
   const [coreAssetFailed, setCoreAssetFailed] = useState(false);
   const layout = useServiceLayout(SERVICES);
-
-  // Guarantee seamless video playback across browsers
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      video.defaultMuted = true;
-      video.muted = true;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((err) => {
-          console.warn("Hero video autoplay fallback:", err);
-        });
-      }
-    }
-  }, []);
 
   // Responsive badge and layout positioning loop
   useEffect(() => {
@@ -245,10 +229,10 @@ export const AnimatedSphere: React.FC = () => {
   };
 
   const coreGlowStyle: React.CSSProperties = {
-    opacity: isDark ? 0.75 : 0.65,
+    opacity: isDark ? 0.95 : 0.9,
     filter: isDark
-      ? "brightness(1.15) saturate(1.1) drop-shadow(0 0 20px rgba(56,189,248,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.65))"
-      : "drop-shadow(0 6px 14px rgba(2,32,71,0.18)) drop-shadow(0 0 12px rgba(0,90,158,0.10))",
+      ? "brightness(1.15) saturate(1.1) drop-shadow(0 0 24px rgba(56,189,248,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.65))"
+      : "drop-shadow(0 6px 14px rgba(2,32,71,0.18)) drop-shadow(0 0 16px rgba(0,90,158,0.15))",
   };
 
   return (
@@ -258,27 +242,6 @@ export const AnimatedSphere: React.FC = () => {
       role="img"
       aria-label="3D particle sphere background with orbiting Microsoft and CoreEnact ecosystem badges"
     >
-      {/* 3D Rotating Particle Sphere Video Background */}
-      <div className="absolute inset-0 z-[1] flex items-center justify-center overflow-hidden pointer-events-none select-none">
-        <video
-          ref={videoRef}
-          id="hero-particle-video"
-          data-testid="hero-background-video"
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-hidden="true"
-          className="h-full w-full object-contain pointer-events-none select-none transition-all duration-300 dark:mix-blend-screen mix-blend-multiply dark:opacity-95 opacity-85"
-          style={{
-            filter: isDark ? "none" : "invert(1) hue-rotate(180deg) brightness(0.92)",
-            WebkitMaskImage: "radial-gradient(circle at center, black 46%, transparent 72%)",
-            maskImage: "radial-gradient(circle at center, black 46%, transparent 72%)",
-          }}
-        >
-          <source src="/hero-particle-sphere.mp4" type="video/mp4" />
-        </video>
-      </div>
 
       {/* Centerpiece: Translucent Business Central Core Logo floating in the particle field */}
       <div
