@@ -5,7 +5,6 @@ import { SolutionsGrid } from "./components/SolutionsGrid";
 import { CaseStudies } from "./components/CaseStudies";
 import { Footer } from "./components/Footer";
 import { ContactModal } from "./components/ContactModal";
-import { AddonsListCard } from "./components/AddonsListCard";
 import { AddonDetailModal } from "./components/AddonDetailModal";
 import { AddonsDrawer } from "./components/AddonsDrawer";
 import { AddonItem, ADDONS_LIST } from "./data/addonsData";
@@ -596,29 +595,6 @@ export default function App() {
               onOpenItem={handleOpenSolutionItem}
             />
 
-            {/* 3. Business Central Add-on Suite Showcase */}
-            <section id="addons" className="py-16 bg-[#040817] text-white border-y border-blue-900/40 relative overflow-hidden">
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="text-center mb-8">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/60 text-sky-300 text-xs font-mono mb-3">
-                    <span className="w-2 h-2 bg-[#0078d4] inline-block shadow-xs shadow-blue-500/50" />
-                    <span>MICROSOFT DYNAMICS 365 BC EXTENSIONS</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-heading">
-                    Business Central Add-on Suite
-                  </h2>
-                  <p className="text-sm text-slate-300 max-w-xl mx-auto mt-2">
-                    Pre-built enterprise add-ons that integrate directly with Business Central to automate workflows, capture approvals, and bridge external channels.
-                  </p>
-                </div>
-
-                <AddonsListCard
-                  onSelectAddon={handleSelectAddon}
-                  onOpenConsultation={(addonName) => handleOpenContact(addonName)}
-                />
-              </div>
-            </section>
-
             {/* 4. Proof - enterprise case studies */}
             <CaseStudies
               onOpenContact={() => handleOpenContact()}
@@ -802,6 +778,7 @@ export default function App() {
       {/* Dark Footer as requested */}
       <Footer
         onNavigate={handleNavigate}
+        onOpenAddons={openAddonsDrawer}
       />
 
       {/* Floating Action Button for Add-on Suite */}
