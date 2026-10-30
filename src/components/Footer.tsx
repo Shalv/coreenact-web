@@ -28,9 +28,11 @@ const ADVISOR_AVATARS = [
 interface FooterProps {
   /** A page name or a catalog detail path such as /services/erp-audit. */
   onNavigate?: (target: PageType | string) => void;
+  /** Opens the add-on drawer; the suite no longer has a section on the landing page. */
+  onOpenAddons?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAddons }) => {
   const [istTime, setIstTime] = useState<string>("");
   const [estTime, setEstTime] = useState<string>("");
 
@@ -471,7 +473,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("home", "#addons")}
+                  onClick={() => {
+                    if (onOpenAddons) {
+                      onOpenAddons();
+                      return;
+                    }
+                    handleLink("home", "#addons");
+                  }}
                   className="hover:text-blue-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-cyan-400 transition" />
