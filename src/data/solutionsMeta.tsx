@@ -42,7 +42,6 @@ export const PILLAR_BANNER_IMAGES: Record<string, string> = {
   "run-transform": dynamicsCoreImg,
   "data-ai-insights": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1600&q=80",
   "scale-localize": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80",
-  "secure-govern": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80",
   "ai-productivity": aiProductivityImg,
   "edcore-solution": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80",
 };
@@ -51,7 +50,6 @@ export const PILLAR_GRADIENTS: Record<string, string> = {
   "run-transform": "from-blue-600 via-indigo-600 to-cyan-500",
   "data-ai-insights": "from-purple-600 via-pink-600 to-indigo-600",
   "scale-localize": "from-emerald-500 via-teal-500 to-cyan-500",
-  "secure-govern": "from-amber-500 via-orange-500 to-red-500",
   "ai-productivity": "from-cyan-500 via-blue-600 to-indigo-600",
   "edcore-solution": "from-rose-600 via-red-600 to-amber-500",
 };
@@ -75,11 +73,6 @@ export const SOLUTION_ITEM_IMAGES: Record<string, string> = {
   "Global ERP Rollouts": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
   "India Localization & Statutory Compliance": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80",
   "NAV to Cloud Migration": "https://images.unsplash.com/photo-1619410283995-43d9134e7656?auto=format&fit=crop&w=800&q=80",
-
-  // Secure & Govern
-  "Security & Role Governance (RBAC)": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
-  "ERP Audit & Health Check": "https://images.unsplash.com/photo-1573166364366-3f4f8b1857ea?auto=format&fit=crop&w=800&q=80",
-  "24/7 Managed Services & Support": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
 
   // AI & Productivity (Agentic AI)
   "Microsoft Copilot for Business Central": aiProductivityImg,
@@ -107,9 +100,6 @@ export const ITEM_TAGS: Record<string, string> = {
   "Global ERP Rollouts": "Multi-Entity Core",
   "India Localization & Statutory Compliance": "NIC GST & e-Invoice",
   "NAV to Cloud Migration": "C/AL to AL Refactoring",
-  "Security & Role Governance (RBAC)": "Entra ID & SoD",
-  "ERP Audit & Health Check": "Architectural Diagnostics",
-  "24/7 Managed Services & Support": "SLA Operations Desk",
   "Microsoft Copilot for Business Central": "Generative Copilot",
   "Custom Agentic AI Solutions": "Multi-Agent Orchestration",
   "Digital Transformation Advisory": "Executive Roadmap",
