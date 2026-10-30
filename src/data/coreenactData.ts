@@ -169,35 +169,6 @@ export const SOLUTION_PILLARS = [
     ],
   },
   {
-    id: "secure-govern",
-    title: "Secure & Govern",
-    subtitle: "Enterprise Compliance, ERP Health Check & Managed Care",
-    badge: "Governance",
-    color: "from-amber-600 to-orange-600",
-    textColor: "text-amber-400",
-    borderColor: "border-amber-500/30",
-    bgLight: "bg-amber-500/10",
-    description:
-      "Ensure business systems remain resilient, fully compliant with international standards, and continuously optimized.",
-    items: [
-      {
-        name: "Security & Role Governance (RBAC)",
-        description: "Fine-grained permissions, segregation of duties (SoD), and Microsoft Entra ID integration to protect sensitive records.",
-        features: ["Role-Based Access Controls", "Segregation of Duties Matrices", "Conditional Access & MFA", "Comprehensive Audit Logging"],
-      },
-      {
-        name: "ERP Audit & Health Check",
-        description: "Deep architectural diagnostic assessing code cleanliness, database indexes, integration latency, and license utilization.",
-        features: ["Custom Code Diagnostics", "Performance Bottleneck Analysis", "License Optimization Review", "Actionable 30-Day Fix Plan"],
-      },
-      {
-        name: "24/7 Managed Services & Support",
-        description: "Dedicated SLA-driven support team ensuring continuous uptime, monthly feature rollouts, and user training.",
-        features: ["Tier 1-3 Support Desk", "Automated Health Monitoring", "Major Release Wave Testing", "Dedicated Solution Architect"],
-      },
-    ],
-  },
-  {
     id: "ai-productivity",
     title: "AI & Productivity",
     subtitle: "Microsoft Copilot, Agentic AI & Intelligent Workflows",
