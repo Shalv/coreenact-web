@@ -33,9 +33,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
     reduced
       ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
       : {
-          initial: { opacity: 0, y: 22, filter: "blur(8px)" },
+          initial: { opacity: 0, y: 18, filter: "blur(6px)" },
           animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 0.85, ease: EASE.premium, delay },
+          transition: { duration: 1.05, ease: EASE.premium, delay },
         };
 
   /**
@@ -48,9 +48,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
     reduced
       ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
       : {
-          initial: { opacity: 0, y: 12, filter: "blur(9px)" },
+          initial: { opacity: 0, y: 9, filter: "blur(7px)" },
           animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 1.05, ease: EASE.premium, delay },
+          transition: { duration: 1.35, ease: EASE.premium, delay },
         };
 
   // The fold's only way down is the drawing's own run sheet: the scroll cue and
@@ -64,10 +64,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
   return (
     <>
       {/* =========================================================================
-          HERO: a full-bleed stage. There is no background painted here - the site's
-          own fixed backdrop is the surface, so the fold shares one space with every
-          other route. The manufacturing process drawing runs on it, sparks drift
-          over the drawing, and the caption sits centred - one gesture, one screen.
+          HERO: a full-bleed stage. The ground is one continuous clip of ambient
+          light laid over the site's own fixed backdrop, so the fold shares one
+          space with every other route but is lit harder. The manufacturing
+          process drawing runs on it, sparks drift over the drawing, and the
+          caption sits centred - one gesture, one screen.
           ========================================================================= */}
       <section
         id="hero"
@@ -83,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                      On white it is set as an engineering stamp: mono, wide tracking,
                      a saturated blue at reduced weight so it never competes. */}
               <motion.div
-                {...riseIn(0.1)}
+                {...riseIn(0.12)}
                 className="flex items-center justify-center gap-3"
               >
                 <span className="h-px w-8 bg-gradient-to-r from-transparent to-blue-600/35 sm:w-12 dark:to-sky-300/70" />
@@ -103,16 +104,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                      carries real weight and tight tracking - ink on paper needs
                      neither glow nor letter-spacing to hold together. */}
               <h1 className="px-display text-slate-900 dark:text-white text-[1.5rem] font-bold sm:text-[2.45rem] lg:text-[3.15rem] 2xl:text-[3.5rem] select-none">
-                <motion.span {...lineIn(0.22)} className="block">
+                <motion.span {...lineIn(0.3)} className="block">
                   Elevate Enterprise ERP with
                 </motion.span>
                 <motion.span
-                  {...lineIn(0.36)}
+                  {...lineIn(0.5)}
                   className="block bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 bg-clip-text text-transparent"
                 >
                   Microsoft Dynamics 365
                 </motion.span>
-                <motion.span {...lineIn(0.5)} className="block text-slate-700 dark:text-slate-100">
+                <motion.span {...lineIn(0.7)} className="block text-slate-700 dark:text-slate-100">
                   &amp; Copilot
                 </motion.span>
               </h1>
@@ -124,14 +125,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                      from statement to explanation. */}
               <div className="mx-auto max-w-2xl space-y-3">
                 <motion.p
-                  {...lineIn(0.66)}
+                  {...lineIn(0.9)}
                   className="text-base font-medium leading-relaxed text-slate-700 sm:text-[1.05rem] dark:text-slate-100"
                 >
                   At Coreenact, Design Intelligence is built upon the belief that AI should unlock
                   human expertise and operational velocity, not replace it.
                 </motion.p>
                 <motion.p
-                  {...lineIn(0.78)}
+                  {...lineIn(1.05)}
                   className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300"
                 >
                   We combine two decades of enterprise solution architecture with modern
@@ -142,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
 
               {/* 4. Actions: one raised object, two lines of text */}
               <motion.div
-                {...riseIn(0.92)}
+                {...riseIn(1.25)}
                 className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 pt-1"
               >
                 <MagneticButton
@@ -180,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                     claims elsewhere: the practice age, the add-on module count
                     and the support coverage. Nothing is estimated. */}
               <motion.div
-                {...riseIn(1.06)}
+                {...riseIn(1.45)}
                 className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-slate-200 pt-6 dark:border-white/12"
               >
                 <div className="flex items-baseline gap-2">
@@ -222,7 +223,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: reduced ? 0 : 1.35 }}
+            transition={{ duration: 1, delay: reduced ? 0 : 1.75 }}
             className="group mt-8 flex items-center justify-center gap-3 text-slate-500 transition-colors hover:text-slate-900 sm:mt-12 dark:text-slate-300 dark:hover:text-white"
             aria-label="Scroll to the solutions and add-ons section"
           >

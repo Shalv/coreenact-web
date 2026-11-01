@@ -8,17 +8,22 @@ import { useMotionReduced } from "../../lib/motion";
  * demand, schedule, materials, procurement, then shop floor, quality,
  * warehouse and ledger - plumbed together with work moving along the lines.
  *
- * It is drawn rather than filmed for three reasons: it stays crisp at any
- * viewport (a 800px clip upscaled to 1578px cannot), it costs no bytes over the
- * wire, and every element can be given a real process name instead of abstract
- * motion. The composition deliberately leaves the centre column empty - that is
- * where the headline sits - so the plant lives in the margins and the words stand
- * on shade.
+ * It is drawn rather than photographed for three reasons: it stays crisp at any
+ * viewport (footage upscaled to 1578px cannot), every element can be given a
+ * real process name instead of abstract motion, and it scales down to nothing on
+ * a slow connection. The clip behind it in HeroFilm only supplies light - this
+ * layer is what says what the practice actually does. The composition
+ * deliberately leaves the centre column empty, which is where the headline sits,
+ * so the plant lives in the margins and the words stand on shade.
  *
  * Two layouts are drawn, never both: a wide one for desktop, where the caption
  * column leaves the flanks free, and a tall one for phones, where the flow
  * descends through the middle. Under reduced motion nothing loops, nothing
  * travels and the gears stop, but the drawing itself stays complete.
+ *
+ * The cadence is deliberately slow - eleven seconds to walk a spine, a minute
+ * and a half per gear turn - because a plant that hums reads as work, while one
+ * that flickers reads as a screensaver.
  */
 
 /* --- The stages, in the order a plant actually runs them ------------------- */
@@ -274,21 +279,21 @@ const Wide = ({ animate }: { animate: boolean }) => (
         key={`flow-${i}`}
         className="px-stream-flow"
         d={d}
-        style={{ animationDuration: i > 1 ? "15s" : "11s", animationDelay: `-${i * 2.4}s` }}
+        style={{ animationDuration: i > 1 ? "23s" : "17s", animationDelay: `-${i * 3.6}s` }}
       />
     ))}
     {animate && (
       <>
-        <Packet d={SPINE_LEFT} dur={7} delay={0} />
-        <Packet d={SPINE_LEFT} dur={7} delay={3.5} />
-        <Packet d={SPINE_RIGHT} dur={7} delay={1.8} />
-        <Packet d={SPINE_RIGHT} dur={7} delay={5.2} />
-        <Packet d={TRANSFER} dur={13} delay={0} />
-        <Packet d={TRANSFER} dur={13} delay={4.4} />
-        <Packet d={TRANSFER} dur={13} delay={8.8} />
-        <Packet d={FEEDBACK} dur={13} delay={2.2} />
-        <Packet d={FEEDBACK} dur={13} delay={6.6} />
-        <Packet d={FEEDBACK} dur={13} delay={10} />
+        <Packet d={SPINE_LEFT} dur={11} delay={0} />
+        <Packet d={SPINE_LEFT} dur={11} delay={5.5} />
+        <Packet d={SPINE_RIGHT} dur={11} delay={2.8} />
+        <Packet d={SPINE_RIGHT} dur={11} delay={8.2} />
+        <Packet d={TRANSFER} dur={19} delay={0} />
+        <Packet d={TRANSFER} dur={19} delay={6.3} />
+        <Packet d={TRANSFER} dur={19} delay={12.6} />
+        <Packet d={FEEDBACK} dur={19} delay={3.2} />
+        <Packet d={FEEDBACK} dur={19} delay={9.5} />
+        <Packet d={FEEDBACK} dur={19} delay={15.8} />
       </>
     )}
 
@@ -351,13 +356,13 @@ const Tall = ({ animate }: { animate: boolean }) => (
 
     <path className="px-stream" d={T_SPINE} />
     <path className="px-stream" d={T_LOOP} />
-    <path className="px-stream-flow" d={T_SPINE} style={{ animationDuration: "13s" }} />
-    <path className="px-stream-flow" d={T_LOOP} style={{ animationDuration: "17s", animationDelay: "-4s" }} />
+    <path className="px-stream-flow" d={T_SPINE} style={{ animationDuration: "19s" }} />
+    <path className="px-stream-flow" d={T_LOOP} style={{ animationDuration: "25s", animationDelay: "-6s" }} />
     {animate && (
       <>
-        <Packet d={T_SPINE} dur={11} delay={0} />
-        <Packet d={T_SPINE} dur={11} delay={5.5} />
-        <Packet d={T_LOOP} dur={9} delay={2} />
+        <Packet d={T_SPINE} dur={16} delay={0} />
+        <Packet d={T_SPINE} dur={16} delay={8} />
+        <Packet d={T_LOOP} dur={14} delay={3} />
       </>
     )}
 
@@ -417,6 +422,15 @@ export const ManufacturingProcess: React.FC<ManufacturingProcessProps> = ({ clas
             <stop className="px-glow-0" offset="0%" />
             <stop className="px-glow-1" offset="100%" />
           </radialGradient>
+          {/* One vertical ramp shared by every plate in the drawing. Object
+              bounding box, so each chip gets its own highlight at the top and
+              its own cool base at the bottom - which is what makes them read as
+              glass sitting on the lit canvas rather than as outlined pills. */}
+          <linearGradient id="pxChipGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop className="px-chip-g-0" offset="0%" />
+            <stop className="px-chip-g-1" offset="54%" />
+            <stop className="px-chip-g-2" offset="100%" />
+          </linearGradient>
         </defs>
 
         <rect width="100%" height="100%" fill="url(#pxStageGlow)" />

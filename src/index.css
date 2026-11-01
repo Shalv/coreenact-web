@@ -165,6 +165,83 @@
   to { transform: translate3d(9px, -5px, 0); }
 }
 
+/* --- Hero light room -------------------------------------------------------
+   Depth on a white canvas comes from light, not from colour: one soft beam the
+   composition sits in, three slow fields of tinted light drifting past it, and a
+   long specular pass that crosses the fold the way light crosses a glass surface.
+   Every cycle is long and every alpha is low, so the fold reads as a lit room
+   rather than a coloured screen. Under reduced motion the blanket rule at the
+   foot of this file stops every loop here, and each layer falls back to the
+   still state written in its own base rule - beam full, sweep gone. */
+@keyframes px-aura-a {
+  0%, 100% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50%      { transform: translate3d(5%, 4%, 0) scale(1.14); }
+}
+
+@keyframes px-aura-b {
+  0%, 100% { transform: translate3d(4%, 3%, 0) scale(1.08); }
+  50%      { transform: translate3d(-5%, -4%, 0) scale(0.92); }
+}
+
+@keyframes px-beam-breathe {
+  0%, 100% { opacity: 0.78; }
+  50%      { opacity: 1; }
+}
+
+@keyframes px-sweep-pass {
+  0%           { transform: translate3d(-34%, 0, 0); opacity: 0; }
+  9%           { opacity: 0.9; }
+  30%          { opacity: 0.9; }
+  41%, 100%    { transform: translate3d(142%, 0, 0); opacity: 0; }
+}
+
+@keyframes px-ken-burns {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50%      { transform: scale(1.045) translate3d(-1%, 0.7%, 0); }
+}
+
+.px-beam {
+  background: var(--px-beam);
+  animation: px-beam-breathe 22s ease-in-out infinite;
+}
+
+.px-aura {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.px-aura-a { background: var(--px-aura-1); animation: px-aura-a 46s ease-in-out infinite; }
+.px-aura-b { background: var(--px-aura-2); animation: px-aura-b 58s ease-in-out infinite; }
+.px-aura-c { background: var(--px-aura-3); animation: px-aura-a 74s ease-in-out infinite reverse; }
+
+/* Paints nothing until it travels: the still state of a light pass is no pass. */
+.px-sweep {
+  background: var(--px-sweep);
+  opacity: 0;
+  filter: blur(22px);
+  will-change: transform, opacity;
+  animation: px-sweep-pass 19s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/* Idle breathing of the drawing, so the stage keeps moving when the visitor
+   does not. It rides its own wrapper - a CSS transform and a motion transform
+   on one element would cancel each other out. */
+.px-ken-burns { animation: px-ken-burns 34s ease-in-out infinite; }
+
+/* The film push. A stock clip stops looking like a stock clip the moment it is
+   given a slow, endless move - 52 seconds for a 5 second loop, so the eye never
+   finds the seam. Its own element, and deliberately a different period from the
+   drawing above it: two layers breathing in lockstep read as one cheap
+   animation instead of one lit room. */
+@keyframes px-film-push {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50%      { transform: scale(1.07) translate3d(-1.2%, 0.9%, 0); }
+}
+
+.px-film-push { animation: px-film-push 52s ease-in-out infinite; will-change: transform; }
+
 .px-stream {
   fill: none;
   stroke: var(--px-stream);
@@ -178,52 +255,52 @@
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-dasharray: 8 24;
-  animation: px-stream-flow 11s linear infinite;
+  animation: px-stream-flow 17s linear infinite;
 }
 
 .px-gear {
   transform-box: fill-box;
   transform-origin: center;
-  animation: px-gear-spin 58s linear infinite;
+  animation: px-gear-spin 92s linear infinite;
 }
 
 .px-gear-rev {
   animation-direction: reverse;
-  animation-duration: 41s;
+  animation-duration: 66s;
 }
 
 .px-node-ring {
   stroke: var(--px-ring);
   transform-box: fill-box;
   transform-origin: center;
-  animation: px-ring-pulse 6.4s ease-out infinite;
+  animation: px-ring-pulse 9.6s ease-out infinite;
 }
 
 .px-belt-run {
-  animation: px-belt-run 5.6s linear infinite;
+  animation: px-belt-run 9.2s linear infinite;
 }
 
 .px-spark-line {
   fill: none;
   stroke: var(--px-flow);
   stroke-dasharray: 1;
-  animation: px-draw-hold 9s ease-in-out infinite;
+  animation: px-draw-hold 14s ease-in-out infinite;
 }
 
 .px-bar {
   fill: var(--px-bar);
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: px-bar-breathe 7.2s ease-in-out infinite;
+  animation: px-bar-breathe 11.4s ease-in-out infinite;
 }
 
 .px-lamp {
   fill: var(--px-packet);
-  animation: px-lamp 4.2s ease-in-out infinite;
+  animation: px-lamp 6.6s ease-in-out infinite;
 }
 
 .px-drift-layer {
-  animation: px-stage-drift 38s ease-in-out infinite alternate;
+  animation: px-stage-drift 64s ease-in-out infinite alternate;
 }
 
 .px-proc-label {
@@ -1089,11 +1166,23 @@ html.dark [class*="bg-clip-text"][class*="text-transparent"][class*="from-blue-6
    The stage paints no base colour. The hero sits on the same fixed backdrop
    every route uses - PremiumBackdrop - so the drawing runs over the site's own
    space instead of over a panel of its own.
+
+   The washes are deliberately thin. They used to be five layers of white stacked
+   on white, which flattened the drawing to a smear without adding any depth -
+   white cannot shade white. Now the stage gets its depth from light: the beam
+   and aura fields sit *under* the drawing as tinted luminance, and the washes
+   only do two jobs - hold a pale plate under the caption so the words stay
+   readable, and cool the outer edge so the fold has a boundary.
    =========================================================================== */
 :root {
   --px-grid: rgba(29, 95, 224, 0.055);
   --px-hair: rgba(29, 95, 224, 0.14);
-  --px-chip-fill: rgba(255, 255, 255, 0.88);
+  /* The chips are glass plates, not outlined pills: a vertical ramp from
+     near-white at the top to cool tint at the bottom, so each one catches the
+     light that the beam is holding in the room. */
+  --px-chip-g-0: rgba(255, 255, 255, 0.98);
+  --px-chip-g-1: rgba(247, 251, 255, 0.94);
+  --px-chip-g-2: rgba(225, 238, 255, 0.86);
   --px-chip-edge: rgba(29, 95, 224, 0.16);
   --px-icon: rgba(29, 95, 224, 0.6);
   --px-gear: rgba(29, 95, 224, 0.12);
@@ -1107,12 +1196,24 @@ html.dark [class*="bg-clip-text"][class*="text-transparent"][class*="from-blue-6
   --px-bar: rgba(29, 95, 224, 0.26);
   --px-glow-0: rgba(37, 99, 235, 0.1);
   --px-glow-1: rgba(255, 255, 255, 0);
-  --px-scrim-flat: rgba(255, 255, 255, 0.5);
-  --px-scrim-plate: radial-gradient(64% 54% at 50% 50%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 74%);
-  --px-scrim-top: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
-  --px-scrim-vignette: radial-gradient(120% 80% at 50% 42%, rgba(255, 255, 255, 0) 42%, rgba(241, 245, 249, 0.9) 100%);
-  --px-scrim-cast: linear-gradient(135deg, rgba(219, 234, 254, 0.5), rgba(255, 255, 255, 0) 42%, rgba(231, 235, 251, 0.5));
-  --px-grain-opacity: 0.05;
+  /* Light room. Alphas stay under a sixth, because on white a tint that is any
+     stronger stops being light and starts being a background. */
+  --px-beam: radial-gradient(56% 42% at 50% 30%, rgba(59, 130, 246, 0.15), rgba(99, 102, 241, 0.055) 52%, rgba(255, 255, 255, 0) 78%);
+  --px-aura-1: radial-gradient(closest-side, rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0) 72%);
+  --px-aura-2: radial-gradient(closest-side, rgba(2, 132, 199, 0.13), rgba(2, 132, 199, 0) 70%);
+  --px-aura-3: radial-gradient(closest-side, rgba(99, 102, 241, 0.12), rgba(99, 102, 241, 0) 70%);
+  --px-sweep: linear-gradient(104deg, rgba(255, 255, 255, 0) 0%, rgba(186, 230, 253, 0.5) 42%, rgba(255, 255, 255, 0.85) 50%, rgba(199, 210, 254, 0.45) 58%, rgba(255, 255, 255, 0) 100%);
+  --px-scrim-flat: rgba(255, 255, 255, 0.26);
+  --px-scrim-plate: radial-gradient(58% 50% at 50% 48%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 72%);
+  --px-scrim-top: linear-gradient(to bottom, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0));
+  /* The foot of the fold. The film is a lit surface and the section below it
+     paints pure white, so the hero's ground has to be handed back to white
+     inside the stage - otherwise the clip ends on a visible horizontal seam. */
+  --px-scrim-bottom: linear-gradient(to top, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.42) 42%, rgba(255, 255, 255, 0));
+  --px-scrim-vignette: radial-gradient(125% 85% at 50% 38%, rgba(255, 255, 255, 0) 56%, rgba(226, 232, 240, 0.6) 100%);
+  --px-scrim-cast: linear-gradient(122deg, rgba(219, 234, 254, 0.42), rgba(255, 255, 255, 0) 44%, rgba(224, 231, 255, 0.34));
+  --px-film-opacity: 0.7;
+  --px-grain-opacity: 0.035;
   --px-grain-blend: multiply;
   --px-spark: 29, 95, 224;
   --px-spark-pointer: 2, 132, 199;
@@ -1121,7 +1222,9 @@ html.dark [class*="bg-clip-text"][class*="text-transparent"][class*="from-blue-6
 html.dark {
   --px-grid: rgba(125, 180, 255, 0.055);
   --px-hair: rgba(125, 180, 255, 0.13);
-  --px-chip-fill: rgba(6, 12, 22, 0.74);
+  --px-chip-g-0: rgba(15, 28, 52, 0.84);
+  --px-chip-g-1: rgba(9, 18, 36, 0.8);
+  --px-chip-g-2: rgba(18, 34, 64, 0.74);
   --px-chip-edge: rgba(125, 211, 252, 0.2);
   --px-icon: rgba(165, 206, 250, 0.72);
   --px-gear: rgba(96, 165, 250, 0.16);
@@ -1135,14 +1238,23 @@ html.dark {
   --px-bar: rgba(96, 165, 250, 0.34);
   --px-glow-0: rgba(37, 78, 148, 0.3);
   --px-glow-1: rgba(4, 7, 13, 0);
+  /* In a dark room the same four layers become emitted light instead of
+     reflected, so they carry more alpha and no blur is needed on the sweep. */
+  --px-beam: radial-gradient(56% 42% at 50% 30%, rgba(56, 132, 255, 0.22), rgba(79, 70, 229, 0.1) 52%, rgba(4, 7, 13, 0) 78%);
+  --px-aura-1: radial-gradient(closest-side, rgba(37, 99, 235, 0.34), rgba(37, 99, 235, 0) 72%);
+  --px-aura-2: radial-gradient(closest-side, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0) 70%);
+  --px-aura-3: radial-gradient(closest-side, rgba(124, 58, 237, 0.22), rgba(124, 58, 237, 0) 70%);
+  --px-sweep: linear-gradient(104deg, rgba(255, 255, 255, 0) 0%, rgba(125, 211, 252, 0.18) 44%, rgba(226, 240, 255, 0.3) 50%, rgba(129, 140, 248, 0.16) 56%, rgba(255, 255, 255, 0) 100%);
   /* Washes are deliberately lighter than they were when the stage carried its
      own black: the aurora, grid and sphere of the site backdrop are meant to
      read through the hero. Only the plate under the caption stays strong. */
   --px-scrim-flat: rgba(4, 7, 13, 0.34);
   --px-scrim-plate: radial-gradient(62% 52% at 50% 50%, rgba(4, 7, 13, 0.82), rgba(4, 7, 13, 0) 74%);
   --px-scrim-top: linear-gradient(to bottom, rgba(4, 7, 13, 0.72), rgba(4, 7, 13, 0));
+  --px-scrim-bottom: linear-gradient(to top, rgba(4, 7, 13, 0.94), rgba(4, 7, 13, 0.45) 42%, rgba(4, 7, 13, 0));
   --px-scrim-vignette: radial-gradient(120% 80% at 50% 42%, rgba(4, 7, 13, 0) 44%, rgba(4, 7, 13, 0.32) 100%);
   --px-scrim-cast: linear-gradient(135deg, rgba(23, 37, 84, 0.26), rgba(4, 7, 13, 0) 45%, rgba(30, 27, 75, 0.22));
+  --px-film-opacity: 0.26;
   --px-grain-opacity: 0.04;
   --px-grain-blend: overlay;
   --px-spark: 148, 197, 253;
@@ -1152,7 +1264,10 @@ html.dark {
 /* The drawing, named by part. */
 .px-grid-line { stroke: var(--px-grid); }
 .px-hair-line { stroke: var(--px-hair); }
-.px-chip { fill: var(--px-chip-fill); stroke: var(--px-chip-edge); }
+.px-chip { fill: url(#pxChipGlass); stroke: var(--px-chip-edge); }
+.px-chip-g-0 { stop-color: var(--px-chip-g-0); }
+.px-chip-g-1 { stop-color: var(--px-chip-g-1); }
+.px-chip-g-2 { stop-color: var(--px-chip-g-2); }
 .px-chip-icon { fill: none; stroke: var(--px-icon); }
 .px-gear-host { fill: none; stroke: var(--px-gear); }
 .px-glow-0 { stop-color: var(--px-glow-0); }
@@ -1163,8 +1278,15 @@ html.dark {
 .px-scrim-flat { background: var(--px-scrim-flat); }
 .px-scrim-plate { background: var(--px-scrim-plate); }
 .px-scrim-top { background: var(--px-scrim-top); }
+.px-scrim-bottom { background: var(--px-scrim-bottom); }
 .px-scrim-vignette { background: var(--px-scrim-vignette); }
 .px-scrim-cast { background: var(--px-scrim-cast); }
+
+/* The clip is used as a light plate, not as a picture. It is the brightest
+   thing in the stack, so it holds the ground the fold stands on, and it is
+   deliberately not opaque: the tint the backdrop is drifting underneath has to
+   keep coming through it, or the room goes flat the moment the video loops. */
+.px-film { opacity: var(--px-film-opacity); }
 
 .px-stage-grain {
   opacity: var(--px-grain-opacity);

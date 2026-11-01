@@ -7,15 +7,18 @@ import { useTheme } from "../../context/ThemeContext";
  * ---------------------------------------------------------------------------
  * The fixed layer every page sits on. It is theme-split on purpose.
  *
- * Light (the default): the canvas is pure white and stays that way. Nothing is
- * painted behind the content - no wash, no aurora, no grid, no particles. Depth
- * in this direction comes entirely from sculpted surfaces and the shadows they
- * cast, which is what makes the cards read as physical objects on a gallery
- * wall instead of panels on a coloured screen.
+ * Light (the default): the canvas stays white, but it is no longer empty. One
+ * soft beam sits where the eye lands and three fields of tinted light drift
+ * through the room on cycles of 46 to 74 seconds. No alpha in this direction is
+ * above a sixth, so the surface still reads as paper - it is paper with a light
+ * on it, which is what gives the sculpted cards something to be lit by and
+ * something to cast a shadow against.
  *
  * Dark: the original cinematic layer is kept intact - tinted wash, three slow
- * aurora fields, blueprint grid, particle constellation, the particle-sphere
- * video and grain - because in a dark room light is what creates the depth.
+ * aurora fields, blueprint grid, particle constellation and grain - because in a
+ * dark room light is what creates the depth. The one background video the site
+ * used to run here is gone; the only footage on the site is the hero's light
+ * plate, which HeroFilm lays onto the fold.
  */
 
 const AURORA = [
@@ -44,10 +47,23 @@ export const PremiumBackdrop: React.FC = () => {
     setMotionAllowed(allowed);
   }, []);
 
-  // Pure white canvas. Kept as a real element so the layer stack in App.tsx
-  // does not shift when the theme changes.
+  // The lit white room. Kept as a real element so the layer stack in App.tsx
+  // does not shift when the theme changes, and fixed so the light stays put
+  // while the page moves through it.
   if (!isDark) {
-    return <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-white" />;
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
+      >
+        <div className="px-beam absolute inset-0" />
+        <div className="absolute inset-0">
+          <div className="px-aura px-aura-a left-[-18%] top-[-22%] h-[72vh] w-[72vh]" />
+          <div className="px-aura px-aura-b right-[-16%] top-[4%] h-[60vh] w-[60vh]" />
+          <div className="px-aura px-aura-c left-[26%] bottom-[-26%] h-[64vh] w-[64vh]" />
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -81,20 +97,6 @@ export const PremiumBackdrop: React.FC = () => {
             "radial-gradient(120% 90% at 50% 0%, #000 8%, rgba(0,0,0,0.35) 42%, transparent 78%)",
         }}
       />
-
-      {/* Particle video */}
-      {motionAllowed && (
-        <video
-          className="absolute right-[-10%] top-0 hidden h-[110vh] w-[70vw] object-cover opacity-[0.16] mix-blend-screen lg:block"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-          src="/hero-particle-sphere.mp4"
-        />
-      )}
 
       {/* Constellation */}
       <div className="absolute inset-0">{motionAllowed ? <ParticleField /> : null}</div>
