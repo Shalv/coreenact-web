@@ -4,10 +4,17 @@ import { useMotionReduced } from "../../lib/motion";
 /**
  * ParticleConstellation
  * ---------------------------------------------------------------------------
- * Sparks that link to each other as they drift, and to the pointer when it is
- * close enough to reach them. Everything happens on one canvas: pairs within
- * reach get a hairline whose weight comes from how close they are, so the field
- * reads as one connected structure forming and dissolving rather than as dots.
+ * Dust that links to other dust as it drifts, and to the pointer when it is
+ * close enough to reach it. Everything happens on one canvas: pairs within reach
+ * get a hairline whose weight comes from how close they are, so the field reads
+ * as one connected structure forming and dissolving rather than as dots.
+ *
+ * It is dust rather than a screensaver because every mote obeys the same two
+ * things as the drawing behind it: gravity and the lamp. A particle falls at its
+ * terminal velocity - set by its own size, so the heavy ones arrive first and
+ * none of them accelerates into a streak - it is carried sideways by a slow sway
+ * that small motes feel more than big ones, and it is lit on the side facing up
+ * and left. Nothing in this field random-walks.
  *
  * The loop stops whenever the layer is off-screen or the tab is hidden, and with
  * reduced motion a single still frame is painted instead - the field stays, the
@@ -25,10 +32,28 @@ interface ParticleConstellationProps {
 interface Spark {
   x: number;
   y: number;
+  /** Velocity carried by the air and the pointer. Gravity is not part of it -
+      a falling mote is already at terminal speed, so weight is added where the
+      position is advanced instead. */
   vx: number;
   vy: number;
   r: number;
+  /** Sway: how far aside the air carries this mote, and how fast it cycles. */
+  phase: number;
+  omega: number;
+  sway: number;
 }
+
+/**
+ * Terminal velocity in pixels a frame, per unit of radius. In air this still the
+ * drag balances weight almost at once, so a mote does not accelerate - it simply
+ * falls at the speed its size allows, for as long as it is falling.
+ */
+const SETTLE_RATE = 0.07;
+
+/** How far aside the air carries a mote over one sway cycle, in pixels, scaled by
+    its size: the smaller it is, the more the same air moves it. */
+const SWAY_BASE = 5.4;
 
 /**
  * The field is inked from the hero stage palette tokens, so the sparks turn with
@@ -74,13 +99,21 @@ export const ParticleConstellation: React.FC<ParticleConstellationProps> = ({
 
     const seed = () => {
       const count = Math.round(Math.min(86, Math.max(26, width * height * density)));
-      sparks = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.16,
-        vy: (Math.random() - 0.5) * 0.16,
-        r: Math.random() * 1.3 + 0.55,
-      }));
+      sparks = Array.from({ length: count }, () => {
+        const r = Math.random() * 1.3 + 0.55;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.16,
+          r,
+          // Where each mote is in its own sway, and how slowly that sway turns -
+          // ten to fifteen seconds a cycle, so the field is never seen to wiggle.
+          phase: Math.random() * Math.PI * 2,
+          omega: 0.007 + Math.random() * 0.004,
+          sway: SWAY_BASE / r,
+        };
+      });
     };
 
     const resize = () => {
@@ -142,16 +175,34 @@ export const ParticleConstellation: React.FC<ParticleConstellationProps> = ({
         if (s.vy > drift) s.vy = drift;
         if (s.vy < -drift) s.vy = -drift;
 
-        s.x += s.vx;
-        s.y += s.vy;
+        // The step: the air it floats in, the sway of that air, and its own
+        // steady fall. Terminal velocity is not an acceleration, so the fall is
+        // added as a displacement - the pointer can lean a mote, it cannot make
+        // it fall faster or send it drifting off as a streak.
+        s.phase += s.omega;
+        s.x += s.vx + Math.cos(s.phase) * s.sway * s.omega;
+        s.y += s.vy + s.r * SETTLE_RATE;
+
         if (s.x < -20) s.x = width + 20;
         if (s.x > width + 20) s.x = -20;
         if (s.y < -20) s.y = height + 20;
-        if (s.y > height + 20) s.y = -20;
+        // Dust that reached the floor is carried back up by the room's one
+        // convection current, so the field never drains and never piles up.
+        if (s.y > height + 20) {
+          s.y = -20;
+          s.x = Math.random() * width;
+        }
 
-        ctx.fillStyle = `rgba(${ink.spark}, 0.62)`;
+        // And the light on it. A mote is a body with a lit side, and the lamp in
+        // this composition sits up and to the left of everything, so the speck of
+        // highlight is offset that way on every single one of them.
+        ctx.fillStyle = `rgba(${ink.spark}, 0.36)`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${ink.spark}, 0.78)`;
+        ctx.beginPath();
+        ctx.arc(s.x - s.r * 0.34, s.y - s.r * 0.34, s.r * 0.5, 0, Math.PI * 2);
         ctx.fill();
       }
     };

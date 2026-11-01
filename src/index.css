@@ -242,6 +242,38 @@
 
 .px-film-push { animation: px-film-push 52s ease-in-out infinite; will-change: transform; }
 
+/* --- Hero mechanics (skeuomorphic) -----------------------------------------
+   The drawing stops being a diagram and becomes a set of objects on a table
+   under one lamp. Everything below is a consequence of that single promise:
+
+   - the lamp sits up and to the left, so every shadow falls down and right, and
+     every highlight is on the upper-left edge of its object;
+   - a plate only catches a glint while the light pass is actually crossing it,
+     so the glints share the sweep's 19s period and are delayed by how far right
+     the plate sits. Nothing flashes on its own schedule;
+   - shadows swell and soften with the beam on the beam's own 22s period;
+   - meshing wheels turn the opposite way, and the smaller one proportionally
+     faster - the period comes from its radius, not from a taste for variety;
+   - work in a conduit indexes. It runs, it stops at the station, it runs. Real
+     transfer lines do exactly that, and a constant-velocity dot sliding
+     forever is the one motion the eye files as "graphic". */
+@keyframes px-glint {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(var(--px-glint-travel, 58px) * -1), 0, 0);
+  }
+  4%, 11% { opacity: 1; }
+  15%, 100% {
+    opacity: 0;
+    transform: translate3d(var(--px-glint-travel, 58px), 0, 0);
+  }
+}
+
+@keyframes px-cast-breathe {
+  0%, 100% { opacity: 0.72; }
+  50%      { opacity: 1; }
+}
+
 .px-stream {
   fill: none;
   stroke: var(--px-stream);
@@ -303,6 +335,74 @@
   animation: px-stage-drift 64s ease-in-out infinite alternate;
 }
 
+/* --- Materials --------------------------------------------------------------
+   Shadows and highlights are painted with gradients, never with filters: one
+   feGaussianBlur per object on a 2700-element page is not something to ask of a
+   first paint. Each shape below is a named part of an object, so the component
+   still carries no colour. */
+
+/* Contact shadow. Elliptical, offset down-right, softening outward. */
+.px-cast {
+  fill: url(#pxCastShadow);
+  animation: px-cast-breathe 22s ease-in-out infinite;
+}
+
+/* The gear body. A static disc of metal, and a static specular wedge: the
+   wheel turns *under* the light, so the highlight never rotates with it -
+   that is the whole tell that a spinning shape is machined steel. */
+.px-gear-body { fill: url(#pxGearSteel); }
+.px-gear-spec { fill: url(#pxGearSpec); }
+.px-gear-tooth {
+  fill: url(#pxGearSteel);
+  stroke: var(--px-gear-ink);
+  stroke-width: 0.9;
+}
+.px-gear-rim { fill: none; stroke: var(--px-gear-ink); stroke-width: 1; }
+.px-bore { fill: var(--px-gear-bore); }
+.px-bolt { fill: var(--px-gear-bore); stroke: var(--px-gear-ink); stroke-width: 0.6; }
+
+/* The conduit: a casing with depth, a lit inner channel, and the flow inside
+   it. A line is a route; a casing is a pipe. */
+.px-conduit {
+  fill: none;
+  stroke: var(--px-casing);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.px-lumen {
+  fill: none;
+  stroke: var(--px-lumen);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+/* Work travelling inside it: a crate with a lit top face and a shade band,
+   riding above its own shadow. */
+.px-crate {
+  fill: url(#pxChipGlass);
+  stroke: var(--px-chip-edge);
+  stroke-width: 0.7;
+}
+.px-crate-face { fill: var(--px-edge-lit); }
+
+/* Plates, as objects with thickness: a highlight along the edge the lamp hits,
+   a shade along the edge it does not, ink engraved into the surface (the
+   highlight sits half a pixel below the letter), and a glint that only lights
+   while the sweep is crossing this particular plate. */
+.px-edge-lit { fill: none; stroke: var(--px-edge-lit); stroke-width: 1; }
+.px-edge-shade { fill: none; stroke: var(--px-edge-shade); stroke-width: 1; }
+.px-glint {
+  fill: url(#pxPlateGlint);
+  opacity: 0;
+  animation: px-glint 19s linear infinite;
+}
+
+/* A station lamp is a bulb in a housing, not a dot: the halo opens with it. */
+.px-lamp-glow {
+  fill: url(#pxLampGlow);
+  animation: px-lamp 6.6s ease-in-out infinite;
+}
+
 .px-proc-label {
   font-family: var(--font-display);
   font-size: 15px;
@@ -318,6 +418,13 @@
   letter-spacing: 0.2em;
   fill: var(--px-code);
 }
+
+/* The engraved duplicate, and it has to be declared after both type rules: the
+   ghost of a letter carries the type class as well, and whichever of the two
+   fills comes later in this file is the one that wins. It is the highlight on the
+   far lip of a groove cut into the glass, so it is the lightest thing on the
+   plate - never the ink. */
+.px-etch { fill: var(--px-etch); }
 
 @layer base {
   html {
@@ -1217,6 +1324,30 @@ html.dark [class*="bg-clip-text"][class*="text-transparent"][class*="from-blue-6
   --px-grain-blend: multiply;
   --px-spark: 29, 95, 224;
   --px-spark-pointer: 2, 132, 199;
+  /* Materials. The lamp is up and to the left of the whole composition, so the
+     shadow of anything standing on the canvas falls down and to the right, and
+     the lit edge of anything is its upper-left. Steel is cool and nearly white
+     because on a white canvas metal is only believable as a difference in
+     luminance, never as a hue. */
+  --px-cast-0: rgba(15, 23, 42, 0.17);
+  --px-cast-1: rgba(15, 23, 42, 0.06);
+  --px-cast-2: rgba(15, 23, 42, 0);
+  --px-steel-0: rgba(252, 253, 255, 0.96);
+  --px-steel-1: rgba(226, 238, 253, 0.82);
+  --px-steel-2: rgba(196, 214, 240, 0.6);
+  --px-spec-0: rgba(255, 255, 255, 0);
+  --px-spec-1: rgba(255, 255, 255, 0.92);
+  --px-gear-ink: rgba(29, 95, 224, 0.22);
+  --px-gear-bore: rgba(255, 255, 255, 0.92);
+  --px-casing: rgba(29, 95, 224, 0.085);
+  --px-lumen: rgba(255, 255, 255, 0.78);
+  --px-edge-lit: rgba(255, 255, 255, 0.98);
+  --px-edge-shade: rgba(30, 64, 140, 0.15);
+  --px-etch: rgba(255, 255, 255, 0.9);
+  --px-glint-0: rgba(255, 255, 255, 0);
+  --px-glint-1: rgba(255, 255, 255, 0.95);
+  --px-lamp-glow-0: rgba(56, 189, 248, 0.5);
+  --px-lamp-glow-1: rgba(56, 189, 248, 0);
 }
 
 html.dark {
@@ -1259,6 +1390,29 @@ html.dark {
   --px-grain-blend: overlay;
   --px-spark: 148, 197, 253;
   --px-spark-pointer: 125, 211, 252;
+  /* In the dark room the same objects are lit schematics: what was reflected
+     light on a white canvas becomes emitted light, the shadow only has to keep
+     the object off the backdrop, and steel becomes the darkest thing in the
+     scene so its edge is what carries the form. */
+  --px-cast-0: rgba(0, 0, 0, 0.6);
+  --px-cast-1: rgba(0, 0, 0, 0.26);
+  --px-cast-2: rgba(0, 0, 0, 0);
+  --px-steel-0: rgba(30, 46, 78, 0.88);
+  --px-steel-1: rgba(15, 26, 48, 0.85);
+  --px-steel-2: rgba(6, 11, 22, 0.82);
+  --px-spec-0: rgba(191, 219, 254, 0);
+  --px-spec-1: rgba(191, 219, 254, 0.34);
+  --px-gear-ink: rgba(148, 197, 253, 0.3);
+  --px-gear-bore: rgba(4, 7, 13, 0.9);
+  --px-casing: rgba(125, 180, 255, 0.08);
+  --px-lumen: rgba(4, 9, 18, 0.7);
+  --px-edge-lit: rgba(191, 219, 254, 0.42);
+  --px-edge-shade: rgba(2, 6, 16, 0.66);
+  --px-etch: rgba(0, 0, 0, 0.55);
+  --px-glint-0: rgba(226, 240, 255, 0);
+  --px-glint-1: rgba(226, 240, 255, 0.55);
+  --px-lamp-glow-0: rgba(125, 211, 252, 0.42);
+  --px-lamp-glow-1: rgba(125, 211, 252, 0);
 }
 
 /* The drawing, named by part. */
@@ -1272,6 +1426,18 @@ html.dark {
 .px-gear-host { fill: none; stroke: var(--px-gear); }
 .px-glow-0 { stop-color: var(--px-glow-0); }
 .px-glow-1 { stop-color: var(--px-glow-1); }
+.px-cast-0 { stop-color: var(--px-cast-0); }
+.px-cast-1 { stop-color: var(--px-cast-1); }
+.px-cast-2 { stop-color: var(--px-cast-2); }
+.px-steel-0 { stop-color: var(--px-steel-0); }
+.px-steel-1 { stop-color: var(--px-steel-1); }
+.px-steel-2 { stop-color: var(--px-steel-2); }
+.px-spec-0 { stop-color: var(--px-spec-0); }
+.px-spec-1 { stop-color: var(--px-spec-1); }
+.px-glint-0 { stop-color: var(--px-glint-0); }
+.px-glint-1 { stop-color: var(--px-glint-1); }
+.px-lamp-glow-0 { stop-color: var(--px-lamp-glow-0); }
+.px-lamp-glow-1 { stop-color: var(--px-lamp-glow-1); }
 .px-packet-halo { fill: var(--px-halo); }
 .px-packet-core { fill: var(--px-packet); }
 
@@ -1291,6 +1457,118 @@ html.dark {
 .px-stage-grain {
   opacity: var(--px-grain-opacity);
   mix-blend-mode: var(--px-grain-blend);
+}
+
+/* --- Hero headline scale ---------------------------------------------------
+   The headline owns the hero's whole measure - a container of its own, 1760px
+   against the 1480px every other route stops at - so its size is no longer a
+   stepped guess: it is the largest type that satisfies two hard bounds at once.
+
+   1. WIDTH. The phrase stays three lines only while the ink of its longest line
+      ("Elevate Enterprise ERP with") fits the container. Measured in this face
+      at the weight above, that line advances 13.14px for every pixel of type, so
+      a measure of M holds M / 13.14. It is taken at 90% of M, which leaves the
+      tenth the fallback face needs - the display font can fail to load and the
+      lines must still not break into four. The measure is the same 1760px cap
+      the container carries, because past it the line stops growing while the
+      gutter keeps widening.
+   2. HEIGHT. Three lines cost --px-hero-lines of type - three times the line's
+      leading, which main #hero h1 sets to 1.14 below the sm stage and 1.04 above
+      it - and the copy block decides the hero's height, so the scroll cue, the
+      last thing in the fold, goes under the line the moment the headline is
+      sized off width alone. --px-hero-overhead is the fold's non-headline cost
+      plus a small reserve; (100vh - it) / --px-hero-lines is the tallest
+      headline the fold can still hold.
+
+   min() of the two, floored at 24px so a phone never reads smaller than it does
+   today. No line-height is set here: main #hero h1 carries an ID and outranks
+   this class, which is why the divisor reads the site's own leading instead of
+   fighting it. Unlayered on purpose - it still has to outrank the base heading
+   rule and .px-display for the size. */
+.px-hero-title {
+  --px-hero-gutter: 2rem; /* container px-4, both sides */
+  --px-hero-cap: 1760px; /* the hero container's own max-width */
+  --px-hero-overhead: 615px;
+  --px-hero-lines: 3.42; /* 3 x 1.14 */
+  --px-hero-ink: calc((min(100vw, var(--px-hero-cap)) - var(--px-hero-gutter)) / 13.14 * 0.9);
+  --px-hero-fold: calc((100vh - var(--px-hero-overhead)) / var(--px-hero-lines));
+
+  font-size: max(1.5rem, min(var(--px-hero-ink), var(--px-hero-fold)));
+}
+
+@media (width >= 40rem) {
+  .px-hero-title {
+    --px-hero-gutter: 3rem; /* sm:px-6 */
+    --px-hero-lines: 3.12; /* 3 x 1.04 */
+  }
+}
+
+@media (width >= 64rem) {
+  .px-hero-title { --px-hero-gutter: 4rem; } /* lg:px-8 */
+}
+
+/* One authored line of the headline, and the mask it rises out of. The box is
+   the line's own, and the leading above is tight enough that the line's box
+   stops barely below the baseline - so the mask gets room for the descender of
+   the p in "Copilot" as well, and the negative margin gives the layout back the
+   room the padding took. The line's rhythm is unchanged either way. */
+.px-hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+/* The accent line keeps moving after it lands. Its gradient is painted at more
+   than twice the line's width and drifts along it, so the brand colours read as
+   light travelling across the words rather than as a filled shape. */
+@keyframes px-hero-pan {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+.px-hero-accent {
+  background-size: 220% 100%;
+  animation: px-hero-pan 18s var(--ease-glide) infinite alternate;
+}
+
+/* A room at rest has no light travelling across it, so the accent sits exactly
+   where it was authored: one gradient, the width of the line, not drifting. */
+@media (prefers-reduced-motion: reduce) {
+  .px-hero-accent {
+    animation: none;
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+}
+
+/* An oversized headline is only oversized if the fold can still hold the whole
+   hero. The height bound above already pays for the type on a short laptop, so
+   what this block buys back is the room around it: the foot of the section, the
+   gap between the rows and the cue's own margin - and --px-hero-overhead comes
+   down with them, because a smaller fold cost is what lets min() pick the wider
+   line. Measured at 1280x800 with this block active, the copy costs 523px of the
+   viewport before the headline, so 535 is the reserve-inclusive budget: the fold
+   term then lands at 85px, just above the 83px the width term asks for, which
+   means a tight laptop gets the full measure and about 45px of air under the
+   cue rather than a headline sized for a screen it is not on. */
+@media (width >= 64rem) and (height <= 52rem) {
+  #hero {
+    padding-top: 8rem;
+    padding-bottom: 1rem;
+  }
+
+  .px-hero-copy {
+    gap: 1.25rem;
+  }
+
+  .px-hero-title {
+    --px-hero-overhead: 535px;
+  }
+
+  .px-scroll-cue {
+    margin-top: 0.75rem;
+  }
 }
 
 /* ===========================================================================
@@ -1389,6 +1667,17 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   .px-lamp,
   .px-node-ring {
     opacity: 0.34;
+  }
+
+  /* A room at rest has a lamp that is not moving, so no plate is catching a
+     glint. The base rule already holds this; naming it here keeps the promise
+     visible to whoever edits the keyframes next. */
+  .px-glint {
+    opacity: 0;
+  }
+
+  .px-lamp-glow {
+    opacity: 0.2;
   }
 
   .px-drift-layer {
