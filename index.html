@@ -10,40 +10,121 @@
     <meta property="og:description" content="Enterprise Microsoft Solutions Partner specializing in Microsoft Dynamics 365 Business Central implementations, NAV to Cloud migrations, India GST localization, and 24/7 managed support." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://www.coreenact.com/logo.png" />
+    <meta property="og:site_name" content="Coreenact" />
+    <link rel="canonical" href="https://www.coreenact.com/" />
+    <!--
+      Entity identity is emitted statically, before any script runs, because it
+      is the same on every route and because search engines and AI answer
+      engines that do not execute JavaScript still need to resolve who this
+      organisation is, where its delivery hubs are and which services it sells.
+      Route-specific graphs (Service, FAQPage, BreadcrumbList, ItemList) are
+      added at runtime by src/lib/seo.ts.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.coreenact.com/#organization",
+            "name": "Coreenact",
+            "url": "https://www.coreenact.com/",
+            "logo": "https://www.coreenact.com/logo.png",
+            "description": "Microsoft Solutions Partner delivering Dynamics 365 Business Central implementations, NAV-to-cloud migrations, India GST and e-Invoicing localization, agentic AI on the Microsoft stack, and 24/7 managed support.",
+            "email": "info@coreenact.com",
+            "telephone": "+91-84487-96169",
+            "foundingLocation": "IN",
+            "areaServed": ["IN", "CA", "US", "AE", "GB"],
+            "memberOf": {
+              "@type": "Organization",
+              "name": "Microsoft Partner Network",
+              "sameAs": "https://partner.microsoft.com/"
+            },
+            "address": [
+              {
+                "@type": "PostalAddress",
+                "streetAddress": "123-1st Floor, SRS Corporate Tower, NH-19, Sector 31",
+                "addressLocality": "Faridabad",
+                "addressRegion": "Haryana",
+                "postalCode": "121003",
+                "addressCountry": "IN"
+              },
+              {
+                "@type": "PostalAddress",
+                "streetAddress": "4255 Sherwoodtowne Blvd, Ste 300",
+                "addressLocality": "Mississauga",
+                "addressRegion": "ON",
+                "postalCode": "L4Z 1Y5",
+                "addressCountry": "CA"
+              }
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/company/coreenact-solutions",
+              "https://x.com/coreenact40183",
+              "https://www.instagram.com/coreenact",
+              "https://www.youtube.com/@CoreenactSolutions"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.coreenact.com/#website",
+            "url": "https://www.coreenact.com/",
+            "name": "Coreenact - Microsoft Dynamics 365 Business Central Partner",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.coreenact.com/#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.coreenact.com/#service",
+            "name": "Microsoft Dynamics 365 Business Central Consulting & Implementation",
+            "provider": { "@id": "https://www.coreenact.com/#organization" },
+            "url": "https://www.coreenact.com/services",
+            "serviceType": [
+              "ERP implementation",
+              "Dynamics NAV to Business Central cloud migration",
+              "India GST and e-Invoicing localization",
+              "Agentic AI and Microsoft Copilot orchestration",
+              "24/7 managed support"
+            ],
+            "areaServed": ["IN", "CA", "US", "AE", "GB"]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!--
-      Poppins 300 and both italic faces are not referenced anywhere in src, so
-      they are dropped. The sheet is loaded through preload+onload instead of a
-      blocking stylesheet link: on throttled mobile it was holding up first paint
-      for ~750ms. display=swap plus the system fallback stack in index.css keeps
+      Three roles, not three fonts for their own sake: Sora carries display and
+      headings, Poppins carries body copy, and JetBrains Mono carries figures,
+      emails and phone numbers where tabular rhythm reads as engineering care.
+      The sheet is loaded through preload+onload instead of a blocking
+      stylesheet link: on throttled mobile it was holding up first paint for
+      ~750ms. display=swap plus the system fallback stack in index.css keeps
       text readable immediately, and the swap is a like-for-like weight change.
     -->
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
       />
     </noscript>
     <script>
-      (function() {
+      // One theme, decided before first paint so nothing flashes: the white
+      // canvas the design system is written against. Any stored dark preference
+      // is dropped, because the control that set it no longer exists.
+      (function () {
         try {
-          var stored = localStorage.getItem('coreenact_theme');
-          if (stored === 'dark') {
-            document.documentElement.classList.add('dark');
-            document.documentElement.setAttribute('data-theme', 'dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('coreenact_theme', 'light');
-          }
-        } catch(e) {}
+          localStorage.removeItem('coreenact_theme');
+        } catch (e) {}
+        document.documentElement.classList.remove('dark');
+        document.documentElement.setAttribute('data-theme', 'light');
       })();
     </script>
   </head>

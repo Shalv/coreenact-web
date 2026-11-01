@@ -35,6 +35,12 @@ interface SolutionsGridProps {
   onOpenPillar?: (id: string) => void;
   /** Routes to /solutions/:slug for one capability item. */
   onOpenItem?: (slug: string) => void;
+  /**
+   * Pillars hidden from this rendering only - the home page uses it to keep the
+   * fold short. The records stay in SOLUTION_PILLARS, so their /solutions/:slug
+   * pages, the Solutions page listing and every link to them still work.
+   */
+  excludePillarIds?: string[];
 }
 
 export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
@@ -42,13 +48,18 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
   onOpenContact,
   onOpenPillar,
   onOpenItem,
+  excludePillarIds = [],
 }) => {
   const [activePillarId, setActivePillarId] = useState<string>("all");
 
+  const visiblePillars = SOLUTION_PILLARS.filter(
+    (p) => !excludePillarIds.includes(p.id)
+  );
+
   const currentPillars =
     activePillarId === "all"
-      ? SOLUTION_PILLARS
-      : SOLUTION_PILLARS.filter((p) => p.id === activePillarId);
+      ? visiblePillars
+      : visiblePillars.filter((p) => p.id === activePillarId);
 
   return (
     <section id="solutions" className="py-20 bg-white dark:bg-slate-950 relative overflow-hidden text-left border-t border-slate-100 dark:border-slate-800">
@@ -84,8 +95,9 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
           </button>
           {/* "Run & Transform" is no longer offered as its own filter chip. It is
               still part of the data and keeps rendering under
-              "All Solutions + EdCore". */}
-          {SOLUTION_PILLARS.filter((pillar) => pillar.id !== "run-transform").map((pillar) => (
+              "All Solutions + EdCore". Chips are built from the visible set, so a
+              pillar excluded by the caller never offers an empty filter. */}
+          {visiblePillars.filter((pillar) => pillar.id !== "run-transform").map((pillar) => (
             <button
               key={pillar.id}
               onClick={() => setActivePillarId(pillar.id)}
@@ -105,6 +117,9 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
           {currentPillars.map((pillar) => {
             const bannerImage = PILLAR_BANNER_IMAGES[pillar.id] || PILLAR_BANNER_IMAGES["run-transform"];
             const isFourCards = pillar.items.length === 4;
+            // This banner carries its own governance badge, so the "Dynamics 365
+            // Core" pill would be repeating what the pillar is already not about.
+            const showCoreBadge = pillar.id !== "secure-govern";
 
             return (
               <div
@@ -128,10 +143,12 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
                         <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
                         <span>{pillar.badge}</span>
                       </div>
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-200 shadow-sm backdrop-blur-xs">
-                        <MicrosoftLogo className="w-4 h-4" />
-                        <span className="hidden sm:inline">Microsoft Dynamics 365 Core</span>
-                      </div>
+                      {showCoreBadge && (
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-200 shadow-sm backdrop-blur-xs">
+                          <MicrosoftLogo className="w-4 h-4" />
+                          <span className="hidden sm:inline">Microsoft Dynamics 365 Core</span>
+                        </div>
+                      )}
                     </div>
 
                     {/* Bottom Overlay Content */}
@@ -326,10 +343,10 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
         </div>
 
         {/* Bottom Fast Track Banner with Authentic Indian Solution Architect */}
-        <div className="mt-16 rounded-2xl border border-slate-800 bg-[#0c192c] p-8 sm:p-10 text-white shadow-xl overflow-hidden text-left flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="px-sculpt mt-16 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c192c] p-8 sm:p-10 text-slate-900 dark:text-white shadow-xl overflow-hidden text-left flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
             <div className="relative shrink-0">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white text-slate-900 border-2 border-blue-400/40 flex items-center justify-center p-3 shadow-lg">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white text-slate-900 border border-slate-200 dark:border-blue-400/40 flex items-center justify-center p-3 shadow-lg">
                 <MicrosoftLogo className="w-12 h-12" />
               </div>
               <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-bold shadow-sm">
@@ -337,14 +354,14 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
               </span>
             </div>
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/80 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30">
                 <MicrosoftLogo className="w-3.5 h-3.5" />
                 <span>Accredited Microsoft Solutions Partner Practice</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-white">
+              <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white">
                 Need a Custom Dynamics 365 Architecture Blueprint?
               </h3>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Our Microsoft Certified Solution Architects in New Delhi and Mississauga conduct technical discovery, assess legacy ERP gaps, and structure an outcome-driven milestone delivery plan.
               </p>
             </div>

@@ -69,6 +69,26 @@ export const PAGE_TITLES: Record<PageType, string> = {
 
 export const NOT_FOUND_TITLE = "Page not found | Coreenact";
 
+/**
+ * Meta descriptions per page, kept beside the titles so a route change updates
+ * both from one place. Each names the page's own subject rather than restating
+ * the site tagline, because search snippets and AI answers quote the paragraph
+ * that actually matches the query.
+ */
+export const PAGE_DESCRIPTIONS: Record<PageType, string> = {
+  home: "Coreenact is a Microsoft Solutions Partner delivering Dynamics 365 Business Central implementations, NAV-to-cloud migrations, India GST and e-Invoicing localization, agentic AI and 24/7 managed support from delivery hubs in India and Canada.",
+  solutions: "Solution pillars for Dynamics 365 Business Central and Finance & Operations: core ERP, CRM, Power Platform, Power BI and Fabric analytics, AI agents inside the ERP, security and governance, and the EdCore education ERP.",
+  services: "Full-lifecycle Business Central services: implementation consulting, NAV-to-cloud cutovers, ERP health audits, global multi-entity rollouts, India statutory localization and SLA-driven managed support.",
+  "ai-agents": "Microsoft Copilot 101 explained for enterprises: what a copilot is, how AI agents reason and act, Copilot Studio architecture, Graph and ERP grounding, plus the autonomous agents Coreenact builds to grow its own digital presence.",
+  "digital-marketing": "Demand generation for B2B and enterprise brands: technical SEO and generative engine optimization, Google and LinkedIn performance media, account-based marketing, marketing automation and AI growth agents.",
+  industries: "Industry blueprints for manufacturing, FMCG, retail, education, professional services, construction, maritime, healthcare and distribution, with the friction points and the Dynamics 365 capabilities that resolve them.",
+  about: "How Coreenact works: a five-phase delivery framework, Microsoft partner competencies, leadership and global delivery centres in Haryana, India and Mississauga, Canada.",
+  "case-studies": "Enterprise engagement outcomes with measured results: NAV-to-Business Central migrations, GST localization, cold-chain distribution, manufacturing costing and education ERP rollouts.",
+  resources: "Curated Microsoft documentation, release wave roadmaps, India GST and e-Invoicing guides, MB-800 certification material and Business Central licensing references.",
+  contact: "Talk to a Dynamics 365 Business Central architect in India or Canada: offices, direct line, project enquiry form and an ROI estimator for licensing and implementation cost.",
+  "privacy-policy": "How Coreenact handles personal data on this website: enquiry forms, live chat, browser local storage, lawful basis, retention periods, sub-processors and how to exercise your privacy rights.",
+};
+
 const PATH_TO_PAGE = new Map<string, PageType>(
   (Object.entries(PAGE_PATHS) as [PageType, string][]).map(([page, path]) => [path, page])
 );

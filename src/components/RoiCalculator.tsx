@@ -292,39 +292,11 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-400/10 dark:bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
+        {/* Controls row - mode toggle and currency switcher. The section opens
+            straight on the calculator; no banner above it. */}
         <div className="text-center max-w-4xl mx-auto mb-10 space-y-4">
-          {/* Exclusivity Badge: Explicitly Business Central, Not F&O */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-300 dark:border-blue-700 text-blue-800 dark:text-sky-300 text-xs font-bold tracking-wide uppercase shadow-xs">
-            <Award className="w-4 h-4 text-blue-600 dark:text-sky-400" />
-            <span>Dedicated Microsoft Dynamics 365 Business Central Estimator</span>
-            <span className="hidden sm:inline text-blue-400 dark:text-blue-500">•</span>
-            <span className="hidden sm:inline text-slate-600 dark:text-slate-400 font-semibold normal-case">
-              Calibrated for Business Central (Not F&O)
-            </span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
-            Dynamics 365 Business Central{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Implementation & ROI Estimator
-            </span>
-          </h2>
-
-          <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-3xl mx-auto">
-            Model your monthly licensing and 3-year TCO exclusively for{" "}
-            <strong className="text-slate-900 dark:text-white font-semibold">
-              Microsoft Dynamics 365 Business Central
-            </strong>
-            . Calculate exact costs for{" "}
-            <span className="text-blue-600 dark:text-sky-400 font-semibold">Fresh Implementation</span>{" "}
-            or{" "}
-            <span className="text-indigo-600 dark:text-indigo-400 font-semibold">Legacy NAV Migration</span>{" "}
-            using official monthly pricing: Premium (₹9,155), Essential (₹6,655), Device (₹3,780), and Team Member (₹665).
-          </p>
-
           {/* Primary Mode Toggle: Fresh Implementation vs. Migration */}
-          <div className="pt-3 flex flex-wrap justify-center items-center gap-3">
+          <div className="flex flex-wrap justify-center items-center gap-3">
             <div className="inline-flex p-1.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 shadow-md">
               <button
                 type="button"

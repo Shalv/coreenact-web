@@ -6,7 +6,7 @@ import { CaseStudies } from "./components/CaseStudies";
 import { GlobalHubs } from "./components/GlobalHubs";
 import { TechStackShowcase } from "./components/TechStackShowcase";
 import { Footer } from "./components/Footer";
-import { MorePossibilitiesSection } from "./components/MorePossibilitiesSection";
+import { DiscoveryCtaBand } from "./components/DiscoveryCtaBand";
 import { ContactModal } from "./components/ContactModal";
 import { AddonsListCard } from "./components/AddonsListCard";
 import { AddonDetailModal } from "./components/AddonDetailModal";
@@ -17,6 +17,7 @@ import {
   Route,
   ADDONS_PATH,
   NOT_FOUND_TITLE,
+  PAGE_DESCRIPTIONS,
   PAGE_TITLES,
   addonPath,
   aiTopicPath,
@@ -33,6 +34,14 @@ import {
   solutionPath,
 } from "./routes";
 import { NotFoundPage } from "./components/NotFoundPage";
+import { setPageMeta, setNoIndex } from "./lib/seo";
+import { PremiumBackdrop } from "./components/premium/PremiumBackdrop";
+import { ScrollProgress } from "./components/premium/ScrollProgress";
+import { CursorGlow } from "./components/premium/CursorGlow";
+import { PageTransition } from "./components/premium/PageTransition";
+import { LogoMarquee } from "./components/premium/LogoMarquee";
+import { usePointerSpotlight, useScrollReveal } from "./lib/useScrollReveal";
+import { installRevealFailsafe } from "./lib/revealFailsafe";
 import {
   ArrowLeft,
   Briefcase,
@@ -155,6 +164,22 @@ export default function App() {
   const [replySessionId, setReplySessionId] = useState<string | null>(null);
   const [contactInterest, setContactInterest] = useState<string>("Dynamics 365 Business Central");
   const lastScrolledPath = useRef<string | null>(routeKey(route));
+  const mainRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+
+  // Motion is applied from the shell rather than from each page: everything
+  // below the fold is revealed as it arrives, and hovered cards get a
+  // pointer-tracked glow. Both are no-ops under reduced motion.
+  useScrollReveal(mainRef);
+  useScrollReveal(footerRef);
+  usePointerSpotlight();
+
+  // A scroll reveal only lands if the observer gets to report back. It does not
+  // in a backgrounded tab, a print pass or a saved snapshot, so anything still
+  // holding its entrance at that point is released rather than left blank.
+  useEffect(() => {
+    installRevealFailsafe();
+  }, []);
 
   // Everything below is derived from the route rather than stored alongside it,
   // so no view can ever disagree with the address bar.
@@ -186,6 +211,15 @@ export default function App() {
     selectedPillar?.title ??
     selectedItemEntry?.item.name ??
     selectedIndustry?.name ??
+    null;
+  // The same record that names the detail page also supplies its meta
+  // description, so a shared link previews with the practice's own summary
+  // rather than the site-wide tagline.
+  const detailDescription =
+    selectedService?.description ??
+    selectedPillar?.description ??
+    selectedItemEntry?.item.description ??
+    selectedIndustry?.tagline ??
     null;
   const isAddonDetailOpen = selectedAddon !== null;
   const isAddonsDrawerOpen = route.kind === "addons";
@@ -224,17 +258,29 @@ export default function App() {
   useEffect(() => {
     if (isNotFound) {
       document.title = NOT_FOUND_TITLE;
+      // A miss should not be indexed, and the tag has to be lifted the moment a
+      // real page renders in the same document.
+      setPageMeta({ title: NOT_FOUND_TITLE, path: "/", description: "This page does not exist on coreenact.com." });
+      setNoIndex(true);
       return;
     }
+    setNoIndex(false);
     // The AI topic page titles itself: its catalogue stays out of this bundle, so
     // App cannot name the record and must not overwrite what the page set.
     if (route.kind === "aiTopic") return;
     // A practice page carries its own name so a shared link reads correctly in a
     // tab, instead of every detail page claiming to be "Services".
-    document.title = detailTitle ? `${detailTitle} | Coreenact` : PAGE_TITLES[currentPage];
+    const title = detailTitle ? `${detailTitle} | Coreenact` : PAGE_TITLES[currentPage];
+    setPageMeta({
+      title,
+      description: detailDescription ?? PAGE_DESCRIPTIONS[currentPage],
+      // Overlays (/addons/<id>, /enquiry) are views on a page rather than pages,
+      // so their metadata rolls up to the page underneath them.
+      path: routeKey(route) ?? pagePath(currentPage),
+    });
     // Keyed on the route rather than the page so two detail pages of the same
     // catalog still re-title when only the slug changed.
-  }, [currentPage, detailTitle, isNotFound, route]);
+  }, [currentPage, detailTitle, detailDescription, isNotFound, route]);
 
   /**
    * /services/digital-marketing names a practice that already owns a full page.
@@ -465,7 +511,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white relative overflow-x-hidden transition-colors duration-200">
+    <div className="min-h-screen text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
+      {/* One animated space behind every route, instead of decoration repeated
+          per section. Sits at -z-10 with the root surface made transparent. */}
+      <PremiumBackdrop />
+      <ScrollProgress />
+      <CursorGlow />
+
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
@@ -590,7 +642,8 @@ export default function App() {
       )}
 
       {/* Dynamic View Switcher */}
-      <main className="flex-grow bg-white dark:bg-[#0b0f19]">
+      <main ref={mainRef} className="relative z-[1] flex-grow">
+      <PageTransition routeKey={routeKey(route) ?? currentPage}>
       <Suspense fallback={<PageSkeleton />}>
         {/* An address that matches no route replaces the page instead of
             stacking on top of it, so a stale link never shows home content
@@ -606,6 +659,11 @@ export default function App() {
               onOpenCalculator={() => handleNavigate("calculator")}
               onOpenContact={() => handleOpenContact()}
             />
+
+            {/* Logo wall. It lands after the Blueprint studio section, so it
+                reads as evidence following the demo rather than a second ticker
+                stacked on the certified-practices belt inside the hero. */}
+            <LogoMarquee />
 
             {/* Quick Portal Cards mirroring Coreenact main navigation */}
             <div className="py-12 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0b0f19]">
@@ -858,23 +916,24 @@ export default function App() {
               onOpenContact={() => handleOpenContact()}
               onOpenPillar={handleOpenSolution}
               onOpenItem={handleOpenSolutionItem}
+              excludePillarIds={["scale-localize", "secure-govern"]}
             />
 
             {/* 3b. Interactive Real Microsoft Technology Stack Showcase */}
             <TechStackShowcase onOpenContact={() => handleOpenContact()} />
 
             {/* 3c. Business Central Add-on Suite Showcase */}
-            <section id="addons" className="py-16 bg-[#040817] text-white border-y border-blue-900/40 relative overflow-hidden">
+            <section id="addons" className="py-20 bg-white dark:bg-[#040817] text-slate-900 dark:text-white border-y border-slate-200/80 dark:border-blue-900/40 relative overflow-hidden">
               <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="text-center mb-8">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/60 text-sky-300 text-xs font-mono mb-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 dark:bg-blue-950/80 dark:border-blue-800/60 dark:text-sky-300 text-xs font-mono mb-3">
                     <span className="w-2 h-2 bg-[#0078d4] inline-block shadow-xs shadow-blue-500/50" />
                     <span>MICROSOFT DYNAMICS 365 BC EXTENSIONS</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-heading">
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
                     Business Central Add-on Suite
                   </h2>
-                  <p className="text-sm text-slate-300 max-w-xl mx-auto mt-2">
+                  <p className="text-sm text-slate-500 dark:text-slate-300 max-w-xl mx-auto mt-2">
                     Pre-built enterprise add-ons that integrate directly with Business Central to automate workflows, capture approvals, and bridge external channels.
                   </p>
                 </div>
@@ -897,8 +956,8 @@ export default function App() {
               onOpenContact={() => handleOpenContact()}
             />
 
-            {/* 8. More possibilities. Always your control. (Section before Footer) */}
-            <MorePossibilitiesSection onOpenContact={handleOpenContact} />
+            {/* 8. Discovery call band - the last conversion point before the footer */}
+            <DiscoveryCtaBand onOpenContact={handleOpenContact} />
           </>
         )}
 
@@ -909,6 +968,7 @@ export default function App() {
               onBack={handleGoBack}
               onBackHome={handleGoBack}
               onOpenContact={handleOpenContact}
+              onOpenTopic={handleOpenTopic}
             />
           </div>
         )}
@@ -918,6 +978,7 @@ export default function App() {
             <AiAgentsPage
               onOpenContact={handleOpenContact}
               onOpenTopic={handleOpenTopic}
+              onOpenDigitalMarketing={() => handleSelectPage("digital-marketing")}
             />
           </div>
         )}
@@ -1047,12 +1108,17 @@ export default function App() {
           </>
         )}
       </Suspense>
+      </PageTransition>
       </main>
 
-      {/* Dark Footer as requested */}
-      <Footer
-        onNavigate={handleNavigate}
-      />
+      {/* Footer reveal belt. The footer sits outside main, so it gets its own
+          scan root - otherwise its columns would arrive as a block while every
+          section above them staggered. */}
+      <div ref={footerRef}>
+        <Footer
+          onNavigate={handleNavigate}
+        />
+      </div>
 
       {/* Floating Action Button for Add-on Suite */}
       <div className="fixed bottom-6 left-6 z-40">

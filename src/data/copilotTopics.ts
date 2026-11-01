@@ -6,6 +6,8 @@
  * list page would drag a 2,000-line component into every topic chunk, so the
  * data stands alone here and both views read it from one source.
  */
+import { DIGITAL_PRESENCE_AGENTS } from "./digitalPresenceAgents";
+
 // Official Microsoft Copilot 101 CDN Image Assets
 export const COPILOT_101_IMAGES = {
   heroBackground:
@@ -57,7 +59,14 @@ export const COPILOT_101_IMAGES = {
 // Detailed Topic Interface for Card-Wise Information
 export interface CopilotTopicDetail {
   id: string;
-  category: "apps" | "architecture" | "agents" | "industries" | "solutions" | "stories";
+  category:
+    | "apps"
+    | "architecture"
+    | "agents"
+    | "industries"
+    | "solutions"
+    | "stories"
+    | "presence";
   badge: string;
   appTitle?: string;
   title: string;
@@ -696,6 +705,11 @@ export const COPILOT_TOPIC_DETAILS: CopilotTopicDetail[] = [
     ],
     complianceNote: "Maintains full document confidentiality with sovereign Azure cloud project security.",
   },
+
+  // Coreenact-authored agents that grow the practice's own visibility. They use
+  // this interface rather than a bespoke shape so the existing card grid, the
+  // detail modal and the /ai-agents/:id page render them unchanged.
+  ...DIGITAL_PRESENCE_AGENTS,
 ];
 
 // Official Related Stories from Microsoft Copilot 101 Hub

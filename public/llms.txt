@@ -12,7 +12,7 @@ The site is a single-page application; every page below has its own stable URL a
 - [Services](https://www.coreenact.com/services): Full-lifecycle Business Central services — implementation, NAV cutovers, upgrades, data migration, integration, GST localization and managed support
 - [Solutions](https://www.coreenact.com/solutions): Enterprise solution pillars including Dynamics 365 core ERP, data and AI, scale and localization, security and governance, and EdCore education ERP
 - [Industries](https://www.coreenact.com/industries): Industry blueprints for manufacturing, FMCG and wholesale distribution, retail, education and cold-chain supply
-- [AI & Agents](https://www.coreenact.com/ai-agents): Microsoft Copilot 101 guide, Copilot Studio agent architecture, autonomous ERP agents and Graph grounding
+- [AI & Agents](https://www.coreenact.com/ai-agents): Microsoft Copilot 101 guide, Copilot Studio agent architecture, autonomous ERP agents, Graph grounding, and the digital presence agents Coreenact runs on its own site
 - [Digital Marketing](https://www.coreenact.com/digital-marketing): Demand generation, SEO, paid media and marketing automation services
 - [Case Studies](https://www.coreenact.com/case-studies): Enterprise engagement outcomes with measured results
 - [Resources](https://www.coreenact.com/resources): Official Microsoft documentation links, release wave roadmaps, India GST guides and MB-800 certification material
@@ -121,6 +121,17 @@ Every Copilot 101 card has its own page under /ai-agents/ with capabilities, exe
 - [How to Build an AI Chatbot with Copilot Studio](https://www.coreenact.com/ai-agents/story-build-chatbot): Related story
 - [Transforming Business Operations with GPT Builders](https://www.coreenact.com/ai-agents/story-gpt-builders): Related story
 - [Accelerating Innovation with AI in Software Development](https://www.coreenact.com/ai-agents/story-software-dev-ai): Related story
+
+## Digital presence AI agents
+
+Agents Coreenact designs and operates to grow a company's own visibility, each with its own page under /ai-agents/.
+
+- [Search & GEO Visibility Agent](https://www.coreenact.com/ai-agents/presence-search-geo-agent): Continuous technical SEO auditing plus generative engine optimization scoring
+- [Topical Authority Content Agent](https://www.coreenact.com/ai-agents/presence-content-engine-agent): Research, briefs, grounded drafts and internal linking on an editorial cadence
+- [Social Distribution Agent](https://www.coreenact.com/ai-agents/presence-social-distribution-agent): One approved asset turned into platform-native posts on a governed calendar
+- [Lead Qualification Agent](https://www.coreenact.com/ai-agents/presence-lead-qualification-agent): Page-aware qualification, fit scoring and structured CRM handoff for every enquiry
+- [Reputation & Review Agent](https://www.coreenact.com/ai-agents/presence-reputation-agent): Google Business Profile, Clutch and G2 monitoring with drafted responses and escalation
+- [AI Citation Monitor](https://www.coreenact.com/ai-agents/presence-ai-citation-agent): Tracks how ChatGPT, Copilot, Gemini and Perplexity describe the brand
 
 ## Key facts
 

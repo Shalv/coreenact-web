@@ -192,6 +192,34 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     kpis: { metric: "100%", label: "Closed-Loop Revenue Tracking Accuracy" },
     tools: ["Dynamics 365 Customer Insights", "Power BI", "HubSpot", "Google Tag Manager", "Zapier"],
   },
+  {
+    id: "ai-growth-agents",
+    title: "AI Growth Agent Squad",
+    subtitle: "Autonomous SEO, Content, Distribution, Lead Qualification, Reputation & AI-Citation Agents",
+    badge: "Agentic Marketing",
+    icon: "Bot",
+    accentColor: "from-indigo-600 to-purple-700",
+    image: "/images/agentic_ai_orchestration_1790754514111.jpg",
+    description:
+      "The same six agents Coreenact runs on its own site, deployed on yours. They crawl and score visibility, draft and distribute content, qualify every inbound enquiry into the CRM, watch review platforms, and track how ChatGPT, Copilot, Gemini and Perplexity describe your business. Humans stay the approver of record on anything that publishes or reaches out.",
+    keyFeatures: [
+      "Search & GEO Visibility Agent: scheduled crawls with regression diffing and schema generation",
+      "Topical Authority Content Agent: gap analysis, evidence-first briefs, brand-voice drafts",
+      "Social Distribution Agent: one approved asset into platform-native variants on a calendar",
+      "Lead Qualification Agent: page-aware qualifying questions, fit scoring and CRM handoff",
+      "Reputation & Review Agent: Google Business Profile, Clutch and G2 monitoring with drafted replies",
+      "AI Citation Monitor: standing question set re-asked across answer engines, with drift alerts",
+    ],
+    deliverables: [
+      "Agent charter per role: triggers, knowledge sources, guardrails and the human approval point",
+      "Copilot Studio or Azure OpenAI deployment with your tenant boundaries and DLP labels",
+      "Grounding pack: brand facts, service catalogue and positioning doc the agents are allowed to cite",
+      "Weekly visibility and answer-engine citation report",
+      "Escalation rules so qualification, publishing and outreach never act without an owner",
+    ],
+    kpis: { metric: "6", label: "Autonomous Agents In The Growth Stack" },
+    tools: ["Microsoft Copilot Studio", "Azure OpenAI", "Power Automate", "Dynamics 365 Customer Insights", "Google Search Console"],
+  },
 ];
 
 export const MARKETING_CASE_RESULTS: MarketingCaseResult[] = [

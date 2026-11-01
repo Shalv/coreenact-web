@@ -1,0 +1,153 @@
+{
+  "name": "coreenact-digital-presence-agent-kit",
+  "version": "1.0.0",
+  "lastUpdated": "2026-10-31",
+  "purpose": "Deployable definitions for the six Digital Presence agents advertised on coreenact.com. Each entry maps the marketing record on the site to a prompt file, the knowledge it needs, its trigger, the systems it may touch and the single human approval point that gates its output.",
+  "host": {
+    "brand": "Coreenact",
+    "siteOrigin": "https://www.coreenact.com",
+    "catalogSource": "src/data/digitalPresenceAgents.ts",
+    "advertisingPages": [
+      "https://www.coreenact.com/ai-agents",
+      "https://www.coreenact.com/digital-marketing"
+    ],
+    "knowledgeSources": [
+      {
+        "id": "website-knowledge-base",
+        "location": "server.ts:COREENACT_WEBSITE_KNOWLEDGE",
+        "note": "Canonical fact pack already used by the site chat agent. Reuse it rather than authoring a second source of truth."
+      },
+      {
+        "id": "llms-txt",
+        "location": "https://www.coreenact.com/llms.txt",
+        "note": "Page catalogue written for AI crawlers and answer engines."
+      },
+      {
+        "id": "structured-data",
+        "location": "index.html + src/lib/seo.ts",
+        "note": "Organization, WebSite, ProfessionalService, Service, ItemList, FAQPage and BreadcrumbList graphs."
+      }
+    ]
+  },
+  "deployTargets": [
+    "Microsoft Copilot Studio (topic + system prompt per agent, published to the site widget and Teams)",
+    "Azure OpenAI or Google AI Studio assistant with a custom system prompt",
+    "Any agent framework that accepts a system prompt plus a knowledge pack"
+  ],
+  "placeholders": {
+    "{CLIENT_NAME}": "Practice or client name the agent speaks for.",
+    "{CLIENT_DOMAIN}": "Primary domain the agent is auditing or representing.",
+    "{CONTENT_OWNER_EMAIL}": "Editor who approves briefs and drafts.",
+    "{SOCIAL_OWNER_EMAIL}": "Owner who approves and publishes social variants.",
+    "{SEO_OWNER_EMAIL}": "Owner who receives technical and positioning escalations.",
+    "{REPUTATION_OWNER_EMAIL}": "Owner who approves public review replies.",
+    "{ACCOUNT_OWNER_EMAIL}": "Consultant who owns the relationship behind an escalated review.",
+    "{CRM_SCHEMA_FIELDS}": "Field list of the target CRM lead record.",
+    "{BRAND_BLOCKLIST}": "Topics and phrases the brand never publishes on."
+  },
+  "agents": [
+    {
+      "id": "presence-search-geo-agent",
+      "name": "Search & GEO Visibility Agent",
+      "pageUrl": "https://www.coreenact.com/ai-agents/presence-search-geo-agent",
+      "promptFile": "agents/prompts/presence-search-geo-agent.md",
+      "purpose": "Continuous technical SEO and Generative Engine Optimization auditing with regressions reported the day they appear.",
+      "knowledge": ["website-knowledge-base", "llms-txt", "structured-data", "search-console-export", "crawl-report"],
+      "trigger": { "type": "schedule", "cadence": "weekly crawl, daily incident check" },
+      "actions": ["read public pages", "validate structured data", "measure Core Web Vitals", "open pull request or task", "file prioritised finding report"],
+      "channels": ["email digest", "project board"],
+      "humanApproval": "SEO owner merges any code or copy change; the agent never edits production.",
+      "onSiteRuntime": { "kind": "endpoint", "path": "/api/agents/visibility-snapshot", "note": "Free first-pass scan, throttled per IP." }
+    },
+    {
+      "id": "presence-content-engine-agent",
+      "name": "Topical Authority Content Agent",
+      "pageUrl": "https://www.coreenact.com/ai-agents/presence-content-engine-agent",
+      "promptFile": "agents/prompts/presence-content-engine-agent.md",
+      "purpose": "Gap analysis, evidence-first briefs, grounded drafts and internal-link handoff for a steady editorial cadence.",
+      "knowledge": ["website-knowledge-base", "keyword-gap-export", "approved-voice-file", "existing-page-index"],
+      "trigger": { "type": "schedule", "cadence": "one brief and one draft per weekly run" },
+      "actions": ["analyse ranking gaps", "write brief", "draft page in Markdown", "propose internal links", "flag SME review"],
+      "channels": ["cms draft", "email to content owner"],
+      "humanApproval": "Content owner approves before anything is scheduled or published.",
+      "onSiteRuntime": { "kind": "chat-role", "role": "content_studio", "note": "Available through /api/chat for site visitors." }
+    },
+    {
+      "id": "presence-social-distribution-agent",
+      "name": "Social Distribution Agent",
+      "pageUrl": "https://www.coreenact.com/ai-agents/presence-social-distribution-agent",
+      "promptFile": "agents/prompts/presence-social-distribution-agent.md",
+      "purpose": "Turns one approved asset into platform-native LinkedIn, X, newsletter and short-form video variants on a governed calendar.",
+      "knowledge": ["approved-voice-file", "brand-blocklist", "source-asset", "publishing-calendar"],
+      "trigger": { "type": "event", "when": "a content asset receives editorial approval" },
+      "actions": ["extract source claims", "write per-platform variants", "append UTM parameters", "propose calendar slot"],
+      "channels": ["linkedin", "x", "newsletter", "short-form video"],
+      "humanApproval": "Social owner approves every post; nothing publishes autonomously.",
+      "onSiteRuntime": { "kind": "chat-role", "role": "content_studio", "note": "Shares the studio role until a dedicated thread is wired." }
+    },
+    {
+      "id": "presence-lead-qualification-agent",
+      "name": "Lead Qualification Agent",
+      "pageUrl": "https://www.coreenact.com/ai-agents/presence-lead-qualification-agent",
+      "promptFile": "agents/prompts/presence-lead-qualification-agent.md",
+      "purpose": "Qualifies every visitor enquiry, scores fit on licences, timeline, region and industry, and files a clean CRM record.",
+      "knowledge": ["website-knowledge-base", "approved-price-table", "service-catalogue", "crm-schema"],
+      "trigger": { "type": "event", "when": "visitor opens the chat widget or submits an enquiry form" },
+      "actions": ["answer from knowledge pack", "ask fit-predictive questions", "score lead", "create CRM record", "notify owning consultant"],
+      "channels": ["website chat", "email", "crm"],
+      "humanApproval": "Consent captured before storage; a consultant owns every follow-up call.",
+      "onSiteRuntime": {
+        "kind": "existing-endpoint",
+        "path": "/api/leads",
+        "note": "Lead capture and CRM routing already exist in server.ts; this agent is the conversational front end for it."
+      }
+    },
+    {
+      "id": "presence-reputation-agent",
+      "name": "Reputation & Review Agent",
+      "pageUrl": "https://www.coreenact.com/ai-agents/presence-reputation-agent",
+      "promptFile": "agents/prompts/presence-reputation-agent.md",
+      "purpose": "Monitors Google Business Profile, Clutch, G2 and GoodFirms, drafts replies in the client's voice and escalates genuine service failures.",
+      "knowledge": ["review-platform-api", "approved-voice-file", "client-milestone-data"],
+      "trigger": { "type": "schedule", "cadence": "daily new-review poll, weekly trend report" },
+      "actions": ["collect and deduplicate reviews", "classify topic and sentiment", "draft reply", "escalate to account owner", "time review requests"],
+      "channels": ["google-business-profile", "clutch", "g2", "goodfirms", "internal-email"],
+      "humanApproval": "Reputation owner sends the reply; service-failure escalations go to a human before any draft.",
+      "onSiteRuntime": { "kind": "none", "note": "Requires review-platform API credentials that this repository does not hold." }
+    },
+    {
+      "id": "presence-ai-citation-agent",
+      "name": "AI Citation Monitor",
+      "pageUrl": "https://www.coreenact.com/ai-agents/presence-ai-citation-agent",
+      "promptFile": "agents/prompts/presence-ai-citation-agent.md",
+      "purpose": "Tracks whether answer engines mention, cite, misposition or omit the practice, and turns the gap into shippable structured-content work.",
+      "knowledge": ["standing-question-set", "llms-txt", "structured-data", "competitor-page-index"],
+      "trigger": { "type": "schedule", "cadence": "standing question set re-asked weekly per engine" },
+      "actions": ["run prompts across engines", "quote answers verbatim", "diff against prior run", "map cited sources", "open remediation items"],
+      "channels": ["email report", "project board"],
+      "humanApproval": "Positioning corrections to pricing, compliance or partner-status copy route to the SEO owner first.",
+      "onSiteRuntime": { "kind": "chat-role", "role": "growth_strategist", "note": "Answering buyer questions in the same shape the monitor tests." }
+    }
+  ],
+  "onSiteAgentRoles": {
+    "file": "server.ts",
+    "roles": {
+      "growth_strategist": "Digital Presence Growth Strategist - visibility diagnosis and prioritised roadmap, forbidden from promising rankings or inventing metrics.",
+      "content_studio": "Content & Distribution Studio Agent - briefs, variants and calendar suggestions, required to state which claims need subject-matter review."
+    }
+  },
+  "sharedGuardrails": [
+    "Never invent a metric, ranking, traffic figure, review score or citation share. State what was measured, what was inferred, and which tool would measure the rest.",
+    "Draft and recommend only. Publishing, merging and replying to a customer are human actions.",
+    "Personal data is collected only with stated purpose and explicit consent, and is never reused outside that purpose.",
+    "No engagement bait, incentivised or staff-written reviews, hidden text, prompt injection attempts or mass-generated content.",
+    "Complaint, legal and security messages stop automation and reach a human immediately."
+  ],
+  "deploymentChecklist": [
+    "Fill every {PLACEHOLDER} in the chosen prompt file before pasting it into a platform.",
+    "Attach the website knowledge pack so product and pricing answers come from approved text, not model memory.",
+    "Connect only the read scopes the agent needs; grant no publish or merge permission.",
+    "Point the approval email at a real inbox someone owns, otherwise drafts stall silently.",
+    "Start with one agent for one client and review every output for a full cycle before adding another."
+  ]
+}

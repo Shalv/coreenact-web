@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Sparkles,
   Bot,
@@ -22,6 +22,7 @@ import {
   Stethoscope,
   ShoppingBag,
   TrendingUp,
+  Globe2,
   X,
   Search,
   Check,
@@ -38,6 +39,15 @@ import {
   COPILOT_TOPIC_DETAILS,
   COPILOT_RELATED_STORIES,
 } from "../data/copilotTopics";
+import { DIGITAL_PRESENCE_AGENTS } from "../data/digitalPresenceAgents";
+import { aiTopicPath } from "../routes";
+import {
+  SITE_ORIGIN,
+  breadcrumbGraph,
+  clearStructuredData,
+  faqGraph,
+  setStructuredData,
+} from "../lib/seo";
 
 interface AiAgentsPageProps {
   onOpenContact: (initialInterest?: string) => void;
@@ -45,12 +55,15 @@ interface AiAgentsPageProps {
   onOpenChat?: (initialRole?: "consultant" | "architect" | "fast" | "ai_specialist") => void;
   /** Routes to /ai-agents/:id, so a topic card can be shared as a real URL. */
   onOpenTopic?: (id: string) => void;
+  /** Routes to /digital-marketing; the presence agents are that practice's tooling. */
+  onOpenDigitalMarketing?: () => void;
 }
 
 export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
   onOpenContact,
   onOpenChat,
   onOpenTopic,
+  onOpenDigitalMarketing,
 }) => {
   // Active FAQ state for smooth accordion toggles
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -151,6 +164,36 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
         "Yes, Microsoft Copilot supports dozens of global languages, including English, Spanish, Japanese, French, German, Portuguese, Italian, Chinese, and many more. It can interpret prompts in one language and produce structured reports, summaries, or customer emails in another, making it an invaluable tool for multinational enterprises coordinating across global hubs.",
     },
   ];
+
+  /**
+   * The page states two things in machine form: the six presence agents as a
+   * catalog with their real shareable URLs, and the questions it answers, so an
+   * assistant quoting this page cites the answer text as written rather than
+   * paraphrasing the hero copy. Title and description stay App's job.
+   */
+  useEffect(() => {
+    setStructuredData("route-structured-data", [
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Coreenact Digital Presence AI Agents",
+        description:
+          "Autonomous agents Coreenact builds and operates to grow search visibility, publish and distribute content, qualify inbound demand, protect reputation and track how AI answer engines describe the brand.",
+        itemListElement: DIGITAL_PRESENCE_AGENTS.map((agent, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: agent.appTitle || agent.title,
+          url: `${SITE_ORIGIN}${aiTopicPath(agent.id)}`,
+        })),
+      },
+      faqGraph(copilotFaqs),
+      breadcrumbGraph([
+        { name: "Home", path: "/" },
+        { name: "AI & Agents", path: "/ai-agents" },
+      ]),
+    ]);
+    return () => clearStructuredData("route-structured-data");
+  }, []);
 
   return (
     <div className="bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 min-h-screen text-left transition-colors duration-200">
@@ -393,6 +436,7 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
               { id: "agents", label: "Autonomous Agents & Studio" },
               { id: "industries", label: "Industry Applications" },
               { id: "solutions", label: "Solutions & Automation Hub" },
+              { id: "presence", label: "Digital Presence Agents" },
             ].map((cat) => (
               <button
                 key={cat.id}
@@ -801,7 +845,85 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
         </div>
       </section>
 
-      {/* 7. SECTION: RELATED STORIES (From Microsoft Copilot 101) */}
+      {/* 7. SECTION: DIGITAL PRESENCE AGENT SQUAD (Coreenact-authored agents) */}
+      <section id="digital-presence-agents" className="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 scroll-mt-24">
+        <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-600 text-white text-xs font-semibold">
+                <Globe2 className="w-3.5 h-3.5 shrink-0" />
+                <span>Coreenact Growth Stack: Agents We Run On Ourselves</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-heading text-balance">
+                The AI agents that build and defend our digital presence
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+                Search visibility is no longer only a Google problem: buyers ask ChatGPT, Copilot and Perplexity who to shortlist before they ever open a search results page. These six agents run as one loop &mdash; audit, publish, distribute, convert, protect reputation, and measure how the models describe us &mdash; and every one of them keeps a human consultant as the approver of record.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-col gap-3">
+              <button
+                onClick={() => onOpenContact("Digital Presence AI Agent Program")}
+                className="px-5 py-3 rounded-lg font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Put This Squad On Your Site</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              {onOpenDigitalMarketing && (
+                <button
+                  onClick={onOpenDigitalMarketing}
+                  className="px-5 py-3 rounded-lg font-semibold text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <TrendingUp className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+                  <span>See the SEO &amp; GEO service behind them</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {DIGITAL_PRESENCE_AGENTS.map((agent) => (
+              <button
+                key={agent.id}
+                onClick={() => (onOpenTopic ? onOpenTopic(agent.id) : setSelectedTopic(agent))}
+                className="text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 hover:shadow-lg transition-all overflow-hidden group cursor-pointer flex flex-col"
+              >
+                <div className="relative h-32 w-full overflow-hidden bg-slate-900">
+                  <img
+                    src={agent.imageUrl}
+                    alt={agent.imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center gap-2">
+                    <Bot className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                    <span className="text-[11px] font-bold text-white uppercase tracking-wider truncate">
+                      {agent.appTitle}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5 space-y-2.5 flex-1 flex flex-col">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading group-hover:text-blue-700 dark:group-hover:text-sky-400 transition">
+                    {agent.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                    {agent.summary}
+                  </p>
+                  <div className="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-blue-700 dark:text-sky-400 truncate">
+                      {agent.tagline}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-sky-400 shrink-0 transition" />
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. SECTION: RELATED STORIES (From Microsoft Copilot 101) */}
       <section id="related-stories" className="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800 scroll-mt-24">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
@@ -971,7 +1093,7 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
         </div>
       </section>
 
-      {/* 8. SECTION: COMMERCIAL DATA PROTECTION & TRUST */}
+      {/* 9. SECTION: COMMERCIAL DATA PROTECTION & TRUST */}
       <section id="security-trust" className="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800 scroll-mt-24 bg-slate-50/50 dark:bg-slate-900/20">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
@@ -1022,7 +1144,7 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
         </div>
       </section>
 
-      {/* 9. SECTION: FREQUENTLY ASKED QUESTIONS (From Copilot 101 - WITHOUT ANY SEQUENCING NUMBERS) */}
+      {/* 10. SECTION: FREQUENTLY ASKED QUESTIONS (From Copilot 101 - WITHOUT ANY SEQUENCING NUMBERS) */}
       <section id="faqs" className="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800 scroll-mt-24">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
@@ -1072,7 +1194,7 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
         </div>
       </section>
 
-      {/* 10. SECTION: COREENACT IMPLEMENTATION & ARCHITECTURE DISCOVERY CTA */}
+      {/* 11. SECTION: COREENACT IMPLEMENTATION & ARCHITECTURE DISCOVERY CTA */}
       <section className="py-16 sm:py-24 bg-white dark:bg-[#0b0f19]">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white border border-slate-800 shadow-2xl relative overflow-hidden">

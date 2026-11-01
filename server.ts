@@ -17,6 +17,14 @@ import {
   startOutboxTimer,
 } from "./mailTransport.js";
 import { WebSocketServer, WebSocket } from "ws";
+import {
+  AUDIT_METHODOLOGY,
+  VISIBILITY_AGENT_SYSTEM_PROMPT,
+  buildVisibilityPrompt,
+  normalizeDomain,
+  parseVisibilityReply,
+} from "./digitalPresenceAgent.js";
+import type { VisibilitySnapshotRequest } from "./digitalPresenceAgent.js";
 
 dotenv.config();
 
@@ -1227,6 +1235,16 @@ Licensing & TCO Information (Exclusively for Microsoft Dynamics 365 Business Cen
 - Business Central Device License: ₹3,780 per device/month (~$45 USD) (Shared shop-floor, warehouse scanner, POS terminal).
 - Team Member License: ₹665 per user/month (~$8 USD) (Read access plus lightweight approval, time recording, and quote generation).
 - Implementation Pricing: Fresh Implementation (90-day Turnkey or 45-day Express) & Migration from Dynamics NAV / legacy ERPs scaled by user count and scope. Note: Calibrated specifically for Business Central, not Finance & Operations (F&O).
+
+Digital Marketing & AI Growth Agents (offered at /digital-marketing and /ai-agents):
+- Search & GEO Visibility Agent: continuous technical SEO crawl with regression diffing, Core Web Vitals attribution, JSON-LD schema generation, and Generative Engine Optimization scoring for AI answer engines.
+- Topical Authority Content Agent: competitor gap analysis, evidence-first briefs, brand-voice drafts, internal link plans and refresh detection for ageing pages.
+- Social Distribution Agent: one approved asset repurposed into LinkedIn, X, newsletter and short-form video scripts on a governed calendar with UTM tracking.
+- Lead Qualification Agent: page-aware qualifying questions, fit scoring on licence count and timeline, company enrichment, and structured handoff into the CRM.
+- Reputation & Review Agent: Google Business Profile, Clutch and G2 monitoring with drafted responses and escalation of genuine service failures.
+- AI Citation Monitor: standing question set re-asked across ChatGPT, Copilot, Gemini and Perplexity, tracking mentions, mispositioning and which sources the models actually cite.
+- Human approval is retained on every publishing and outreach action; no fabricated reviews, no synthetic engagement.
+- Service engagement models: monthly SEO & GEO retainer, performance media management, account-based marketing programmes and full growth-stack buildouts.
 `;
 
 /**
@@ -1346,6 +1364,35 @@ Connect with our global enterprise advisory teams:
   - Enterprise Support: **support@coreenact.com**
   - Sales & Architecture Discovery: **sales@coreenact.com**
   - Website: [coreenact.com](https://coreenact.com)`;
+  }
+
+  if (
+    q.includes("seo") ||
+    q.includes("geo") ||
+    q.includes("search") ||
+    q.includes("rank") ||
+    q.includes("digital marketing") ||
+    q.includes("visibility") ||
+    q.includes("lead generation") ||
+    q.includes("social media") ||
+    q.includes("reputation") ||
+    q.includes("copilot studio") ||
+    q.includes("agent")
+  ) {
+    return `### Coreenact Digital Presence & AI Growth Agents
+
+Coreenact builds and operates autonomous agents that grow a company's own digital visibility. Each one is a billable engagement and also runs on Coreenact's own site:
+
+- **Search & GEO Visibility Agent**: scheduled full-site crawl with regression diffing, Core Web Vitals attribution, JSON-LD schema generation, and Generative Engine Optimization scoring so pages stay citable by ChatGPT, Copilot, Gemini and Perplexity.
+- **Topical Authority Content Agent**: competitor gap analysis, evidence-first briefs, brand-voice drafts, internal link plans, and refresh detection for ageing pages.
+- **Social Distribution Agent**: one approved asset turned into LinkedIn, X, newsletter and short-form video scripts on a governed calendar with UTM tracking.
+- **Lead Qualification Agent**: page-aware qualifying questions, fit scoring, company enrichment and structured CRM handoff so speed-to-lead is measured in seconds.
+- **Reputation & Review Agent**: Google Business Profile, Clutch and G2 monitoring, drafted responses, and escalation of genuine service failures.
+- **AI Citation Monitor**: a standing question set re-asked across answer engines, tracking mentions, mispositioning and which third-party pages the models actually cite.
+
+Publishing, outreach and review responses stay human-approved, and no fabricated reviews or synthetic engagement are used.
+
+Engagement formats: monthly SEO & GEO retainer, performance media management, account-based marketing programmes, or a full growth-stack buildout. Details: [coreenact.com/digital-marketing](https://coreenact.com/digital-marketing) and [coreenact.com/ai-agents](https://coreenact.com/ai-agents).`;
   }
 
   // General comprehensive fallback
@@ -1554,6 +1601,18 @@ app.post("/api/chat", async (req, res) => {
           "You are Coreenact's AI & Automation Strategist. You specialize in Microsoft Copilot Studio agents, Power Automate cloud flows, Azure OpenAI integration with Business Central, and document automation. Provide architectural and workflow design patterns.",
         defaultModel: "gemini-3.8-flash", // Automation and general AI tasks
       },
+      growth_strategist: {
+        title: "Digital Presence Growth Strategist",
+        instruction:
+          "You are Coreenact's Digital Presence Growth Strategist. You specialize in technical SEO, Core Web Vitals, structured data, Generative Engine Optimization (being cited by ChatGPT, Copilot, Gemini and Perplexity), content topical authority, LinkedIn and Google performance media, and account-based marketing for B2B enterprise services. Diagnose visibility problems precisely, quantify the expected effect where evidence exists, and never promise rankings or invent metrics. Recommend the specific agent from Coreenact's digital presence squad for each gap.",
+        defaultModel: "gemini-3.8-flash",
+      },
+      content_studio: {
+        title: "Content & Distribution Studio Agent",
+        instruction:
+          "You are Coreenact's Content & Distribution Studio Agent. You turn one approved asset into a full distribution set: search-intent-mapped outlines, long-form drafts with cited statistics, LinkedIn and X variants, newsletter blocks, and short-form video scripts. Ask for the source material and the target audience first. Write in the practice's consulting voice - precise, plain, no hype - and always state which claims need a human subject-matter review before publishing.",
+        defaultModel: "gemini-3.1-flash-lite",
+      },
     };
 
     const roleConfig = roleDefinitions[role] || roleDefinitions.consultant;
@@ -1719,6 +1778,125 @@ app.post("/api/customer-query", async (req, res) => {
       isFreeTier: true,
       isLocalFallback: true,
       freeMessage: "100% Free - Coreenact Verified Knowledge Base",
+    });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Digital Presence Visibility Agent - free first-pass audit
+//
+// The one endpoint that spends generation quota on an anonymous request, and it
+// does so on the strength of being the practice's own lead magnet: the visitor
+// supplies a domain, the agent returns a structured snapshot, and the follow-up
+// is the sales conversation. A per-IP budget keeps a script from draining the
+// project's Gemini quota, which would otherwise degrade every other endpoint on
+// this server, including the chat that answers real prospects.
+// ---------------------------------------------------------------------------
+
+const VISIBILITY_AGENT_WINDOW_MS = 60 * 60 * 1000;
+const VISIBILITY_AGENT_MAX_PER_WINDOW = 4;
+const visibilityAgentAttempts = new Map<string, { count: number; windowStart: number }>();
+
+/** Returns null when the caller is within budget, otherwise a retry hint. */
+function claimVisibilityAgentSlot(ip: string): string | null {
+  const now = Date.now();
+  const entry = visibilityAgentAttempts.get(ip);
+
+  if (!entry || now - entry.windowStart > VISIBILITY_AGENT_WINDOW_MS) {
+    visibilityAgentAttempts.set(ip, { count: 1, windowStart: now });
+    // One hour of traffic is all this map can hold, but prune anyway so a
+    // long-lived process cannot accumulate an entry per visitor forever.
+    if (visibilityAgentAttempts.size > 5000) {
+      for (const [key, value] of visibilityAgentAttempts) {
+        if (now - value.windowStart > VISIBILITY_AGENT_WINDOW_MS) visibilityAgentAttempts.delete(key);
+      }
+    }
+    return null;
+  }
+
+  if (entry.count >= VISIBILITY_AGENT_MAX_PER_WINDOW) {
+    const minutesLeft = Math.max(
+      1,
+      Math.ceil((VISIBILITY_AGENT_WINDOW_MS - (now - entry.windowStart)) / 60000)
+    );
+    return `Free snapshot limit reached. Try again in about ${minutesLeft} minute${
+      minutesLeft === 1 ? "" : "s"
+    }, or request the full audit and we run it by hand.`;
+  }
+
+  entry.count += 1;
+  return null;
+}
+
+// 2b. Digital Presence Visibility Agent snapshot endpoint
+app.post("/api/agents/visibility-snapshot", async (req, res) => {
+  const domain = normalizeDomain(String(req.body?.website ?? ""));
+  if (!domain || !domain.includes(".")) {
+    return res.status(400).json({
+      snapshot: null,
+      error: "Enter the public website you want scanned, for example yourdomain.com",
+    });
+  }
+
+  const callerIp = req.ip || req.socket?.remoteAddress || "unknown";
+  const blocked = claimVisibilityAgentSlot(callerIp);
+  if (blocked) {
+    return res.status(429).json({ snapshot: null, error: blocked, rateLimited: true });
+  }
+
+  const request: VisibilitySnapshotRequest = {
+    website: domain,
+    sector: typeof req.body?.sector === "string" ? req.body.sector.slice(0, 120) : undefined,
+    market: typeof req.body?.market === "string" ? req.body.market.slice(0, 120) : undefined,
+    goal: typeof req.body?.goal === "string" ? req.body.goal.slice(0, 60) : undefined,
+  };
+
+  try {
+    const ai = getGenAI();
+    const result = await executeResilientGeneration({
+      ai,
+      contents: buildVisibilityPrompt(request),
+      systemInstruction: VISIBILITY_AGENT_SYSTEM_PROMPT,
+      enableSearch: true,
+      preferredModel: "gemini-3.8-flash",
+      queryTextForFallback: `digital visibility audit for ${domain}`,
+      roleTitle: "Digital Presence Visibility Agent",
+    });
+
+    const snapshot = parseVisibilityReply(result.reply, domain);
+
+    // No structured audit means either the models were unreachable or they
+    // answered in prose. Either way the visitor gets the audit scope rather than
+    // a fabricated score for a site nobody measured.
+    if (!snapshot) {
+      return res.json({
+        snapshot: null,
+        methodology: AUDIT_METHODOLOGY,
+        modelUsed: result.modelUsed,
+        groundingSources: result.groundingSources,
+        notice:
+          result.modelUsed === "coreenact-enterprise-kb"
+            ? "The live scan service is momentarily out of capacity, so this is the audit scope rather than a measurement of your site."
+            : "The agent replied, but not in the structured form we publish, so here is exactly what the full audit covers.",
+      });
+    }
+
+    snapshot.generatedBy = result.modelUsed;
+    return res.json({
+      snapshot,
+      methodology: AUDIT_METHODOLOGY,
+      modelUsed: result.modelUsed,
+      groundingSources: result.groundingSources,
+      searchQueries: result.searchQueries,
+      isLocalFallback: Boolean(result.isLocalFallback),
+    });
+  } catch (error: any) {
+    console.error("Visibility snapshot API error:", error);
+    return res.json({
+      snapshot: null,
+      methodology: AUDIT_METHODOLOGY,
+      notice: "The live scan could not complete right now. The scope below is what our consultants run by hand.",
+      groundingSources: [],
     });
   }
 });

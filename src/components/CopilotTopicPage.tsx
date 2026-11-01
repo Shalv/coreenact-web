@@ -15,6 +15,14 @@ import {
 } from "../data/copilotTopics";
 import { MicrosoftLogo } from "./icons/MicrosoftIcons";
 import { NotFoundPage } from "./NotFoundPage";
+import { aiTopicPath } from "../routes";
+import {
+  SITE_ORIGIN,
+  breadcrumbGraph,
+  clearStructuredData,
+  setPageMeta,
+  setStructuredData,
+} from "../lib/seo";
 
 interface CopilotTopicPageProps {
   /**
@@ -56,7 +64,35 @@ export const CopilotTopicPage: React.FC<CopilotTopicPageProps> = ({
   // App leaves the tab title alone on this route so it does not have to know
   // the catalogue; whoever has the record owns the title.
   useEffect(() => {
-    if (topic) document.title = `${topic.title} | Coreenact`;
+    if (!topic) return;
+    const path = aiTopicPath(topic.id);
+    setPageMeta({
+      title: `${topic.title} | Coreenact`,
+      description: `${topic.subtitle}. ${topic.summary.split(". ")[0]}.`,
+      path,
+      image: topic.imageUrl,
+    });
+    // An agent or topic page is a Service the practice offers, described by the
+    // same capabilities the card lists, with the crumb trail stated for machines.
+    setStructuredData("route-structured-data", [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: topic.title,
+        description: topic.summary,
+        serviceType: topic.badge,
+        provider: { "@id": `${SITE_ORIGIN}/#organization` },
+        areaServed: ["India", "Canada", "United States", "Middle East"],
+        url: `${SITE_ORIGIN}${path}`,
+        offers: { "@type": "Offer", availability: "https://schema.org/InStock" },
+      },
+      breadcrumbGraph([
+        { name: "Home", path: "/" },
+        { name: "AI & Agents", path: "/ai-agents" },
+        { name: topic.title, path },
+      ]),
+    ]);
+    return () => clearStructuredData("route-structured-data");
   }, [topic]);
 
   if (!topic) {

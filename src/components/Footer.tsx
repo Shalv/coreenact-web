@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "motion/react";
 import {
   MapPin,
   Mail,
@@ -18,6 +19,9 @@ import {
 import { COREENACT_CONTACT } from "../data/coreenactData";
 import { PageType } from "../types";
 import { MicrosoftLogo, MicrosoftAppBadge } from "./icons/MicrosoftIcons";
+import { MagneticButton } from "./premium/MagneticButton";
+import { CountUp } from "./premium/CountUp";
+import { EASE, useMotionReduced } from "../lib/motion";
 
 const ADVISOR_AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
@@ -33,6 +37,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [istTime, setIstTime] = useState<string>("");
   const [estTime, setEstTime] = useState<string>("");
+  const reduced = useMotionReduced();
 
   useEffect(() => {
     const updateClocks = () => {
@@ -84,16 +89,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#050914] relative text-left text-slate-600 dark:text-slate-300 overflow-hidden">
+    <footer className="relative border-t-0 bg-white/52 dark:bg-[#050914]/45 backdrop-blur-2xl text-left text-slate-600 dark:text-slate-300 overflow-hidden">
+      {/* A lit edge where the page hands over to the footer */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/70 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-blue-500/6 to-transparent pointer-events-none" />
+
       {/* Subtle ambient lighting backdrop */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/5 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-indigo-500/5 dark:bg-indigo-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute -top-28 left-1/4 w-[34rem] h-[34rem] bg-blue-500/10 dark:bg-blue-600/16 rounded-full blur-[120px] pointer-events-none -z-10 animate-aurora" />
+      <div className="absolute bottom-10 right-1/4 w-[34rem] h-[34rem] bg-indigo-500/10 dark:bg-violet-600/16 rounded-full blur-[120px] pointer-events-none -z-10 animate-aurora-slow" />
 
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Nested Gradient-Bordered CTA Ribbon */}
         <div className="pt-12 pb-12">
-          <div className="rounded-3xl p-[2px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-xl overflow-hidden">
-            <div className="rounded-[22px] bg-white dark:bg-[#0c1626] p-7 sm:p-10 lg:p-12 text-slate-900 dark:text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden border border-slate-100 dark:border-transparent">
+          <div className="relative rounded-3xl p-[1.5px] overflow-hidden shadow-[0_46px_90px_-52px_rgba(37,99,235,0.6)]">
+            <div className="absolute inset-0 animate-gradient-pan bg-[linear-gradient(110deg,#2563eb,#4f46e5,#0ea5e9,#7c3aed,#2563eb)]" />
+            <div className="relative px-spot rounded-[calc(1.5rem-1.5px)] bg-white/94 dark:bg-[#0c1626]/94 backdrop-blur-xl p-7 sm:p-10 lg:p-12 text-slate-900 dark:text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden border border-white/40 dark:border-transparent">
               {/* Subtle background graphic */}
               <div className="absolute right-0 bottom-0 translate-x-12 translate-y-12 w-80 h-80 rounded-full bg-blue-500/10 blur-2xl pointer-events-none" />
 
@@ -111,7 +121,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight font-heading leading-tight">
+                <h3 className="px-gradient-text text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight font-heading leading-tight">
                   Transform Your Enterprise with Microsoft Dynamics 365 Architecture
                 </h3>
 
@@ -141,14 +151,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               {/* Action Buttons & Immediate Calling Options */}
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0 relative z-10">
-                <button
+                <MagneticButton
+                  tone="primary"
+                  pull={7}
                   onClick={() => handleLink("contact")}
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 cursor-pointer hover:scale-[1.02]"
+                  className="px-6 py-3.5 rounded-2xl font-bold text-sm w-full sm:w-auto"
                 >
                   <Calendar className="w-4 h-4 text-cyan-200" />
                   <span>Schedule Architecture Discovery</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </MagneticButton>
 
                 <div className="grid grid-cols-2 gap-2">
                   <a
@@ -180,13 +192,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <span>{COREENACT_CONTACT.email}</span>
                 </a>
 
-                <button
+                <MagneticButton
+                  tone="ghost"
+                  pull={5}
                   onClick={() => handleLink("case-studies")}
-                  className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                  className="px-5 py-2.5 rounded-2xl font-semibold text-xs w-full sm:w-auto"
                 >
                   <FileText className="w-4 h-4 text-blue-600 dark:text-sky-400" />
                   <span>Explore Client Case Studies</span>
-                </button>
+                </MagneticButton>
               </div>
             </div>
           </div>
@@ -196,7 +210,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="pb-12 grid grid-cols-1 md:grid-cols-2 gap-5 border-b border-slate-200 dark:border-slate-800/80">
           {/* Hub 1: India Engineering CoE */}
           <div className="rounded-2xl p-[1px] bg-gradient-to-r from-blue-500/30 via-cyan-400/20 to-transparent dark:from-blue-600/40 dark:via-cyan-500/20">
-            <div className="rounded-[15px] p-5 sm:p-6 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/90 flex flex-col justify-between h-full space-y-4 shadow-sm">
+            <div className="px-spot px-lift hover:-translate-y-1 rounded-[15px] p-5 sm:p-6 bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/90 flex flex-col justify-between h-full space-y-4 shadow-sm">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
@@ -261,7 +275,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Hub 2: Canada Americas Hub */}
           <div className="rounded-2xl p-[1px] bg-gradient-to-r from-indigo-500/30 via-purple-400/20 to-transparent dark:from-indigo-600/40 dark:via-purple-500/20">
-            <div className="rounded-[15px] p-5 sm:p-6 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/90 flex flex-col justify-between h-full space-y-4 shadow-sm">
+            <div className="px-spot px-lift hover:-translate-y-1 rounded-[15px] p-5 sm:p-6 bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/90 flex flex-col justify-between h-full space-y-4 shadow-sm">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -329,12 +343,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* Credibility metric pills */}
             <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
-              <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xs">
-                <div className="font-extrabold text-blue-600 dark:text-cyan-400 text-sm">20+</div>
+              <div className="px-lift hover:-translate-y-0.5 p-2.5 rounded-xl px-glass border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+                <div className="font-extrabold text-blue-600 dark:text-cyan-400 text-sm">
+                  <CountUp value={20} suffix="+" />
+                </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">BC Deployments</div>
               </div>
-              <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xs">
-                <div className="font-extrabold text-indigo-600 dark:text-indigo-400 text-sm">15+ Yrs</div>
+              <div className="px-lift hover:-translate-y-0.5 p-2.5 rounded-xl px-glass border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+                <div className="font-extrabold text-indigo-600 dark:text-indigo-400 text-sm">
+                  <CountUp value={15} suffix=" Yrs" />
+                </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">NAV Mastery</div>
               </div>
             </div>
@@ -707,15 +725,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Certified Trust & Credentials Bar */}
         <div className="py-6 border-b border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-2xs">
+            <div className="inline-flex px-hairline items-center gap-2 px-3 py-1.5 rounded-xl px-glass text-slate-700 dark:text-slate-300 shadow-2xs">
               <MicrosoftLogo className="w-4 h-4" />
               <span className="font-semibold text-slate-900 dark:text-white">Microsoft Solutions Partner Practice</span>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-2xs">
+            <div className="inline-flex px-hairline items-center gap-2 px-3 py-1.5 rounded-xl px-glass text-slate-700 dark:text-slate-300 shadow-2xs">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>NIC GST Portal & e-Invoice Certified</span>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-2xs">
+            <div className="inline-flex px-hairline items-center gap-2 px-3 py-1.5 rounded-xl px-glass text-slate-700 dark:text-slate-300 shadow-2xs">
               <Award className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>100% Certified Dynamics 365 AL Engineers</span>
             </div>
@@ -758,14 +776,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            <button
+            <motion.button
               onClick={scrollToTop}
-              className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700/80 transition cursor-pointer flex items-center gap-1.5 text-xs group shadow-2xs"
+              whileHover={reduced ? undefined : { y: -2 }}
+              whileTap={reduced ? undefined : { scale: 0.96 }}
+              transition={{ duration: reduced ? 0 : 0.3, ease: EASE.premium }}
+              className="px-3 py-1.5 rounded-xl px-glass text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 text-xs group shadow-2xs"
               title="Scroll back to top"
             >
               <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>

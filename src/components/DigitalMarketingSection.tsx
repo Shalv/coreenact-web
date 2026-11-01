@@ -22,6 +22,7 @@ import {
   Check,
   Calendar,
   ExternalLink,
+  Bot,
 } from "lucide-react";
 import {
   DIGITAL_MARKETING_SERVICES,
@@ -31,12 +32,15 @@ import {
   MarketingService,
 } from "../data/digitalMarketingData";
 import { MicrosoftAppBadge, MicrosoftLogo } from "./icons/MicrosoftIcons";
+import { DIGITAL_PRESENCE_AGENTS } from "../data/digitalPresenceAgents";
 
 interface DigitalMarketingSectionProps {
   onOpenContact: (interest?: string) => void;
   isStandalonePage?: boolean;
   onBackHome?: () => void;
   onBack?: () => void;
+  /** Routes to /ai-agents/:id for the presence-agent pages linked from here. */
+  onOpenTopic?: (id: string) => void;
 }
 
 export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = ({
@@ -44,6 +48,7 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
   isStandalonePage = false,
   onBackHome,
   onBack,
+  onOpenTopic,
 }) => {
   const [selectedServiceId, setSelectedServiceId] = useState<string>("seo-geo");
 
@@ -68,6 +73,8 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
         return <Share2 className="w-5 h-5" />;
       case "Cpu":
         return <Cpu className="w-5 h-5" />;
+      case "Bot":
+        return <Bot className="w-5 h-5" />;
       default:
         return <TrendingUp className="w-5 h-5" />;
     }
@@ -200,6 +207,26 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
                 </ul>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* The squad that runs the practice's own growth stack - each chip opens
+            its agent page, which is the read-once-you're-convinced layer. */}
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+              The agent squad behind this work
+            </span>
+            {DIGITAL_PRESENCE_AGENTS.map((agent) => (
+              <button
+                key={agent.id}
+                onClick={() => (onOpenTopic ? onOpenTopic(agent.id) : onOpenContact(`Digital Presence Agent: ${agent.appTitle || agent.title}`))}
+                className="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-sky-500 hover:text-blue-700 dark:hover:text-sky-400 transition cursor-pointer flex items-center gap-1.5"
+              >
+                <Bot className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0" />
+                <span>{agent.appTitle}</span>
+              </button>
+            ))}
           </div>
         </div>
 
