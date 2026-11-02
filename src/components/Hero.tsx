@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronRight, Layers } from "lucide-react";
 import { MagneticButton } from "./premium/MagneticButton";
 import { HeroStage } from "./premium/HeroStage";
+import { HeroHeading } from "./premium/HeroHeading";
 import { CountUp } from "./premium/CountUp";
 import { EASE, useMotionReduced } from "../lib/motion";
 
@@ -38,24 +39,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
           initial: { opacity: 0, y: 18, filter: "blur(6px)" },
           animate: { opacity: 1, y: 0, filter: "blur(0px)" },
           transition: { duration: 1.05, ease: EASE.premium, delay },
-        };
-
-  /**
-   * Entrance for a single line of display type: it rises out of its own mask
-   * rather than fading in the air, so the words are uncovered instead of
-   * dissolved - the line arrives the way a printed sheet is pulled up off a
-   * platen. The mask lives on .px-hero-line and carries room for the descender
-   * below the line's box, so the travel has to clear that as well: 118% of the
-   * line's own height puts the whole glyph under the cut at the start and none
-   * of it at the end.
-   */
-  const lineIn = (delay: number) =>
-    reduced
-      ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
-      : {
-          initial: { opacity: 0, y: "118%" },
-          animate: { opacity: 1, y: "0%" },
-          transition: { duration: 1.15, ease: EASE.premium, delay },
         };
 
   /**
@@ -151,56 +134,41 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                 />
               </motion.div>
 
-              {/* 2. Oversized headline, set the width of the site. Each authored line
-                     rises out of its own mask one beat after the last, then holds
-                     still - movement for the entrance only, never while reading.
+              {/* 2. Oversized headline, set the width of the site. Each line is
+                     revealed by a different machine - the sentence decodes out of
+                     the stream, the product name is uncovered by a scan pass with a
+                     lit edge running ahead of it, the tail is typed behind a caret -
+                     and the three sit at different depths in one plane, so the brand
+                     line stands forward of the ink and the tilt separates them.
+                     Movement is for the arrival only: nothing shifts while reading,
+                     and the plane is at rest until the pointer or the scroll asks.
                      The line breaks are set so the measure never runs past the
-                     container and the phrase lands in three shapes instead of a
-                     wrap. On white the display face carries real weight and tight
-                     tracking - ink on paper needs neither glow nor letter-spacing
-                     to hold together.
+                     container and the phrase lands in three shapes instead of a wrap.
+                     On white the display face carries real weight and tight tracking
+                     - ink on paper needs neither glow nor letter-spacing to hold
+                     together, and its cast is a few px of soft shade, not a halo.
                      The size scale lives in .px-hero-title rather than in Tailwind
                      steps, because it is bounded on two axes at once: how wide the
                      container is, and how tall the viewport is. A line sized off
                      width alone would push the scroll cue under the fold, so the
                      fold gets the last say. */}
-              <h1 className="px-display px-hero-title text-slate-900 dark:text-white font-bold select-none">
-                <span className="px-hero-line">
-                  <motion.span {...lineIn(0.3)} className="block">
-                    Elevate Enterprise ERP with
-                    <br />
-                  </motion.span>
-                </span>
-                <span className="px-hero-line">
-                  <motion.span
-                    {...lineIn(0.46)}
-                    className="px-hero-accent block bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 bg-clip-text text-transparent"
-                  >
-                    Microsoft Dynamics 365
-                  </motion.span>
-                </span>
-                <span className="px-hero-line">
-                  <motion.span {...lineIn(0.62)} className="block text-slate-700 dark:text-slate-100">
-                    &amp; Copilot
-                  </motion.span>
-                </span>
-              </h1>
+              <HeroHeading scrollProgress={scrollYProgress} reduced={reduced} />
 
               {/* 3. The business description, as plain type on the canvas - no card
                      holding it, because the drawing behind already carries weight.
                      The two paragraphs fade in on their own beats and stay set a
                      step lighter than the headline, so the fold has a tonal fade
                      from statement to explanation. */}
-              <div className="mx-auto max-w-2xl space-y-3">
+              <div className="px-hero-desc mx-auto max-w-2xl space-y-3">
                 <motion.p
-                  {...fadeIn(0.9)}
+                  {...fadeIn(1.45)}
                   className="text-base font-medium leading-relaxed text-slate-700 sm:text-[1.05rem] dark:text-slate-100"
                 >
                   At Coreenact, Design Intelligence is built upon the belief that AI should unlock
                   human expertise and operational velocity, not replace it.
                 </motion.p>
                 <motion.p
-                  {...fadeIn(1.05)}
+                  {...fadeIn(1.6)}
                   className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300"
                 >
                   We combine two decades of enterprise solution architecture with modern
@@ -211,8 +179,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
 
               {/* 4. Actions: one raised object, two lines of text */}
               <motion.div
-                {...riseIn(1.25)}
-                className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 pt-1"
+                {...riseIn(1.9)}
+                className="px-hero-actions flex flex-wrap items-center justify-center gap-x-7 gap-y-3 pt-1"
               >
                 <MagneticButton
                   tone="primary"
@@ -252,13 +220,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                     figure here is one the site already claims elsewhere: the
                     practice age, the add-on module count and the support
                     coverage. Nothing is estimated. */}
-              <div className="relative w-full pt-6">
+              <div className="px-hero-proof relative w-full pt-6">
                 <motion.span
-                  {...drawIn(1.4, "center")}
+                  {...drawIn(2.05, "center")}
                   className="absolute inset-x-0 top-0 h-px bg-slate-200 dark:bg-white/12"
                 />
                 <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:justify-between">
-                  <motion.div {...riseIn(1.5)} className="flex items-baseline gap-2">
+                  <motion.div {...riseIn(2.15)} className="flex items-baseline gap-2">
                     <CountUp
                       value={20}
                       suffix="+"
@@ -268,7 +236,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                       Years Microsoft practice
                     </span>
                   </motion.div>
-                  <motion.div {...riseIn(1.62)} className="flex items-baseline gap-2">
+                  <motion.div {...riseIn(2.27)} className="flex items-baseline gap-2">
                     <CountUp
                       value={9}
                       className="px-display px-figures text-3xl font-bold text-slate-900 dark:text-white"
@@ -277,7 +245,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                       Business Central modules
                     </span>
                   </motion.div>
-                  <motion.div {...riseIn(1.74)} className="flex items-baseline gap-2">
+                  <motion.div {...riseIn(2.39)} className="flex items-baseline gap-2">
                     <span className="px-display px-figures text-3xl font-bold text-slate-900 dark:text-white">24/7</span>
                     <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 sm:text-xs dark:text-slate-300">
                       Managed support
@@ -301,7 +269,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: reduced ? 0 : 1.9 }}
+            transition={{ duration: 1, delay: reduced ? 0 : 2.6 }}
             className="px-scroll-cue group mt-8 flex items-center justify-center gap-3 text-slate-500 transition-colors hover:text-slate-900 sm:mt-12 dark:text-slate-300 dark:hover:text-white"
             aria-label="Scroll to the solutions and add-ons section"
           >
