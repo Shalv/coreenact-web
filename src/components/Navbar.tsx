@@ -334,8 +334,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               Each label also opens a panel of what is inside that page. The panel
               belongs to its own item and hangs to whichever side has room, so the
               pill keeps its shape while the items at either end of the bar cannot
-              push a wide panel off the screen. */}
-          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 px-glass px-hairline p-1 rounded-full shadow-2xs shrink-0">
+              push a wide panel off the screen. The rail itself is frosted rather
+              than plain glass - it is the one object that is always over moving
+              content, so it gets the heavier veil, the wider blur and an edge that
+              keeps its rounded shape against whatever sits behind it. */}
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 px-frost px-hairline p-1 rounded-full shrink-0">
             {navItems.map((item, index) => {
               const isActive = activePage === item.id;
               const menu = navMenuFor(item.id);
@@ -415,10 +418,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                           opensRight ? "left-0" : "right-0"
                         }`}
                       >
+                        {/* A solid card, not a fifth glass surface. The panel lays
+                            itself over body copy, so a translucent, blurred sheet
+                            would let the words underneath show through and leave
+                            each label sitting against whatever happened to be
+                            behind the page it opened on. */}
                         <div
                           className={`${panelSizeClass(
                             menu
-                          )} rounded-2xl p-1.5 px-glass px-hairline shadow-[0_36px_80px_-40px_rgba(9,24,58,0.55)]`}
+                          )} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 shadow-[0_26px_54px_-30px_rgba(9,24,58,0.38)]`}
                         >
                           <div className={panelGridClass(menu)}>
                             {menu.links.map((leaf) => (

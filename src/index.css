@@ -670,6 +670,31 @@ html.dark {
       0 30px 70px -40px rgba(0, 0, 0, 0.85);
   }
 
+  /* --- Frosted glass ---------------------------------------------------------
+     The heavier sibling of px-glass, for the rail that carries the page links:
+     a wider blur, a whiter veil and a brighter top lip, so it reads as ground
+     glass with the page moving behind it rather than as a translucent
+     rectangle. Its elevation is declared here rather than by a shadow utility,
+     because both write box-shadow and Tailwind's class would flatten this one. */
+  .px-frost {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(34px) saturate(215%) brightness(1.06);
+    -webkit-backdrop-filter: blur(34px) saturate(215%) brightness(1.06);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+      0 -1px 0 0 rgba(15, 27, 50, 0.06) inset,
+      0 0 0 1px rgba(15, 27, 50, 0.07),
+      0 10px 26px -16px rgba(9, 24, 58, 0.32);
+  }
+
+  .dark .px-frost {
+    background-color: rgba(14, 20, 34, 0.72);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 16px 36px -20px rgba(0, 0, 0, 0.8);
+  }
+
   /* --- Sculpted surface ------------------------------------------------------ */
   /* The card as a physical object: white body, edge hairline, a light line on
      the top lip, a darker line under, and a shadow in three layers. */
