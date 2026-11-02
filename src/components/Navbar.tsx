@@ -270,9 +270,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       </motion.div>
 
       {/* Main Navigation Bar. At rest it is just type on the white canvas. As
-          soon as the visitor scrolls it condenses into a floating liquid-glass
-          pill - the same element, morphing, so the transition reads as one
-          object changing state rather than two bars swapping. */}
+          soon as the visitor scrolls it condenses into a floating frosted pill -
+          the same element, morphing, so the transition reads as one object
+          changing state rather than two bars swapping. Frost rather than the
+          lighter glass on purpose: at that moment the bar is over body copy and
+          imagery, and it is the one surface that has to hold the nav labels and
+          the logo at contrast while the page moves underneath it. */}
       <div
         className={`mx-auto max-w-[1480px] w-full px-2 sm:px-4 lg:px-6 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isScrolled ? "py-2" : "py-0"
@@ -281,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div
           className={`flex items-center justify-between gap-4 w-full border transition-[height,background-color,box-shadow,border-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isScrolled
-              ? "h-14 px-glass px-hairline rounded-full border-white/70 dark:border-slate-700/50 px-3 sm:px-4"
+              ? "h-14 px-frost px-hairline rounded-full border-white/70 dark:border-slate-700/50 px-3 sm:px-4"
               : "h-16 sm:h-[4.5rem] rounded-full border-transparent bg-transparent px-4 sm:px-6 lg:px-8"
           }`}
         >
