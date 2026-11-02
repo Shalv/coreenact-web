@@ -313,8 +313,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Official Attached Microsoft Solutions Partner Logo. It rides along
                 where there is room for it: the small screens that show it are the
                 ones with no links pill, and from 1536 the pill is wide enough to
-                sit beside the full lockup. Between those widths the pill and the
-                consultation button need the space. */}
+                sit beside the full lockup. Between those widths the links pill
+                needs the space. */}
             <div className="hidden sm:flex lg:hidden 2xl:flex items-center border-l border-slate-200 dark:border-slate-800 pl-2.5 sm:pl-3 shrink-0">
               <div className="flex items-center dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-lg dark:shadow-2xs">
                 <img
@@ -329,7 +329,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Navigation Links - one pill that travels with the current page.
               It starts at xl and is never allowed to shrink: at 1024 and 1280 a
               shrinkable pill with non-shrinking labels squeezed the labels out of
-              its own box and laid "Contact" under the consultation button. Below
+              its own box and laid "Contact" past the right-hand edge of the bar. Below
               xl the same links live in the drawer.
               Each label also opens a panel of what is inside that page. The panel
               belongs to its own item and hangs to whichever side has room, so the
@@ -442,19 +442,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Action CTA: Book Consultation */}
-          <div className="hidden lg:flex items-center justify-end shrink-0">
-            <MagneticButton
-              tone="primary"
-              pull={6}
-              onClick={() => onOpenContact()}
-              className="px-4 xl:px-5 py-2 rounded-xl font-bold text-xs xl:text-[13px] text-white whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 shrink-0 opacity-80" />
-              <span className="whitespace-nowrap">Book Consultation</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </MagneticButton>
-          </div>
+          {/* The header carries navigation only. The enquiry itself stays
+              reachable from here through the Contact menu's "Book a
+              Consultation" row, which opens the same form, and the drawer keeps
+              its own button for the small screens. */}
 
           {/* Mobile/Tablet Menu Control. Open until the links pill has room, which
               is where the drawer hands over. */}
