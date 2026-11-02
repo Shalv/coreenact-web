@@ -55,18 +55,6 @@ const goto = (page: PageType, sectionId?: string): NavAction => ({
   sectionId,
 });
 
-/** The bands on the landing page, in the order they appear on screen. */
-const homeMenu = (): NavMenu => ({
-  columns: 1,
-  links: [
-    { label: "Overview", action: goto("home", "hero") },
-    { label: "Enterprise Solutions", hint: "Intelligent digital core", action: goto("home", "solutions") },
-    { label: "Technology Stack", hint: "Architecture showcase", action: goto("home", "tech-stack") },
-    { label: "Global Delivery Centers", hint: "Faridabad & Mississauga", action: goto("home", "maps") },
-    { label: "Schedule a Discovery Session", action: goto("home", "schedule-a-session") },
-  ],
-});
-
 /** The six pillars, plus the add-on suite band that now lives on this page. */
 const solutionsMenu = (): NavMenu => ({
   columns: 2,
@@ -185,7 +173,6 @@ const contactMenu = (): NavMenu => ({
  * absent, and the navbar renders that item as a plain link.
  */
 export const NAV_MENUS: Partial<Record<PageType, () => NavMenu>> = {
-  home: homeMenu,
   solutions: solutionsMenu,
   services: servicesMenu,
   "ai-agents": aiAgentsMenu,
