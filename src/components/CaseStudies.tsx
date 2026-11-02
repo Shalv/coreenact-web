@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   Award,
@@ -25,16 +25,30 @@ const CASE_TECH_BADGES: Record<string, Array<"business-central" | "copilot" | "p
 
 interface CaseStudiesProps {
   onOpenContact: () => void;
+  /**
+   * Set when the navigation asks for one engagement rather than the band. The
+   * request carries a sequence number because picking the same engagement twice
+   * has to work: an id alone would compare equal after the visitor had changed
+   * the selector by hand, and the effect would never move it back.
+   */
+  focusRequest?: { id: string; seq: number } | null;
 }
 
 export const CaseStudies: React.FC<CaseStudiesProps> = ({
   onOpenContact,
+  focusRequest,
 }) => {
   const [selectedCase, setSelectedCase] = useState<string>(CASE_STUDIES[0].id);
   const activeCase = CASE_STUDIES.find((c) => c.id === selectedCase) || CASE_STUDIES[0];
 
+  useEffect(() => {
+    if (focusRequest && CASE_STUDIES.some((c) => c.id === focusRequest.id)) {
+      setSelectedCase(focusRequest.id);
+    }
+  }, [focusRequest]);
+
   return (
-    <section id="case-studies" className="py-24 bg-white border-t border-slate-200/80 relative overflow-hidden text-left">
+    <section id="case-studies" className="py-24 bg-white border-t border-slate-200/80 relative overflow-hidden text-left scroll-mt-28">
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">

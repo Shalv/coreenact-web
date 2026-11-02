@@ -517,7 +517,10 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onOpenContact }) =
             </div>
           ) : (
             filteredCategories.map((category) => (
-              <div key={category.id} className="space-y-6">
+              // Anchored by category so the navigation's Resources menu can point
+              // straight at the shelf it names. A filtered-out shelf simply has
+              // no anchor, and the menu's scroll falls back to the top of the page.
+              <div key={category.id} id={`resource-${category.id}`} className="scroll-mt-28 space-y-6">
                 {/* Category Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-3">

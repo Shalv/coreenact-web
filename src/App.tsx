@@ -8,7 +8,7 @@ import { TechStackShowcase } from "./components/TechStackShowcase";
 import { Footer } from "./components/Footer";
 import { DiscoveryCtaBand } from "./components/DiscoveryCtaBand";
 import { ContactModal } from "./components/ContactModal";
-import { AddonsListCard } from "./components/AddonsListCard";
+import { AddonsSuiteSection } from "./components/AddonsSuiteSection";
 import { AddonDetailModal } from "./components/AddonDetailModal";
 import { AddonsDrawer } from "./components/AddonsDrawer";
 import { AddonItem, ADDONS_LIST } from "./data/addonsData";
@@ -35,6 +35,7 @@ import {
 } from "./routes";
 import { NotFoundPage } from "./components/NotFoundPage";
 import { setPageMeta, setNoIndex } from "./lib/seo";
+import type { NavAction } from "./lib/navMenus";
 import { PremiumBackdrop } from "./components/premium/PremiumBackdrop";
 import { ScrollProgress } from "./components/premium/ScrollProgress";
 import { CursorGlow } from "./components/premium/CursorGlow";
@@ -163,6 +164,14 @@ export default function App() {
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
   const [replySessionId, setReplySessionId] = useState<string | null>(null);
   const [contactInterest, setContactInterest] = useState<string>("Dynamics 365 Business Central");
+  /**
+   * Which engagement the navigation asked the case-studies band to show. The
+   * sequence number makes each ask a distinct object, so asking for the same
+   * client twice still moves the selector back even after the visitor changed
+   * it by hand in between.
+   */
+  const [caseFocus, setCaseFocus] = useState<{ id: string; seq: number } | null>(null);
+  const caseSeq = useRef(0);
   const lastScrolledPath = useRef<string | null>(routeKey(route));
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
@@ -427,6 +436,9 @@ export default function App() {
   };
 
   const handleSelectPage = (page: PageType, sectionId?: string) => {
+    // Leaving the page drops any engagement the navigation had asked to show, so
+    // the band does not reopen on a client the visitor was never looking for.
+    setCaseFocus(null);
     if (page === currentPage && route.kind === "page") {
       if (sectionId) {
         setTimeout(() => {
@@ -438,12 +450,19 @@ export default function App() {
     // applyRoute owns the scroll-to-top whenever the page actually changes.
     pushRoute(pagePath(page), { page });
     if (sectionId) {
-      // The target only exists once the new page has mounted.
-      setTimeout(() => {
-        if (!scrollToSection(sectionId)) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }, 150);
+      /* The target only exists once the new page has mounted, and a lazy page is
+         not mounted at all until its chunk arrives - on a first visit that takes
+         longer than any fixed delay can guess. So ask for the element until it
+         shows up, then stop: the visitor is already on the right page, and yanking
+         the scroll somewhere else two seconds later would be worse than a missed
+         anchor. */
+      const deadline = Date.now() + 2500;
+      const attempt = () => {
+        if (scrollToSection(sectionId)) return;
+        if (Date.now() >= deadline) return;
+        window.setTimeout(attempt, 120);
+      };
+      window.setTimeout(attempt, 60);
     }
   };
 
@@ -489,6 +508,51 @@ export default function App() {
       }, 100);
     } else {
       scrollToSection(target);
+    }
+  };
+
+  /**
+   * One row taken from a navigation dropdown. Every case here reuses a handler
+   * the app already had, which is what makes the menus safe to add: a row cannot
+   * promise a destination the site does not have, because it is the same call the
+   * page itself would make.
+   */
+  const handleNavAction = (action: NavAction) => {
+    switch (action.kind) {
+      case "page":
+        handleSelectPage(action.page, action.sectionId);
+        break;
+      case "solution":
+        handleOpenSolution(action.id);
+        break;
+      case "service":
+        handleOpenService(action.id);
+        break;
+      case "industry":
+        handleOpenIndustry(action.id);
+        break;
+      case "case": {
+        caseSeq.current += 1;
+        const request = { id: action.id, seq: caseSeq.current };
+        if (currentPage === "case-studies") {
+          // The band is already in the document: move its selector and take the
+          // visitor down to it.
+          setCaseFocus(request);
+          setTimeout(() => scrollToSection("case-studies"), 50);
+        } else {
+          // handleSelectPage clears the focus first, so this write has to come
+          // after it to survive the commit.
+          handleSelectPage("case-studies");
+          setCaseFocus(request);
+        }
+        break;
+      }
+      case "enquiry":
+        handleOpenContact(action.interest);
+        break;
+      case "href":
+        window.location.href = action.href;
+        break;
     }
   };
 
@@ -541,6 +605,7 @@ export default function App() {
         onOpenContact={handleOpenContact}
         onNavigate={handleNavigate}
         onSelectAddon={handleSelectAddon}
+        onNavAction={handleNavAction}
       />
 
       {/* Page Breadcrumb / Bar for Subpages */}
@@ -922,34 +987,6 @@ export default function App() {
             {/* 3b. Interactive Real Microsoft Technology Stack Showcase */}
             <TechStackShowcase onOpenContact={() => handleOpenContact()} />
 
-            {/* 3c. Business Central Add-on Suite Showcase */}
-            <section id="addons" className="py-20 bg-white dark:bg-[#040817] text-slate-900 dark:text-white border-y border-slate-200/80 dark:border-blue-900/40 relative overflow-hidden">
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="text-center mb-8">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 dark:bg-blue-950/80 dark:border-blue-800/60 dark:text-sky-300 text-xs font-mono mb-3">
-                    <span className="w-2 h-2 bg-[#0078d4] inline-block shadow-xs shadow-blue-500/50" />
-                    <span>MICROSOFT DYNAMICS 365 BC EXTENSIONS</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
-                    Business Central Add-on Suite
-                  </h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-300 max-w-xl mx-auto mt-2">
-                    Pre-built enterprise add-ons that integrate directly with Business Central to automate workflows, capture approvals, and bridge external channels.
-                  </p>
-                </div>
-
-                <AddonsListCard
-                  onSelectAddon={handleSelectAddon}
-                  onOpenConsultation={(addonName) => handleOpenContact(addonName)}
-                />
-              </div>
-            </section>
-
-            {/* 6. Enterprise Case Studies */}
-            <CaseStudies
-              onOpenContact={() => handleOpenContact()}
-            />
-
             {/* 7. Global Hubs & Delivery Centers */}
             <GlobalHubs
               onGroundLocation={handleGroundLocation}
@@ -1039,10 +1076,18 @@ export default function App() {
         )}
 
         {currentPage === "about" && (
-          <AboutPage
-            onOpenContact={() => handleOpenContact()}
-            onGroundLocation={handleGroundLocation}
-          />
+          <>
+            <AboutPage
+              onOpenContact={() => handleOpenContact()}
+              onGroundLocation={handleGroundLocation}
+            />
+
+            {/* The engagements moved off the landing page and in here, where they
+                answer the question the page raises: who has actually been through
+                this delivery framework. The standalone /case-studies route still
+                renders the same band for the footer and for saved links. */}
+            <CaseStudies onOpenContact={() => handleOpenContact()} />
+          </>
         )}
 
         {currentPage === "privacy-policy" && (
@@ -1069,6 +1114,15 @@ export default function App() {
               onOpenContact={() => handleOpenContact()}
               onOpenPillar={handleOpenSolution}
               onOpenItem={handleOpenSolutionItem}
+            />
+
+            {/* The add-on suite lives here rather than on the landing page: it is
+                a list of products, and the pillar grid above is what gives it a
+                frame. Reachable from the Solutions dropdown and the footer as
+                /solutions, addons. */}
+            <AddonsSuiteSection
+              onSelectAddon={handleSelectAddon}
+              onOpenConsultation={(addonName) => handleOpenContact(addonName)}
             />
           </div>
         )}
@@ -1102,6 +1156,7 @@ export default function App() {
           <div className="pt-8 pb-16">
             <CaseStudies
               onOpenContact={() => handleOpenContact()}
+              focusRequest={caseFocus}
             />
           </div>
         )}

@@ -1,5 +1,7 @@
+import { RESOURCE_SHELF_TITLES, ResourceShelfId } from "./resourceShelves";
+
 export interface ResourceCategory {
-  id: string;
+  id: ResourceShelfId;
   title: string;
   description: string;
   badge: string;
@@ -173,7 +175,7 @@ export const UPCOMING_UPDATES_DATA: UpcomingUpdateItem[] = [
 export const RESOURCE_CATEGORIES_DATA: ResourceCategory[] = [
   {
     id: "documentation",
-    title: "Product Documentation & Microsoft Learn",
+    title: RESOURCE_SHELF_TITLES.documentation,
     description:
       "Deep architectural guides, end-user manuals, functional workflows, and administration protocols straight from Microsoft's official engineering team.",
     badge: "Official Documentation",
@@ -242,7 +244,7 @@ export const RESOURCE_CATEGORIES_DATA: ResourceCategory[] = [
   },
   {
     id: "localization",
-    title: "India Statutory Localization & GST Hub",
+    title: RESOURCE_SHELF_TITLES.localization,
     description:
       "Statutory compliance manuals, IRP real-time e-invoicing architecture, E-Way bill protocols, and TDS/TCS accounting designed for Indian tax law.",
     badge: "India GST Compliance",
@@ -298,7 +300,7 @@ export const RESOURCE_CATEGORIES_DATA: ResourceCategory[] = [
   },
   {
     id: "training",
-    title: "Training, Learning Paths & Certifications",
+    title: RESOURCE_SHELF_TITLES.training,
     description:
       "Skill up with official Microsoft Learn role-based curricula, hands-on interactive labs, and preparation guides for the coveted MB-800 certification.",
     badge: "Skills & Career",
@@ -344,7 +346,7 @@ export const RESOURCE_CATEGORIES_DATA: ResourceCategory[] = [
   },
   {
     id: "developer",
-    title: "Developer Architecture & AL Extensions",
+    title: RESOURCE_SHELF_TITLES.developer,
     description:
       "Modern development tooling, clean event-driven AL design patterns, GitHub CI/CD automation, API endpoints, and cloud database optimization.",
     badge: "For AL Developers",
@@ -389,7 +391,7 @@ export const RESOURCE_CATEGORIES_DATA: ResourceCategory[] = [
   },
   {
     id: "community-appsource",
-    title: "AppSource Ecosystem & Community Forums",
+    title: RESOURCE_SHELF_TITLES["community-appsource"],
     description:
       "Extend your Business Central ERP with certified Microsoft AppSource add-ons, connect with global user groups, and submit product feature ideas.",
     badge: "Ecosystem & Apps",
@@ -445,7 +447,7 @@ export const RESOURCE_CATEGORIES_DATA: ResourceCategory[] = [
   },
   {
     id: "migration-whitepapers",
-    title: "Migration Playbooks & Analyst Reports",
+    title: RESOURCE_SHELF_TITLES["migration-whitepapers"],
     description:
       "Independent economic assessments, Forrester TEI studies, security whitepapers, and step-by-step migration playbooks from legacy NAV to Cloud.",
     badge: "Research & Playbooks",

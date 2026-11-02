@@ -16,7 +16,7 @@ The site is a single-page application; every page below has its own stable URL a
 - [Digital Marketing](https://www.coreenact.com/digital-marketing): Demand generation, SEO, paid media and marketing automation services
 - [Case Studies](https://www.coreenact.com/case-studies): Enterprise engagement outcomes with measured results
 - [Resources](https://www.coreenact.com/resources): Official Microsoft documentation links, release wave roadmaps, India GST guides and MB-800 certification material
-- [About](https://www.coreenact.com/about): Five-phase delivery framework, Microsoft partner competencies and leadership
+- [About](https://www.coreenact.com/about): Five-phase delivery framework, Microsoft partner competencies, leadership and the industry vertical case studies delivered through it
 - [Contact](https://www.coreenact.com/contact): Offices in Haryana, India and Mississauga, Canada, plus an ROI estimator for licensing and implementation cost
 - [Privacy Policy](https://www.coreenact.com/privacy-policy): What the website collects (enquiry forms, live chat, browser local storage), who processes it and how to exercise privacy rights
 
@@ -142,5 +142,5 @@ Agents Coreenact designs and operates to grow a company's own visibility, each w
 
 ## Optional
 
-- [Add-on suite](https://www.coreenact.com/): nine Business Central extensions, each also reachable at /addons/<module-slug>
+- [Add-on suite](https://www.coreenact.com/solutions): nine Business Central extensions listed on the Solutions page, each also reachable at /addons/<module-slug>
 - [Sitemap](https://www.coreenact.com/sitemap.xml): machine-readable list of all routes

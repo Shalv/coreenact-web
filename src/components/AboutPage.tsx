@@ -68,7 +68,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </div>
 
       {/* Core Company Story & Pillars */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-8 border border-slate-200 dark:border-slate-800 shadow-xs">
+      <div id="about-foundation" className="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-8 border border-slate-200 dark:border-slate-800 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400">
             <Building className="w-5 h-5" />
@@ -107,7 +107,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </div>
 
       {/* 5-Phase Implementation Methodology */}
-      <div className="space-y-8">
+      <div id="about-methodology" className="scroll-mt-28 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-heading">
             Our 5-Phase Delivery Framework
@@ -140,7 +140,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </div>
 
       {/* Practice Leadership & Enterprise Architects */}
-      <div className="space-y-8">
+      <div id="about-leadership" className="scroll-mt-28 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
             <span>Engineering Leadership</span>
@@ -335,7 +335,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         {/* Global Hubs Card */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
+        <div id="about-offices" className="scroll-mt-28 p-8 sm:p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400">
               <Globe2 className="w-5 h-5" />

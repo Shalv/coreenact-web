@@ -82,7 +82,7 @@ export const PAGE_DESCRIPTIONS: Record<PageType, string> = {
   "ai-agents": "Microsoft Copilot 101 explained for enterprises: what a copilot is, how AI agents reason and act, Copilot Studio architecture, Graph and ERP grounding, plus the autonomous agents Coreenact builds to grow its own digital presence.",
   "digital-marketing": "Demand generation for B2B and enterprise brands: technical SEO and generative engine optimization, Google and LinkedIn performance media, account-based marketing, marketing automation and AI growth agents.",
   industries: "Industry blueprints for manufacturing, FMCG, retail, education, professional services, construction, maritime, healthcare and distribution, with the friction points and the Dynamics 365 capabilities that resolve them.",
-  about: "How Coreenact works: a five-phase delivery framework, Microsoft partner competencies, leadership and global delivery centres in Haryana, India and Mississauga, Canada.",
+  about: "How Coreenact works: a five-phase delivery framework, Microsoft partner competencies, leadership, global delivery centres in Haryana, India and Mississauga, Canada, and the enterprise engagements that ran through it.",
   "case-studies": "Enterprise engagement outcomes with measured results: NAV-to-Business Central migrations, GST localization, cold-chain distribution, manufacturing costing and education ERP rollouts.",
   resources: "Curated Microsoft documentation, release wave roadmaps, India GST and e-Invoicing guides, MB-800 certification material and Business Central licensing references.",
   contact: "Talk to a Dynamics 365 Business Central architect in India or Canada: offices, direct line, project enquiry form and an ROI estimator for licensing and implementation cost.",
