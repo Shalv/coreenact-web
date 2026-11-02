@@ -275,17 +275,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           changing state rather than two bars swapping. Frost rather than the
           lighter glass on purpose: at that moment the bar is over body copy and
           imagery, and it is the one surface that has to hold the nav labels and
-          the logo at contrast while the page moves underneath it. */}
+          the logo at contrast while the page moves underneath it.
+
+          The gutter is the one every section on every route already uses, and
+          the bar itself carries no padding at rest, so the logo, the links and
+          the live-chat button stand on the same left and right edges as the
+          headline and the bands below. When the pill forms it keeps its own
+          inside padding - a rounded bar cannot have type sitting on its curve -
+          and that inset is what animates as the bar condenses. */}
       <div
-        className={`mx-auto max-w-[1480px] w-full px-2 sm:px-4 lg:px-6 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`mx-auto max-w-[1480px] w-full px-4 sm:px-6 lg:px-8 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isScrolled ? "py-2" : "py-0"
         }`}
       >
         <div
-          className={`flex items-center justify-between gap-4 w-full border transition-[height,background-color,box-shadow,border-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`flex items-center justify-between gap-4 w-full transition-[height,background-color,box-shadow,border-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isScrolled
-              ? "h-14 px-frost px-hairline rounded-full border-white/70 dark:border-slate-700/50 px-3 sm:px-4"
-              : "h-16 sm:h-[4.5rem] rounded-full border-transparent bg-transparent px-4 sm:px-6 lg:px-8"
+              ? "h-14 border px-frost px-hairline rounded-full border-white/70 dark:border-slate-700/50 px-3 sm:px-4"
+              : "h-16 sm:h-[4.5rem] rounded-full px-0"
           }`}
         >
           {/* Official Attached Logo */}
