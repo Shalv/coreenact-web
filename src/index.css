@@ -1993,3 +1993,296 @@ html.dark ::-webkit-scrollbar-thumb:hover {
     transform: none;
   }
 }
+
+/* ===========================================================================
+   PORTAL ACCORDION
+   The six quick-portal destinations as one expanding row. Below 64rem the row
+   runs vertically and the open panel grows in height; at 64rem and above it runs
+   horizontally and the open panel grows in width instead, so the same component
+   is a stacked accordion on a phone and a widening filmstrip on a desktop.
+
+   Named .px-portal-* and written here rather than as Tailwind utilities for two
+   reasons: the motion is on flex-grow, which has no utility, and the row must
+   not carry "flex" or "gap-" in its class attribute - the site-wide scroll
+   reveal targets [class*='flex'][class*='gap-'] > [class*='rounded'], and if it
+   picked up each panel it would put its own transform on the very elements this
+   transition is resizing.
+   =========================================================================== */
+.px-portal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.px-portal-panel {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  height: 4.5rem;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #0f172a;
+  transition:
+    height 0.6s var(--ease-premium),
+    flex-grow 0.6s var(--ease-premium),
+    box-shadow 0.4s var(--ease-premium),
+    border-color 0.4s var(--ease-premium);
+}
+
+.px-portal-panel.is-open {
+  height: 19rem;
+}
+
+.px-portal-panel:focus-visible {
+  outline: 2px solid rgb(37 99 235 / 0.7);
+  outline-offset: 2px;
+}
+
+@media (width >= 64rem) {
+  .px-portal-row {
+    flex-direction: row;
+    height: 26rem;
+  }
+
+  /* Height is the axis of motion on the small layout, so it is taken back out
+     of the way here and flex-grow becomes the one that moves. */
+  .px-portal-panel,
+  .px-portal-panel.is-open {
+    height: auto;
+    width: auto;
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .px-portal-panel {
+    flex-grow: 1;
+  }
+
+  .px-portal-panel.is-open {
+    flex-grow: 4.6;
+  }
+}
+
+/* The picture. Written with two classes so it outranks the reveal's own
+   main .px-reveal img rule, which would otherwise hold the scale. */
+.px-portal-panel .px-portal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition:
+    transform 0.75s var(--ease-premium),
+    filter 0.55s var(--ease-premium);
+}
+
+/* A closed strip is a label, not a photograph, so it sits back: drained of a
+   little colour and light until it is the panel someone is reading. */
+.px-portal-panel:not(.is-open) .px-portal-img {
+  filter: saturate(0.8) brightness(0.62);
+}
+
+.px-portal-panel.is-open .px-portal-img {
+  transform: scale(1.04);
+}
+
+.px-portal-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgb(2 6 23 / 0.94) 0%,
+    rgb(2 6 23 / 0.68) 34%,
+    rgb(2 6 23 / 0.16) 68%,
+    rgb(2 6 23 / 0.42) 100%
+  );
+  transition: opacity 0.5s var(--ease-premium);
+}
+
+/* A closed panel carries only a title, and that title sits in the middle of the
+   picture - precisely where the gradient above lets the most light through. On
+   a bright photograph the white type turned to smudge, so the closed state gets
+   a flatter, deeper tint: here the image is a label background, not the
+   subject, and it does not need to be seen through. */
+.px-portal-panel:not(.is-open) .px-portal-veil {
+  background: linear-gradient(
+    to top,
+    rgb(2 6 23 / 0.9) 0%,
+    rgb(2 6 23 / 0.64) 52%,
+    rgb(2 6 23 / 0.8) 100%
+  );
+}
+
+/* --- Collapsed layer ------------------------------------------------------- */
+.px-portal-strip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  transition: opacity 0.3s var(--ease-premium);
+}
+
+.px-portal-panel.is-open .px-portal-strip {
+  opacity: 0;
+}
+
+.px-portal-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  flex: 0 0 auto;
+  box-shadow: 0 1px 2px rgb(2 6 23 / 0.4);
+}
+
+.px-portal-strip-title {
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px rgb(2 6 23 / 0.8), 0 0 3px rgb(2 6 23 / 0.6);
+}
+
+@media (width >= 64rem) {
+  .px-portal-strip {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 0;
+  }
+
+  /* Turned on its side, and then turned back through itself so the line reads
+     upward rather than downward - the direction a narrow column is scanned. */
+  .px-portal-strip-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.86rem;
+  }
+}
+
+/* --- Open layer ------------------------------------------------------------ */
+.px-portal-detail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.42s var(--ease-premium) 0.14s;
+}
+
+.px-portal-panel.is-open .px-portal-detail {
+  opacity: 1;
+}
+
+/* Held back until the panel has most of its width, so the sentence never wraps
+   inside a strip on its way open. The gradient behind it is deliberate: the
+   open panel's veil is lightest across the middle so the photograph still
+   reads, and this copy sits at the bottom of that same picture - it needs its
+   own floor to stand on rather than inheriting one. */
+.px-portal-body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 2.5rem 1.25rem 1.25rem;
+  background: linear-gradient(
+    to top,
+    rgb(2 6 23 / 0.9) 0%,
+    rgb(2 6 23 / 0.72) 58%,
+    rgb(2 6 23 / 0) 100%
+  );
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s var(--ease-premium) 0.2s,
+    transform 0.5s var(--ease-premium) 0.2s;
+}
+
+.px-portal-panel.is-open .px-portal-body {
+  opacity: 1;
+  transform: none;
+}
+
+.px-portal-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  color: #fff;
+  text-shadow: 0 1px 14px rgb(2 6 23 / 0.6);
+}
+
+.px-portal-blurb {
+  display: block;
+  max-width: 34rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  /* Not pure white: the headline already owns that value, and a paragraph set
+     the same bright reads as a second headline rather than its explanation. */
+  color: rgb(226 232 240 / 0.92);
+  text-shadow: 0 1px 10px rgb(2 6 23 / 0.55);
+}
+
+.px-portal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgb(148 163 184 / 0.28);
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.px-portal-cta svg {
+  transition: transform 0.35s var(--ease-premium);
+}
+
+.px-portal-panel.is-open:hover .px-portal-cta svg {
+  transform: translateX(3px);
+}
+
+@media (width >= 40rem) {
+  .px-portal-title {
+    font-size: 1.9rem;
+  }
+
+  .px-portal-blurb {
+    font-size: 0.95rem;
+  }
+}
+
+@media (width >= 64rem) {
+  /* The open panel is roughly five strips wide here, so the heading can carry
+     real size instead of the compromise the narrow card needed. */
+  .px-portal-title {
+    font-size: 2.15rem;
+  }
+
+  .px-portal-blurb {
+    font-size: 1rem;
+  }
+}

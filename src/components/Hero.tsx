@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ChevronRight, Layers } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { MagneticButton } from "./premium/MagneticButton";
 import { HeroStage } from "./premium/HeroStage";
 import { HeroHeading } from "./premium/HeroHeading";
@@ -8,11 +8,10 @@ import { CountUp } from "./premium/CountUp";
 import { EASE, useMotionReduced } from "../lib/motion";
 
 interface HeroProps {
-  onOpenCalculator?: () => void;
   onOpenContact: (interest?: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   const reduced = useMotionReduced();
 
   // Nothing is moving behind the words any more, so the fold's depth comes from
@@ -201,16 +200,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                     Explore Solutions &amp; Add-ons
                   </span>
                 </button>
-
-                {onOpenCalculator && (
-                  <button
-                    onClick={onOpenCalculator}
-                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-blue-700 cursor-pointer dark:text-slate-300 dark:hover:text-white"
-                  >
-                    <span>Calculate Migration ROI</span>
-                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                )}
               </motion.div>
 
               {/* 5. Proof strip, spread across the same measure as the headline.

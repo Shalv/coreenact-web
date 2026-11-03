@@ -17,7 +17,7 @@ The site is a single-page application; every page below has its own stable URL a
 - [Case Studies](https://www.coreenact.com/case-studies): Enterprise engagement outcomes with measured results
 - [Resources](https://www.coreenact.com/resources): Official Microsoft documentation links, release wave roadmaps, India GST guides and MB-800 certification material
 - [About](https://www.coreenact.com/about): Five-phase delivery framework, Microsoft partner competencies, leadership and the industry vertical case studies delivered through it
-- [Contact](https://www.coreenact.com/contact): Offices in Haryana, India and Mississauga, Canada, plus an ROI estimator for licensing and implementation cost
+- [Contact](https://www.coreenact.com/contact): Offices in Haryana, India and Mississauga, Canada, direct line and the project enquiry form
 - [Privacy Policy](https://www.coreenact.com/privacy-policy): What the website collects (enquiry forms, live chat, browser local storage), who processes it and how to exercise privacy rights
 
 ## Service practices

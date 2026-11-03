@@ -63,6 +63,13 @@ export const useScrollReveal = (containerRef: RefObject<HTMLElement | null>): vo
       return true;
     };
 
+    // What this instance has already evaluated. It is held here rather than as a
+    // class left on the DOM, because the effect runs twice under StrictMode: the
+    // cleanup between the two runs disconnects the observer, so a node that kept
+    // a marker from the first run would be skipped by the second and stranded on
+    // an observer that no longer exists.
+    const evaluated = new WeakSet<HTMLElement>();
+
     const scan = () => {
       const candidates = [
         ...root.querySelectorAll<HTMLElement>(BLOCK_SELECTOR),
@@ -72,10 +79,17 @@ export const useScrollReveal = (containerRef: RefObject<HTMLElement | null>): vo
       let count = 0;
       for (const el of candidates) {
         if (count >= MAX_TARGETS) break;
-        if (el.classList.contains("px-scanned")) continue;
-        el.classList.add("px-scanned");
+        // Already waiting on a reveal: hand it to this observer. Observing a
+        // target it is already watching is a no-op, so this only costs anything
+        // after a remount, which is exactly when it is needed.
+        if (el.classList.contains("px-reveal") && !el.classList.contains("px-in")) {
+          observer.observe(el);
+          continue;
+        }
+        if (evaluated.has(el)) continue;
+        evaluated.add(el);
         if (canSpotlight(el)) el.classList.add("px-spot");
-        if (el.classList.contains("px-reveal") || el.classList.contains("px-in")) continue;
+        if (el.classList.contains("px-in")) continue;
         // Already visible: leave it exactly as it is.
         if (el.getBoundingClientRect().top < window.innerHeight * 0.92) continue;
         // Skip anything invisible by design so the reveal does not fight it.
