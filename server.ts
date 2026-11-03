@@ -29,7 +29,7 @@ import type { VisibilitySnapshotRequest } from "./digitalPresenceAgent.js";
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 3001;
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
@@ -943,7 +943,7 @@ app.post("/api/live-chat/message", async (req, res) => {
       }
     }
 
-    const host = req.get("host") || "localhost:3000";
+    const host = req.get("host") || "localhost:3001";
     const protocol = req.protocol === "https" || req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
     const replyLink = `${protocol}://${host}?replySession=${sessionId}`;
 
