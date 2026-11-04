@@ -67,7 +67,7 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({
     const paint = () => {
       context.clearRect(0, 0, width, height);
       const dark = isDark();
-      const nodeColor = dark ? "rgba(125, 211, 252, 0.72)" : "rgba(37, 99, 235, 0.5)";
+      const nodeColor = dark ? "rgba(188, 204, 209, 0.72)" : "rgba(76, 114, 132, 0.5)";
       const edgeBase = dark ? "56, 189, 248" : "37, 99, 235";
 
       for (const node of nodes) {

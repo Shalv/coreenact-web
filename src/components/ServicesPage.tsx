@@ -59,12 +59,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Briefcase className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+          <Briefcase className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
           <span>Coreenact Services</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
           Enterprise Services for the{" "}
-          <span className="text-[#005a9e] dark:text-sky-400">
+          <span className="text-[#093c56] dark:text-sky-400">
             Microsoft Cloud
           </span>
         </h1>
@@ -84,7 +84,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               onClick={() => handleServiceSelect(svc.id)}
               className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2 shrink-0 cursor-pointer ${
                 isSelected
-                  ? "bg-[#005a9e] text-white shadow-xs"
+                  ? "bg-[#093c56] text-white shadow-xs"
                   : isDigitalMarketing
                     ? "bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 border border-indigo-200 dark:border-indigo-800"
                     : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800"
@@ -123,7 +123,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               <MicrosoftAppBadge app={SERVICE_MS_APP[activeService.id] || "business-central"} size="md" />
             </div>
             <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 md:p-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-white dark:bg-slate-900 text-[#005a9e] dark:text-sky-400 mb-2.5 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-white dark:bg-slate-900 text-[#093c56] dark:text-sky-400 mb-2.5 shadow-xs">
                 <Award className="w-3.5 h-3.5" />
                 <span>{activeService.badge}</span>
               </div>
@@ -136,7 +136,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <div className="p-6 sm:p-10 space-y-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
             <div className="space-y-2">
-              <p className="text-sm sm:text-base text-[#005a9e] dark:text-sky-400 font-semibold">
+              <p className="text-sm sm:text-base text-[#093c56] dark:text-sky-400 font-semibold">
                 {activeService.subtitle}
               </p>
             </div>
@@ -144,7 +144,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
               <button
                 onClick={onOpenContact}
-                className="px-5 py-3 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+                className="px-5 py-3 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book Scoping Session</span>
@@ -167,13 +167,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {/* 1. Methodological Phases */}
             <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
               <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#005a9e] dark:bg-sky-400" />
+                <span className="w-2 h-2 rounded-full bg-[#093c56] dark:bg-sky-400" />
                 <span>Phased Execution Lifecycle</span>
               </h3>
               <ul className="space-y-3">
                 {activeService.phases.map((phase, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                     <span>{phase}</span>
                   </li>
                 ))}
@@ -217,7 +217,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </div>
                 <button
                   onClick={onOpenContact}
-                  className="mt-2 text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:text-[#004a82] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
+                  className="mt-2 text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Request Scoping Workshop</span>
                   <ArrowRight className="w-3.5 h-3.5" />

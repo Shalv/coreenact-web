@@ -15,7 +15,7 @@ interface MagneticButtonProps {
 
 const TONES: Record<NonNullable<MagneticButtonProps["tone"]>, string> = {
   primary:
-    "text-white bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 shadow-[0_18px_40px_-18px_rgba(37,99,235,0.85)] hover:shadow-[0_26px_54px_-18px_rgba(37,99,235,0.9)]",
+    "text-white bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 shadow-[0_18px_40px_-18px_rgba(76, 114, 132,0.85)] hover:shadow-[0_26px_54px_-18px_rgba(76, 114, 132,0.9)]",
   ghost:
     "text-slate-800 dark:text-slate-100 px-glass px-hairline border border-slate-200/80 dark:border-slate-700/60",
   ink: "text-white bg-slate-900 dark:bg-white dark:text-slate-900 border border-slate-700/40 dark:border-slate-200/60",

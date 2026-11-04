@@ -343,7 +343,7 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
         </div>
 
         {/* Bottom Fast Track Banner with Authentic Indian Solution Architect */}
-        <div className="px-sculpt mt-16 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c192c] p-8 sm:p-10 text-slate-900 dark:text-white shadow-xl overflow-hidden text-left flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="px-sculpt mt-16 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#03131c] p-8 sm:p-10 text-slate-900 dark:text-white shadow-xl overflow-hidden text-left flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
             <div className="relative shrink-0">
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white text-slate-900 border border-slate-200 dark:border-blue-400/40 flex items-center justify-center p-3 shadow-lg">

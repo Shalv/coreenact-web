@@ -49,7 +49,7 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
           onClick={onBack}
           className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all cursor-pointer shadow-2xs"
         >
-          <ArrowLeft className="w-4 h-4 text-[#005a9e] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#093c56] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
           <span>All Solutions</span>
         </button>
       </div>
@@ -102,7 +102,7 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
               <button
                 onClick={() => onOpenContact(interest)}
-                className="px-5 py-3 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+                className="px-5 py-3 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Schedule Discovery Call</span>
@@ -212,7 +212,7 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
           </h2>
           <button
             onClick={onBack}
-            className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+            className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
           >
             <span>View the full solutions catalog</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
                   {other.badge}
                 </span>
               </div>
-              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                 {other.title}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">

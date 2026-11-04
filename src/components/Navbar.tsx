@@ -223,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           opacity: isScrolled ? 0 : 1,
         }}
         transition={{ duration: reduced ? 0 : 0.45, ease: EASE.glide }}
-        className={`overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-white dark:bg-[#070b16]/70 ${
+        className={`overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-white dark:bg-[#03131c]/70 ${
           isScrolled ? "pointer-events-none" : ""
         }`}
       >
@@ -270,19 +270,29 @@ export const Navbar: React.FC<NavbarProps> = ({
       </motion.div>
 
       {/* Main Navigation Bar. At rest it is just type on the white canvas. As
-          soon as the visitor scrolls it condenses into a floating liquid-glass
-          pill - the same element, morphing, so the transition reads as one
-          object changing state rather than two bars swapping. */}
+          soon as the visitor scrolls it condenses into a floating frosted pill -
+          the same element, morphing, so the transition reads as one object
+          changing state rather than two bars swapping. Frost rather than the
+          lighter glass on purpose: at that moment the bar is over body copy and
+          imagery, and it is the one surface that has to hold the nav labels and
+          the logo at contrast while the page moves underneath it.
+
+          The gutter is the one every section on every route already uses, and
+          the bar itself carries no padding at rest, so the logo, the links and
+          the live-chat button stand on the same left and right edges as the
+          headline and the bands below. When the pill forms it keeps its own
+          inside padding - a rounded bar cannot have type sitting on its curve -
+          and that inset is what animates as the bar condenses. */}
       <div
-        className={`mx-auto max-w-[1480px] w-full px-2 sm:px-4 lg:px-6 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`mx-auto max-w-[1480px] w-full px-4 sm:px-6 lg:px-8 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isScrolled ? "py-2" : "py-0"
         }`}
       >
         <div
-          className={`flex items-center justify-between gap-4 w-full border transition-[height,background-color,box-shadow,border-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`flex items-center justify-between gap-4 w-full transition-[height,background-color,box-shadow,border-color,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isScrolled
-              ? "h-14 px-glass px-hairline rounded-full border-white/70 dark:border-slate-700/50 px-3 sm:px-4"
-              : "h-16 sm:h-[4.5rem] rounded-full border-transparent bg-transparent px-4 sm:px-6 lg:px-8"
+              ? "h-14 border px-frost px-hairline rounded-full border-white/70 dark:border-slate-700/50 px-3 sm:px-4"
+              : "h-16 sm:h-[4.5rem] rounded-full px-0"
           }`}
         >
           {/* Official Attached Logo */}
@@ -387,7 +397,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <motion.span
                           layoutId="nav-active-pill"
                           transition={SPRING.snappy}
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 shadow-[0_10px_26px_-12px_rgba(37,99,235,0.85)]"
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 shadow-[0_10px_26px_-12px_rgba(76, 114, 132,0.85)]"
                         />
                       )
                     ) : null}
@@ -426,7 +436,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div
                           className={`${panelSizeClass(
                             menu
-                          )} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 shadow-[0_26px_54px_-30px_rgba(9,24,58,0.38)]`}
+                          )} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 shadow-[0_26px_54px_-30px_rgba(3, 19, 28,0.38)]`}
                         >
                           <div className={panelGridClass(menu)}>
                             {menu.links.map((leaf) => (
@@ -488,7 +498,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="xl:hidden overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-white/92 dark:bg-[#070b16]/92 backdrop-blur-2xl px-5 text-left shadow-[0_30px_70px_-40px_rgba(15,23,42,0.65)] max-h-[calc(100vh-6rem)]"
+            className="xl:hidden overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-white/92 dark:bg-[#03131c]/92 backdrop-blur-2xl px-5 text-left shadow-[0_30px_70px_-40px_rgba(3, 19, 28,0.65)] max-h-[calc(100vh-6rem)]"
           >
             <div className="py-5 space-y-3">
               <div className="space-y-1 overflow-y-auto max-h-[calc(100vh-16rem)]">
@@ -505,7 +515,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           aria-current={isActive ? "page" : undefined}
                           className={`flex-1 min-w-0 text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between gap-2 cursor-pointer transition-colors duration-300 ${
                             isActive
-                              ? "text-white bg-gradient-to-r from-blue-600/95 to-indigo-600/90 shadow-[0_14px_30px_-18px_rgba(37,99,235,0.9)] font-bold"
+                              ? "text-white bg-gradient-to-r from-blue-600/95 to-indigo-600/90 shadow-[0_14px_30px_-18px_rgba(76, 114, 132,0.9)] font-bold"
                               : "text-slate-800 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-900/70"
                           }`}
                         >

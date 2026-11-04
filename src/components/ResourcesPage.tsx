@@ -134,7 +134,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onOpenContact }) =
   };
 
   return (
-    <div className="min-h-screen pb-20 bg-white dark:bg-[#0b0f19] text-slate-800 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen pb-20 bg-white dark:bg-[#03131c] text-slate-800 dark:text-slate-100 transition-colors">
       {/* Toast Notice */}
       {copiedLinkNotice && (
         <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2">
@@ -144,7 +144,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onOpenContact }) =
       )}
 
       {/* Top Header & Breadcrumb */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-blue-50/50 via-white to-white dark:from-slate-900/60 dark:via-[#0b0f19] dark:to-[#0b0f19] py-12 md:py-16">
+      <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-b from-blue-50/50 via-white to-white dark:from-slate-900/60 dark:via-[#03131c] dark:to-[#03131c] py-12 md:py-16">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-3xl space-y-4">
@@ -218,7 +218,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onOpenContact }) =
       </section>
 
       {/* Main Interactive Controls: Search & Category Tabs */}
-      <section className="sticky top-20 z-30 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-4 shadow-2xs">
+      <section className="sticky top-20 z-30 bg-white/95 dark:bg-[#03131c]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 py-4 shadow-2xs">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             {/* Search Input */}

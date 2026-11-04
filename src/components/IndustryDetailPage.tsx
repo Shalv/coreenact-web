@@ -46,7 +46,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({
           onClick={onBack}
           className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all cursor-pointer shadow-2xs"
         >
-          <ArrowLeft className="w-4 h-4 text-[#005a9e] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#093c56] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
           <span>All Industries</span>
         </button>
       </div>
@@ -179,7 +179,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({
               </div>
               <button
                 onClick={() => onOpenContact(interest)}
-                className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:text-[#004a82] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
+                className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Consult Architect for {industry.name} Blueprint</span>
                 <ArrowRight className="w-4 h-4" />
@@ -197,7 +197,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({
           </h2>
           <button
             onClick={onBack}
-            className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+            className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
           >
             <span>View the full industries catalog</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -211,14 +211,14 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({
               className="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 hover:shadow-md transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[#005a9e] dark:text-sky-400 shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-sky-500/10 transition">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-sky-500/10 transition">
                   {getIndustryIcon(other.iconName)}
                 </span>
                 <span className="text-xs font-mono font-bold text-blue-600 dark:text-sky-400">
                   {other.resultMetric.value}
                 </span>
               </div>
-              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                 {other.name}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">

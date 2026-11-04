@@ -17,18 +17,18 @@ export const TechStackShowcase: React.FC<TechStackShowcaseProps> = ({
   return (
     <section
       id="tech-stack"
-      className="py-20 bg-slate-50/60 dark:bg-[#0b0f19] border-t border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden"
+      className="py-20 bg-slate-50/60 dark:bg-[#03131c] border-t border-slate-200/80 dark:border-slate-800 text-left relative overflow-hidden"
     >
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-            <Cpu className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+            <Cpu className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
             <span>Microsoft Cloud Ecosystem</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
             Enterprise Architecture &{" "}
-            <span className="text-[#005a9e] dark:text-sky-400">
+            <span className="text-[#093c56] dark:text-sky-400">
               Technology Stack
             </span>
           </h2>

@@ -41,12 +41,12 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Factory className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+          <Factory className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
           <span>Industry Solutions</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
           Tailored ERP & AI for Your{" "}
-          <span className="text-[#005a9e] dark:text-sky-400">
+          <span className="text-[#093c56] dark:text-sky-400">
             Specific Operating Model
           </span>
         </h1>
@@ -65,7 +65,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
               onClick={() => setSelectedIndustryId(ind.id)}
               className={`p-3 rounded-lg flex flex-col items-center justify-center gap-2 transition text-center cursor-pointer border ${
                 isSelected
-                  ? "bg-[#005a9e] text-white border-[#005a9e] shadow-xs"
+                  ? "bg-[#093c56] text-white border-[#093c56] shadow-xs"
                   : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-800"
               }`}
             >
@@ -207,7 +207,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
             </div>
             <button
               onClick={onOpenContact}
-              className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:text-[#004a82] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
+              className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
             >
               <span>Consult Architect for {activeIndustry.name} Blueprint</span>
               <ArrowRight className="w-4 h-4" />

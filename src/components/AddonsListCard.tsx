@@ -124,10 +124,10 @@ export const AddonsListCard: React.FC<AddonsListCardProps> = ({
             {/* Info */}
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition-colors truncate">
+                <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition-colors truncate">
                   {addon.name}
                 </span>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#093c56] dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
               <div className="flex items-center gap-1 mt-0.5">
                 <BusinessCentralIcon className="w-2.5 h-2.5 shrink-0" />
@@ -147,7 +147,7 @@ export const AddonsListCard: React.FC<AddonsListCardProps> = ({
         </span>
         <button
           onClick={() => onOpenConsultation?.("Enterprise Add-on Suite")}
-          className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+          className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
         >
           <span>Request Add-on Demo</span>
           <ArrowRight className="w-3 h-3" />

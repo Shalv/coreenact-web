@@ -196,7 +196,7 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
   }, []);
 
   return (
-    <div className="bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 min-h-screen text-left transition-colors duration-200">
+    <div className="bg-white dark:bg-[#03131c] text-slate-900 dark:text-slate-100 min-h-screen text-left transition-colors duration-200">
       {/* 1. HERO SECTION: Official Microsoft Copilot 101 Structure */}
       <section className="relative overflow-hidden pt-8 pb-16 sm:pb-24 border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -1195,7 +1195,7 @@ export const AiAgentsPage: React.FC<AiAgentsPageProps> = ({
       </section>
 
       {/* 11. SECTION: COREENACT IMPLEMENTATION & ARCHITECTURE DISCOVERY CTA */}
-      <section className="py-16 sm:py-24 bg-white dark:bg-[#0b0f19]">
+      <section className="py-16 sm:py-24 bg-white dark:bg-[#03131c]">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white border border-slate-800 shadow-2xl relative overflow-hidden">
             <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />

@@ -48,7 +48,7 @@ export const SolutionItemDetailPage: React.FC<SolutionItemDetailPageProps> = ({
           onClick={() => onOpenPillar(pillar.id)}
           className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all cursor-pointer shadow-2xs"
         >
-          <ArrowLeft className="w-4 h-4 text-[#005a9e] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#093c56] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
           <span>Back to {pillar.title}</span>
         </button>
       </div>
@@ -97,7 +97,7 @@ export const SolutionItemDetailPage: React.FC<SolutionItemDetailPageProps> = ({
         <div className="p-6 sm:p-10 space-y-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-start gap-3 max-w-2xl">
-              <div className="w-11 h-11 rounded-xl bg-[#005a9e]/10 dark:bg-sky-500/10 border border-[#005a9e]/20 dark:border-sky-500/25 flex items-center justify-center text-[#005a9e] dark:text-sky-400 shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#093c56]/10 dark:bg-sky-500/10 border border-[#093c56]/20 dark:border-sky-500/25 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0">
                 {getSolutionItemIcon(item.name)}
               </div>
               <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -108,7 +108,7 @@ export const SolutionItemDetailPage: React.FC<SolutionItemDetailPageProps> = ({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
               <button
                 onClick={() => onOpenContact(interest)}
-                className="px-5 py-3 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+                className="px-5 py-3 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book a Walkthrough</span>
@@ -151,7 +151,7 @@ export const SolutionItemDetailPage: React.FC<SolutionItemDetailPageProps> = ({
           </h2>
           <button
             onClick={() => onOpenPillar(pillar.id)}
-            className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+            className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
           >
             <span>See the full {pillar.title} page</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -165,14 +165,14 @@ export const SolutionItemDetailPage: React.FC<SolutionItemDetailPageProps> = ({
               className="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 hover:shadow-md transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[#005a9e] dark:text-sky-400 shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-sky-500/10 transition">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-sky-500/10 transition">
                   {getSolutionItemIcon(other.item.name)}
                 </span>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {ITEM_TAGS[other.item.name] || pillar.badge}
                 </span>
               </div>
-              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                 {other.item.name}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">

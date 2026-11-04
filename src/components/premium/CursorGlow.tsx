@@ -41,7 +41,7 @@ export const CursorGlow: React.FC = () => {
       style={{ x: glowX, y: glowY }}
       className="pointer-events-none fixed left-0 top-0 z-[5] hidden h-[440px] w-[440px] rounded-full lg:block"
     >
-      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.07),rgba(124,92,252,0.045)_42%,transparent_68%)] mix-blend-multiply dark:bg-[radial-gradient(circle,rgba(56,189,248,0.13),rgba(124,92,252,0.07)_42%,transparent_68%)] dark:opacity-90 dark:mix-blend-screen" />
+      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(76, 114, 132,0.07),rgba(76, 114, 132,0.045)_42%,transparent_68%)] mix-blend-multiply dark:bg-[radial-gradient(circle,rgba(161, 182, 191,0.13),rgba(76, 114, 132,0.07)_42%,transparent_68%)] dark:opacity-90 dark:mix-blend-screen" />
     </motion.div>
   );
 };

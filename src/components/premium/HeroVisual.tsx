@@ -149,9 +149,9 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
         >
           <defs>
             <linearGradient id="heroLine" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#2563eb" stopOpacity="0.5" />
-              <stop offset="55%" stopColor="#7c3aed" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.5" />
+              <stop offset="0%" stopColor="#4c7284" stopOpacity="0.5" />
+              <stop offset="55%" stopColor="#4c7284" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#a1b6bf" stopOpacity="0.5" />
             </linearGradient>
           </defs>
           <g fill="none" stroke="url(#heroLine)" strokeWidth="1.25" strokeLinecap="round">
@@ -171,7 +171,7 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
               d="M96 372 C 132 318, 190 322, 232 288"
             />
           </g>
-          <g fill="#2563eb">
+          <g fill="#4c7284">
             {[
               [62, 128],
               [338, 96],
@@ -206,7 +206,7 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
                       <LineChart className="h-3 w-3 text-blue-600" />
                       Ledger activity
                     </span>
-                    <span className="flex items-center gap-1.5 rounded-full bg-white px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500 shadow-[0_0_0_1px_rgba(15,27,50,0.05)]">
+                    <span className="flex items-center gap-1.5 rounded-full bg-white px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500 shadow-[0_0_0_1px_rgba(3, 19, 28,0.05)]">
                       <span className="relative flex h-1.5 w-1.5">
                         <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-blue-500/70" />
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue-600" />
@@ -217,8 +217,8 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
                   <svg viewBox="0 0 320 72" className="mt-2 h-16 w-full" aria-hidden="true">
                     <defs>
                       <linearGradient id="heroArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563eb" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#4c7284" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="#4c7284" stopOpacity="0" />
                       </linearGradient>
                     </defs>
                     <path
@@ -228,7 +228,7 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
                     <path
                       d="M0 58 L36 50 L72 54 L108 40 L144 44 L180 28 L216 32 L252 18 L288 22 L320 8"
                       fill="none"
-                      stroke="#2563eb"
+                      stroke="#4c7284"
                       strokeWidth="1.75"
                       strokeLinecap="round"
                       className={reduced ? undefined : "px-draw"}
@@ -370,7 +370,7 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
       {/* Contact shadow on the canvas, so the stack is sitting on something */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-[14%] bottom-[1%] -z-10 h-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(15,27,50,0.16),transparent_72%)] blur-xl"
+        className="absolute inset-x-[14%] bottom-[1%] -z-10 h-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(3, 19, 28,0.16),transparent_72%)] blur-xl"
       />
     </div>
   );

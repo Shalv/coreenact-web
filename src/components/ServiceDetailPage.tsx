@@ -37,7 +37,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           onClick={onBack}
           className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all cursor-pointer shadow-2xs"
         >
-          <ArrowLeft className="w-4 h-4 text-[#005a9e] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
+          <ArrowLeft className="w-4 h-4 text-[#093c56] dark:text-sky-400 group-hover:-translate-x-0.5 transition-transform shrink-0" />
           <span>All Services</span>
         </button>
       </div>
@@ -65,7 +65,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             />
           </div>
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 md:p-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-white dark:bg-slate-900 text-[#005a9e] dark:text-sky-400 mb-3 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-white dark:bg-slate-900 text-[#093c56] dark:text-sky-400 mb-3 shadow-xs">
               <Award className="w-3.5 h-3.5" />
               <span>{service.badge}</span>
             </div>
@@ -81,7 +81,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         <div className="p-6 sm:p-10 space-y-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-start gap-3 max-w-2xl">
-              <div className="w-11 h-11 rounded-xl bg-[#005a9e]/10 dark:bg-sky-500/10 border border-[#005a9e]/20 dark:border-sky-500/25 flex items-center justify-center text-[#005a9e] dark:text-sky-400 shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#093c56]/10 dark:bg-sky-500/10 border border-[#093c56]/20 dark:border-sky-500/25 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0">
                 {getServiceIcon(service.iconName)}
               </div>
               <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -92,7 +92,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
               <button
                 onClick={() => onOpenContact(interest)}
-                className="px-5 py-3 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+                className="px-5 py-3 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book Scoping Session</span>
@@ -109,8 +109,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           {/* Three-column breakdown, same order and accents as the tab card */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <DetailColumn
-              dotClass="bg-[#005a9e] dark:bg-sky-400"
-              iconClass="text-[#005a9e] dark:text-sky-400"
+              dotClass="bg-[#093c56] dark:bg-sky-400"
+              iconClass="text-[#093c56] dark:text-sky-400"
               heading="Phased Execution Lifecycle"
               entries={service.phases}
               as="list"
@@ -141,7 +141,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           </h2>
           <button
             onClick={onBack}
-            className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
+            className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:underline flex items-center gap-1.5 cursor-pointer"
           >
             <span>View the full services catalog</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -155,14 +155,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               className="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 hover:shadow-md transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[#005a9e] dark:text-sky-400 shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-sky-500/10 transition">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-sky-500/10 transition">
                   {getServiceIcon(svc.iconName, "w-4 h-4")}
                 </span>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {svc.badge}
                 </span>
               </div>
-              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                 {svc.title}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-2">

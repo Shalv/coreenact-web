@@ -40,8 +40,8 @@ export const AddonDetailModal: React.FC<AddonDetailModalProps> = ({
             {/* Top Bar */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#005a9e] inline-block shrink-0" />
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#005a9e] dark:text-sky-400">
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#093c56] inline-block shrink-0" />
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#093c56] dark:text-sky-400">
                   {addon.category}
                 </span>
               </div>
@@ -58,7 +58,7 @@ export const AddonDetailModal: React.FC<AddonDetailModalProps> = ({
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 font-heading">
                 {addon.name}
               </h3>
-              <p className="text-xs sm:text-sm text-[#005a9e] dark:text-sky-400 font-medium mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#093c56] dark:text-sky-400 font-medium mt-1 leading-relaxed">
                 {addon.tagline}
               </p>
             </div>
@@ -86,7 +86,7 @@ export const AddonDetailModal: React.FC<AddonDetailModalProps> = ({
 
             {/* BC Integration */}
             <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs flex items-center gap-2.5 text-slate-700 dark:text-slate-300">
-              <Layers className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0" />
+              <Layers className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0" />
               <span>
                 <strong className="text-slate-900 dark:text-slate-100 font-semibold">Business Central Compatibility: </strong>
                 {addon.bcIntegration}
@@ -106,7 +106,7 @@ export const AddonDetailModal: React.FC<AddonDetailModalProps> = ({
                   onClose();
                   onOpenConsultation(addon.name);
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
               >
                 <span>Request {addon.name} Demo</span>
                 <ArrowRight className="w-4 h-4" />

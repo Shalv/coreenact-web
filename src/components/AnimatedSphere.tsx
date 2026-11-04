@@ -221,18 +221,20 @@ export const AnimatedSphere: React.FC = () => {
   }, [layout]);
 
   const badgeStyle: React.CSSProperties = {
-    backgroundColor: isDark ? "rgba(15,23,42,0.92)" : "rgba(255,255,255,0.96)",
-    borderColor: isDark ? "rgba(56,189,248,0.28)" : "rgba(0,90,158,0.18)",
+    backgroundColor: isDark ? "rgba(3, 19, 28,0.92)" : "rgba(247, 250, 251,0.96)",
+    borderColor: isDark ? "rgba(161, 182, 191,0.28)" : "rgba(9, 60, 86,0.18)",
     boxShadow: isDark
-      ? "0 0 16px rgba(56,189,248,0.22), inset 0 1px 0 rgba(255,255,255,0.06)"
-      : "0 2px 10px rgba(2,32,71,0.10), inset 0 1px 0 rgba(255,255,255,0.85)",
+      ? "0 0 16px rgba(161, 182, 191,0.22), inset 0 1px 0 rgba(247, 250, 251,0.06)"
+      : "0 2px 10px rgba(3, 19, 28,0.10), inset 0 1px 0 rgba(247, 250, 251,0.85)",
   };
 
+  /* The core is a licensed product mark: it gets a shadow and a glow around it,
+     never a filter across it. brightness()/saturate() would shift the Business
+     Central artwork away from its published colours. */
   const coreGlowStyle: React.CSSProperties = {
-    opacity: isDark ? 0.95 : 0.9,
     filter: isDark
-      ? "brightness(1.15) saturate(1.1) drop-shadow(0 0 24px rgba(56,189,248,0.45)) drop-shadow(0 8px 18px rgba(0,0,0,0.65))"
-      : "drop-shadow(0 6px 14px rgba(2,32,71,0.18)) drop-shadow(0 0 16px rgba(0,90,158,0.15))",
+      ? "drop-shadow(0 0 24px rgba(161, 182, 191,0.45)) drop-shadow(0 8px 18px rgba(3, 19, 28,0.65))"
+      : "drop-shadow(0 6px 14px rgba(3, 19, 28,0.18)) drop-shadow(0 0 16px rgba(9, 60, 86,0.15))",
   };
 
   return (

@@ -83,7 +83,7 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
   return (
     <section
       id="digital-marketing"
-      className="py-12 sm:py-20 bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 transition-colors duration-300"
+      className="py-12 sm:py-20 bg-white dark:bg-[#03131c] text-slate-900 dark:text-slate-100 transition-colors duration-300"
     >
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Section Header */}
@@ -125,7 +125,7 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#005a9e] dark:text-sky-400 uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#093c56] dark:text-sky-400 uppercase tracking-wider">
                   <Award className="w-3.5 h-3.5" />
                   <span>B2B Digital Marketing & Growth Practice Blueprint</span>
                 </div>
@@ -135,7 +135,7 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
               </div>
               <button
                 onClick={() => onOpenContact("B2B Digital Marketing & Growth Acceleration")}
-                className="px-5 py-2.5 rounded-xl bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book Growth Scoping Session</span>
@@ -146,7 +146,7 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
               {/* 1. Phased Execution Lifecycle */}
               <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
                 <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#005a9e] dark:bg-sky-400" />
+                  <span className="w-2 h-2 rounded-full bg-[#093c56] dark:bg-sky-400" />
                   <span>Phased Execution Lifecycle</span>
                 </h3>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -158,7 +158,7 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
                     "Phase 5: ROAS Scaling, Conversion Rate Optimization (CRO) & Power BI Dashboards",
                   ].map((phase, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                       <span>{phase}</span>
                     </li>
                   ))}

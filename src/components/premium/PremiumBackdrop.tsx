@@ -69,10 +69,10 @@ export const PremiumBackdrop: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#05070f]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#03131c]"
     >
       {/* Base wash */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#070b16] via-[#05070f] to-[#0a1120]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#03131c] via-[#03131c] to-[#03131c]" />
 
       {/* Aurora fields */}
       <div className="absolute inset-0 blur-[110px]">
@@ -89,12 +89,12 @@ export const PremiumBackdrop: React.FC = () => {
         className="absolute inset-0 opacity-[0.22]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(37,99,235,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.16) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(76, 114, 132,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(76, 114, 132,0.16) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage:
-            "radial-gradient(120% 90% at 50% 0%, #000 8%, rgba(0,0,0,0.35) 42%, transparent 78%)",
+            "radial-gradient(120% 90% at 50% 0%, #03131c 8%, rgba(3, 19, 28,0.35) 42%, transparent 78%)",
           WebkitMaskImage:
-            "radial-gradient(120% 90% at 50% 0%, #000 8%, rgba(0,0,0,0.35) 42%, transparent 78%)",
+            "radial-gradient(120% 90% at 50% 0%, #03131c 8%, rgba(3, 19, 28,0.35) 42%, transparent 78%)",
         }}
       />
 
@@ -105,7 +105,7 @@ export const PremiumBackdrop: React.FC = () => {
       <div className="px-grain absolute inset-0 opacity-[0.06] mix-blend-overlay" />
 
       {/* Vignette to keep the eye on the column of content */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,transparent_38%,rgba(0,0,0,0.55)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,transparent_38%,rgba(3, 19, 28,0.55)_100%)]" />
     </div>
   );
 };

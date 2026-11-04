@@ -23,12 +23,12 @@ export const AddonsSuiteSection: React.FC<AddonsSuiteSectionProps> = ({
 }) => (
   <section
     id="addons"
-    className="py-20 bg-white dark:bg-[#040817] text-slate-900 dark:text-white border-y border-slate-200/80 dark:border-blue-900/40 relative overflow-hidden scroll-mt-28"
+    className="py-20 bg-white dark:bg-[#03131c] text-slate-900 dark:text-white border-y border-slate-200/80 dark:border-blue-900/40 relative overflow-hidden scroll-mt-28"
   >
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 dark:bg-blue-950/80 dark:border-blue-800/60 dark:text-sky-300 text-xs font-mono mb-3">
-          <span className="w-2 h-2 bg-[#0078d4] inline-block shadow-xs shadow-blue-500/50" />
+          <span className="w-2 h-2 bg-blue-600 dark:bg-sky-300 inline-block shadow-xs shadow-blue-500/50" />
           <span>MICROSOFT DYNAMICS 365 BC EXTENSIONS</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">

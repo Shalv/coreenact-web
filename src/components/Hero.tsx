@@ -216,10 +216,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
               {/* 5. Proof strip, spread across the same measure as the headline.
                     The divider draws outward from its own centre and each figure
                     rises one beat after the last, so the band lands as three
-                    separate claims rather than a row appearing at once. Every
-                    figure here is one the site already claims elsewhere: the
-                    practice age, the add-on module count and the support
-                    coverage. Nothing is estimated. */}
+                    separate claims rather than a row appearing at once. The two
+                    numbers here are ones the site already claims elsewhere - the
+                    practice age and the support coverage. The middle claim is a
+                    word, not a count: the module count is stated as a figure on
+                    the add-on suite card and in the footer, so repeating it here
+                    would put the same 9 on the fold twice, and the band reads as
+                    breadth rather than as a tally. */}
               <div className="px-hero-proof relative w-full pt-6">
                 <motion.span
                   {...drawIn(2.05, "center")}
@@ -237,10 +240,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                     </span>
                   </motion.div>
                   <motion.div {...riseIn(2.27)} className="flex items-baseline gap-2">
-                    <CountUp
-                      value={9}
-                      className="px-display px-figures text-3xl font-bold text-slate-900 dark:text-white"
-                    />
+                    {/* No .px-figures here: that class is tabular numerals for a
+                        rolling count, and this is a word that never rolls. The gap
+                        stays the numerals' 8px - .px-display tracks -0.045em, but
+                        the trailing space it costs is not part of the ink, so the
+                        word and the figures leave the same measure behind them. */}
+                    <span className="px-display text-3xl font-bold text-slate-900 dark:text-white">
+                      Extensive
+                    </span>
                     <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 sm:text-xs dark:text-slate-300">
                       Business Central modules
                     </span>

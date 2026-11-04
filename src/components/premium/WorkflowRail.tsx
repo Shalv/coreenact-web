@@ -135,7 +135,7 @@ export const WorkflowRail: React.FC<WorkflowRailProps> = ({ steps, runKey }) => 
               className="list-none relative flex lg:block items-start gap-3.5 h-full"
             >
               {/* Node sitting on the rail */}
-              <span className="relative z-[1] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-slate-200 font-mono text-[11px] font-bold text-blue-700 shadow-[0_2px_8px_-2px_rgba(15,27,50,0.25)]">
+              <span className="relative z-[1] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-slate-200 font-mono text-[11px] font-bold text-blue-700 shadow-[0_2px_8px_-2px_rgba(3, 19, 28,0.25)]">
                 0{idx + 1}
               </span>
 

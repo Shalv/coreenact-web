@@ -8,8 +8,10 @@ import React from "react";
  * another paragraph. The track is duplicated and translated by half its width,
  * which is what makes the loop seamless without any JS timing.
  *
- * Hovering pauses the belt and lifts each mark out of grayscale, so the band
- * rewards attention instead of just moving.
+ * Every mark is shown in its published brand colours - no grayscale, no tint,
+ * no dimming. A partner logo is a credential, and a credential you cannot read
+ * the colour of is not a credential. Hovering only pauses the belt and lifts
+ * the mark; it never recolours it.
  */
 
 const MARKS: Array<{ src: string; alt: string }> = [
@@ -37,7 +39,7 @@ export const LogoMarquee: React.FC = () => {
       {MARKS.map((mark) => (
         <div
           key={`${keyPrefix}-${mark.src}`}
-          className="flex shrink-0 items-center justify-center h-14 w-28 sm:w-32 grayscale opacity-55 transition-[transform,filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:grayscale-0 hover:opacity-100"
+          className="flex shrink-0 items-center justify-center h-14 w-28 sm:w-32 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
         >
           <img
             src={mark.src}

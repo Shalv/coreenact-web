@@ -337,7 +337,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         particleCount: 75,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ["#0078D4", "#0284c7", "#4f46e5", "#10b981"],
+        colors: ["#093c56", "#4c7284", "#4c7284", "#85c602"],
       });
     } catch {
       setStatusInfo({
@@ -355,12 +355,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Mail className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+          <Mail className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
           <span>Contact Coreenact</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
           Let’s Build Your{" "}
-          <span className="text-[#005a9e] dark:text-sky-400">
+          <span className="text-[#093c56] dark:text-sky-400">
             Intelligent Digital Core
           </span>
         </h1>
@@ -376,7 +376,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           {/* Direct Email & Phone/WhatsApp Card */}
           <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-lg bg-[#005a9e] flex items-center justify-center text-white shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#093c56] flex items-center justify-center text-white shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
@@ -385,7 +385,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
                 <a
                   href={`mailto:${COREENACT_CONTACT.email}`}
-                  className="text-base sm:text-lg font-bold text-[#005a9e] dark:text-sky-400 hover:underline font-mono transition"
+                  className="text-base sm:text-lg font-bold text-[#093c56] dark:text-sky-400 hover:underline font-mono transition"
                 >
                   {COREENACT_CONTACT.email}
                 </a>
@@ -394,7 +394,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -403,7 +403,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </div>
                   <a
                     href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
-                    className="text-base font-bold text-slate-900 dark:text-slate-100 hover:text-[#005a9e] dark:hover:text-sky-400 font-mono transition"
+                    className="text-base font-bold text-slate-900 dark:text-slate-100 hover:text-[#093c56] dark:hover:text-sky-400 font-mono transition"
                   >
                     {COREENACT_CONTACT.phone}
                   </a>
@@ -434,7 +434,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400">
+                  <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#093c56] dark:text-sky-400">
                     <Building className="w-5 h-5" />
                   </div>
                   <div>
@@ -453,7 +453,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
               <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-1" />
+                  <MapPin className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-1" />
                   <span className="leading-relaxed">{office.address}</span>
                 </div>
 
@@ -471,7 +471,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="flex flex-wrap items-center gap-3 text-xs pl-6 pt-1">
                     <a
                       href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
-                      className="inline-flex items-center gap-1.5 font-mono font-bold text-[#005a9e] dark:text-sky-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 font-mono font-bold text-[#093c56] dark:text-sky-400 hover:underline"
                     >
                       <Phone className="w-3.5 h-3.5 shrink-0" />
                       <span>{office.phone}</span>
@@ -494,7 +494,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <button
                   onClick={() => handleSelectOfficeOnMap(office.id, office.city)}
-                  className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:text-[#004a82] dark:hover:text-sky-300 flex items-center gap-1.5 transition cursor-pointer"
+                  className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Compass className="w-4 h-4" />
                   <span>View Location & Directions</span>
@@ -517,7 +517,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   key={i}
                   className="text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2.5"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#005a9e] dark:bg-sky-400 shrink-0 mt-1.5" />
+                  <span className="w-2 h-2 rounded-full bg-[#093c56] dark:bg-sky-400 shrink-0 mt-1.5" />
                   <div>
                     <span className="font-semibold text-slate-900 dark:text-slate-100">{c.title} ({c.location}):</span>{" "}
                     <span className="text-slate-600 dark:text-slate-400">{c.focus}</span>
@@ -533,7 +533,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs p-6 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
                 <span>Architecture & Discovery Form</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 font-heading">
@@ -728,7 +728,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                    className="w-full py-3 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <>
@@ -747,7 +747,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     Direct inquiries can also be sent anytime to{" "}
                     <a
                       href={`mailto:${COREENACT_CONTACT.email}`}
-                      className="text-[#005a9e] dark:text-sky-400 underline font-mono font-medium"
+                      className="text-[#093c56] dark:text-sky-400 underline font-mono font-medium"
                     >
                       {COREENACT_CONTACT.email}
                     </a>
@@ -763,7 +763,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-blue-50 dark:bg-slate-800 text-[#005a9e] dark:text-sky-400 border border-blue-200/80 dark:border-slate-700">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold bg-blue-50 dark:bg-slate-800 text-[#093c56] dark:text-sky-400 border border-blue-200/80 dark:border-slate-700">
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Interactive Location & Route Directions</span>
                 </div>
@@ -771,7 +771,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   Get Directions to Our {selectedOffice.city} Office
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                   <span>{selectedOffice.address}</span>
                 </p>
               </div>
@@ -787,7 +787,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     }
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                       selectedOffice.id === office.id
-                        ? "bg-[#005a9e] text-white shadow-2xs"
+                        ? "bg-[#093c56] text-white shadow-2xs"
                         : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
@@ -820,7 +820,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     onClick={handleUseCurrentLocation}
                     disabled={isLocatingUser}
                     title="Use my current location"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#005a9e] dark:hover:text-sky-400 transition cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#093c56] dark:hover:text-sky-400 transition cursor-pointer"
                   >
                     <LocateFixed
                       className={`w-4 h-4 ${isLocatingUser ? "animate-spin text-blue-600" : ""}`}
@@ -845,7 +845,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer shrink-0"
+                  className="px-4 py-2 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer shrink-0"
                 >
                   <RouteIcon className="w-3.5 h-3.5" />
                   <span>Preview Route</span>
@@ -887,7 +887,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   href={googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-[#005a9e] dark:text-sky-400 hover:underline"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#093c56] dark:text-sky-400 hover:underline"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Turn-by-Turn Directions in Google Maps</span>
@@ -934,9 +934,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                           onClick={() => setInfoWindowOpen(true)}
                         >
                           <Pin
-                            background="#005a9e"
-                            borderColor="#003b66"
-                            glyphColor="#ffffff"
+                            background="#093c56"
+                            borderColor="#093c56"
+                            glyphColor="#f7fafb"
                           />
                         </AdvancedMarker>
                       )}
@@ -948,7 +948,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                           pixelOffset={[0, -36]}
                         >
                           <div className="p-1 max-w-[240px] text-slate-900 space-y-1.5">
-                            <div className="font-bold text-xs text-[#005a9e]">
+                            <div className="font-bold text-xs text-[#093c56]">
                               Coreenact {selectedOffice.city} ({selectedOffice.region})
                             </div>
                             <div className="text-[11px] text-slate-700 leading-snug">

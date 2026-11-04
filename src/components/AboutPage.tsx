@@ -31,12 +31,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Building className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+          <Building className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
           <span>About Coreenact Solutions</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
           Engineered for Enterprise{" "}
-          <span className="text-[#005a9e] dark:text-sky-400">
+          <span className="text-[#093c56] dark:text-sky-400">
             Certainty & Velocity
           </span>
         </h1>
@@ -70,7 +70,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Core Company Story & Pillars */}
       <div id="about-foundation" className="scroll-mt-28 rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-8 border border-slate-200 dark:border-slate-800 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400">
+          <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#093c56] dark:text-sky-400">
             <Building className="w-5 h-5" />
           </div>
           <div>
@@ -94,7 +94,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               key={idx}
               className="p-6 sm:p-7 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5"
             >
-              <div className="flex items-center gap-2 text-[#005a9e] dark:text-sky-400 text-base font-semibold">
+              <div className="flex items-center gap-2 text-[#093c56] dark:text-sky-400 text-base font-semibold">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>{pil.title}</span>
               </div>
@@ -124,7 +124,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col justify-between space-y-4 shadow-xs group"
             >
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition-colors mb-2">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition-colors mb-2">
                   {m.phase}
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -132,7 +132,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </p>
               </div>
               <div className="w-full h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div className="h-full bg-[#005a9e] dark:bg-sky-400 w-2/3 group-hover:w-full transition-all duration-300" />
+                <div className="h-full bg-[#093c56] dark:bg-sky-400 w-2/3 group-hover:w-full transition-all duration-300" />
               </div>
             </div>
           ))}
@@ -326,7 +326,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="pt-2">
             <button
               onClick={onOpenContact}
-              className="px-6 py-3 rounded-lg bg-[#005a9e] hover:bg-[#004a82] text-white font-bold text-sm shadow-xs transition flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-lg bg-[#093c56] hover:bg-[#093c56] text-white font-bold text-sm shadow-xs transition flex items-center gap-2 cursor-pointer"
             >
               <span>Connect with our Principal Architect</span>
               <ArrowRight className="w-4 h-4" />
@@ -337,7 +337,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         {/* Global Hubs Card */}
         <div id="about-offices" className="scroll-mt-28 p-8 sm:p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400">
+            <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#093c56] dark:text-sky-400">
               <Globe2 className="w-5 h-5" />
             </div>
             <div>
@@ -371,7 +371,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="px-5 space-y-2.5 pb-5">
                 <div className="flex items-center justify-between">
                   <div className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                    <Building className="w-4 h-4 text-[#005a9e] dark:text-sky-400" />
+                    <Building className="w-4 h-4 text-[#093c56] dark:text-sky-400" />
                     <span>
                       {office.city}, {office.country}
                     </span>
@@ -387,7 +387,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </span>
                   <button
                     onClick={() => onGroundLocation(office.city)}
-                    className="text-[#005a9e] dark:text-sky-400 hover:text-[#004a82] dark:hover:text-sky-300 font-bold flex items-center gap-1 text-sm cursor-pointer"
+                    className="text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 font-bold flex items-center gap-1 text-sm cursor-pointer"
                   >
                     <Compass className="w-3.5 h-3.5" />
                     <span>View Location</span>
@@ -403,7 +403,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <span>Primary Contact:</span>
               <a
                 href={`mailto:${COREENACT_CONTACT.email}`}
-                className="text-[#005a9e] dark:text-sky-400 hover:underline font-mono font-bold"
+                className="text-[#093c56] dark:text-sky-400 hover:underline font-mono font-bold"
               >
                 {COREENACT_CONTACT.email}
               </a>
@@ -412,7 +412,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <span>Phone:</span>
               <a
                 href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
-                className="text-[#005a9e] dark:text-sky-400 hover:underline font-mono font-bold"
+                className="text-[#093c56] dark:text-sky-400 hover:underline font-mono font-bold"
               >
                 {COREENACT_CONTACT.phone}
               </a>

@@ -1,6 +1,5 @@
 import { PageType } from "../types";
 import {
-  COREENACT_CONTACT,
   INDUSTRIES_CATALOG,
   SERVICES_CATALOG,
   SOLUTION_PILLARS,
@@ -55,18 +54,6 @@ const goto = (page: PageType, sectionId?: string): NavAction => ({
   sectionId,
 });
 
-/** The bands on the landing page, in the order they appear on screen. */
-const homeMenu = (): NavMenu => ({
-  columns: 1,
-  links: [
-    { label: "Overview", action: goto("home", "hero") },
-    { label: "Enterprise Solutions", hint: "Intelligent digital core", action: goto("home", "solutions") },
-    { label: "Technology Stack", hint: "Architecture showcase", action: goto("home", "tech-stack") },
-    { label: "Global Delivery Centers", hint: "Faridabad & Mississauga", action: goto("home", "maps") },
-    { label: "Schedule a Discovery Session", action: goto("home", "schedule-a-session") },
-  ],
-});
-
 /** The six pillars, plus the add-on suite band that now lives on this page. */
 const solutionsMenu = (): NavMenu => ({
   columns: 2,
@@ -115,23 +102,6 @@ const aiAgentsMenu = (): NavMenu => ({
   ],
 });
 
-const aboutMenu = (): NavMenu => ({
-  columns: 1,
-  links: [
-    { label: "The Coreenact Foundation", action: goto("about", "about-foundation") },
-    { label: "5-Phase Delivery Framework", action: goto("about", "about-methodology") },
-    { label: "Practice Leaders & Architects", action: goto("about", "about-leadership") },
-    { label: "Global Delivery Footprint", action: goto("about", "about-offices") },
-    // The band keeps its own id, so the row lands on the stories rather than on
-    // the top of a long page.
-    {
-      label: "Industry Vertical Success Stories",
-      hint: "Enterprise case studies",
-      action: goto("about", "case-studies"),
-    },
-  ],
-});
-
 const caseStudiesMenu = (): NavMenu => ({
   columns: 1,
   links: [
@@ -155,45 +125,19 @@ const resourcesMenu = (): NavMenu => ({
   })),
 });
 
-const contactMenu = (): NavMenu => ({
-  columns: 1,
-  links: [
-    { label: "Project Enquiry", action: goto("contact") },
-    { label: "ROI & Licensing Estimator", action: goto("contact", "calculator") },
-    { label: "Offices & Directions", action: goto("contact", "office-directions-map") },
-    { label: "Book a Consultation", action: { kind: "enquiry" } as NavAction },
-    {
-      label: "ERP Roadmap Review",
-      action: {
-        kind: "enquiry",
-        interest: "Business Central Implementation & Roadmap Review",
-      },
-    },
-    {
-      label: `Call ${COREENACT_CONTACT.phone}`,
-      action: { kind: "href", href: `tel:+91${COREENACT_CONTACT.phoneRaw}` },
-    },
-    {
-      label: `Email ${COREENACT_CONTACT.email}`,
-      action: { kind: "href", href: `mailto:${COREENACT_CONTACT.email}` },
-    },
-  ],
-});
-
 /**
- * Keyed by the nav item's own page id. A page with nothing further to offer is
- * absent, and the navbar renders that item as a plain link.
+ * Keyed by the nav item's own page id. An item with no entry here renders as a
+ * plain link with no chevron and no popup semantics - that is home, about and
+ * contact today, and any other page can be added or dropped by editing this map
+ * alone.
  */
 export const NAV_MENUS: Partial<Record<PageType, () => NavMenu>> = {
-  home: homeMenu,
   solutions: solutionsMenu,
   services: servicesMenu,
   "ai-agents": aiAgentsMenu,
   industries: industriesMenu,
-  about: aboutMenu,
   "case-studies": caseStudiesMenu,
   resources: resourcesMenu,
-  contact: contactMenu,
 };
 
 export const navMenuFor = (page: PageType): NavMenu | null => {

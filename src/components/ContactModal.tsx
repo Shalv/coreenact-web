@@ -79,7 +79,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         particleCount: 70,
         spread: 60,
         origin: { y: 0.5 },
-        colors: ["#0078D4", "#0284c7", "#4f46e5", "#10b981"],
+        colors: ["#093c56", "#4c7284", "#4c7284", "#85c602"],
       });
     } catch {
       setStatusInfo({
@@ -113,7 +113,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           >
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#005a9e] dark:text-sky-400">
+                <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-[#093c56] dark:text-sky-400">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -300,7 +300,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-lg font-bold text-sm text-white bg-[#005a9e] hover:bg-[#004a82] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                    className="w-full py-3 rounded-lg font-bold text-sm text-white bg-[#093c56] hover:bg-[#093c56] shadow-xs flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <>

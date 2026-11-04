@@ -24,7 +24,7 @@ export const ScrollProgress: React.FC = () => {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed left-0 top-0 z-[70] h-[2px] w-full origin-left bg-gradient-to-r from-blue-600 via-sky-400 to-violet-500 shadow-[0_0_14px_rgba(56,189,248,0.55)]"
+      className="fixed left-0 top-0 z-[70] h-[2px] w-full origin-left bg-gradient-to-r from-blue-600 via-sky-400 to-violet-500 shadow-[0_0_14px_rgba(161, 182, 191,0.55)]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE.premium }}

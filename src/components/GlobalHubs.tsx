@@ -32,7 +32,7 @@ export const GlobalHubs: React.FC<GlobalHubsProps> = ({
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
             Worldwide Delivery Centers &{" "}
-            <span className="text-[#005a9e] dark:text-sky-400">
+            <span className="text-[#093c56] dark:text-sky-400">
               Microsoft Cloud Hubs
             </span>
           </h2>
@@ -100,7 +100,7 @@ export const GlobalHubs: React.FC<GlobalHubsProps> = ({
                 <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <button
                     onClick={() => onGroundLocation(office.city)}
-                    className="text-xs sm:text-sm font-semibold text-[#005a9e] dark:text-sky-400 hover:text-[#004a82] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
+                    className="text-xs sm:text-sm font-semibold text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 transition flex items-center gap-1.5 cursor-pointer"
                   >
                     <Compass className="w-4 h-4" />
                     <span>View Location</span>

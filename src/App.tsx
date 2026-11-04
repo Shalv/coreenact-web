@@ -731,7 +731,7 @@ export default function App() {
             <LogoMarquee />
 
             {/* Quick Portal Cards mirroring Coreenact main navigation */}
-            <div className="py-12 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0b0f19]">
+            <div className="py-12 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#03131c]">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
                 {/* 1. Services Catalog Card */}
                 <div
@@ -1182,13 +1182,13 @@ export default function App() {
           className="p-3 sm:px-4 sm:py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 shadow-md transition-all duration-150 flex items-center gap-3 cursor-pointer border border-slate-700/50 dark:border-slate-200"
           title="Explore Microsoft Dynamics 365 Business Central Add-ons"
         >
-          <div className="w-7 h-7 rounded-lg bg-[#005a9e] text-white flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-[#093c56] text-white flex items-center justify-center">
             <Layers className="w-4 h-4" />
           </div>
           <div className="text-left hidden sm:block">
             <div className="font-bold text-xs leading-tight flex items-center gap-1.5">
               <span>BC Add-on Suite</span>
-              <span className="text-[10px] bg-[#005a9e]/20 text-[#005a9e] dark:bg-blue-100 dark:text-blue-800 px-1.5 py-0.5 rounded font-mono font-medium">
+              <span className="text-[10px] bg-[#093c56]/20 text-[#093c56] dark:bg-blue-100 dark:text-blue-800 px-1.5 py-0.5 rounded font-mono font-medium">
                 9 Modules
               </span>
             </div>

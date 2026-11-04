@@ -7,7 +7,7 @@ export const SOLUTIONS: SolutionItem[] = [
     tagline: "Global ERP Modernization & Intelligent Supply Chain",
     badge: "Enterprise ERP",
     color: "from-blue-500 to-indigo-600",
-    accentGradient: "linear-gradient(135deg, #0078D4 0%, #4F46E5 100%)",
+    accentGradient: "linear-gradient(135deg, #093c56 0%, #4c7284 100%)",
     iconName: "Layers",
     description:
       "Unify multinational financial operations, automate manufacturing schedules, and build resilient, predictive supply chains with Microsoft's flagship enterprise ERP.",
@@ -26,7 +26,7 @@ export const SOLUTIONS: SolutionItem[] = [
     tagline: "Autonomous Workflow Orchestration for ERP & CRM",
     badge: "Generative AI",
     color: "from-purple-500 to-pink-500",
-    accentGradient: "linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)",
+    accentGradient: "linear-gradient(135deg, #4c7284 0%, #4e7b0d 100%)",
     iconName: "Bot",
     description:
       "Transform human productivity by embedding autonomous AI agents directly into Business Central, F&O, Teams, and customer engagement channels using Copilot Studio.",
@@ -45,7 +45,7 @@ export const SOLUTIONS: SolutionItem[] = [
     tagline: "All-In-One Cloud ERP for Fast-Growing Enterprises",
     badge: "Mid-Market Leader",
     color: "from-cyan-500 to-teal-500",
-    accentGradient: "linear-gradient(135deg, #06B6D4 0%, #10B981 100%)",
+    accentGradient: "linear-gradient(135deg, #829da9 0%, #85c602 100%)",
     iconName: "Briefcase",
     description:
       "Streamline sales, procurement, inventory, and bookkeeping with rapid deployment, intuitive workflows, and seamless Microsoft 365 integration.",
@@ -64,7 +64,7 @@ export const SOLUTIONS: SolutionItem[] = [
     tagline: "Hyper-Automation, RPA & Low-Code Innovation",
     badge: "Hyper-Automation",
     color: "from-amber-500 to-rose-500",
-    accentGradient: "linear-gradient(135deg, #F59E0B 0%, #F43F5E 100%)",
+    accentGradient: "linear-gradient(135deg, #85c602 0%, #829da9 100%)",
     iconName: "Zap",
     description:
       "Empower both professional developers and citizen innovators to eliminate manual bottlenecks with Power Apps, Power Automate RPA, and Power Pages.",
@@ -83,7 +83,7 @@ export const SOLUTIONS: SolutionItem[] = [
     tagline: "Unified Analytics, Lakehouse & Zero-Trust Cloud",
     badge: "Cloud & Data",
     color: "from-sky-500 to-blue-600",
-    accentGradient: "linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)",
+    accentGradient: "linear-gradient(135deg, #829da9 0%, #4c7284 100%)",
     iconName: "Cloud",
     description:
       "Consolidate fragmented data silos into a modern Microsoft Fabric lakehouse, enabling real-time executive decisioning and military-grade cloud security.",
@@ -102,7 +102,7 @@ export const SOLUTIONS: SolutionItem[] = [
     tagline: "Predictive Omnichannel Engagement & B2B Pipeline",
     badge: "Customer Experience",
     color: "from-emerald-500 to-cyan-600",
-    accentGradient: "linear-gradient(135deg, #10B981 0%, #0891B2 100%)",
+    accentGradient: "linear-gradient(135deg, #85c602 0%, #829da9 100%)",
     iconName: "Users",
     description:
       "Gain a 360-degree unified view of client accounts, trigger behavioral nurturing flows, and forecast deal closures with predictive AI intelligence.",

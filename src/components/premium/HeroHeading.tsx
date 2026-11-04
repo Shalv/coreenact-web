@@ -11,9 +11,10 @@ import { motion, useMotionValue, useSpring, useTransform, type MotionValue } fro
         character from the machine's own alphabet and resolves to its real one
         left to right, so the sentence arrives as something being read out of a
         stream rather than typed out by hand.
-     2. "Microsoft Dynamics 365" is uncovered by a scan wipe with a lit bar
-        running ahead of it, and its gradient keeps flowing after the pass.
-     3. "& Copilot" is typed in behind a caret that blinks six times and stops.
+     2. "Dynamics 365 Business Central" is uncovered by a scan wipe with a lit
+        bar running ahead of it, and its gradient keeps flowing after the pass.
+     3. "with Copilot Agents" is typed in behind a caret that blinks six times
+        and stops.
 
    The depth is a real perspective scene: .px-hero-depth supplies the vanishing
    point, .px-hero-scene is the plane the pointer tilts, and each line rests at
@@ -34,8 +35,8 @@ import { motion, useMotionValue, useSpring, useTransform, type MotionValue } fro
    ========================================================================= */
 
 const LINE_ONE = "Elevate Enterprise ERP with";
-const LINE_TWO = "Microsoft Dynamics 365";
-const LINE_THREE = "& Copilot";
+const LINE_TWO = "Dynamics 365 Business Central";
+const LINE_THREE = "with Copilot Agents";
 const FULL_HEADING = `${LINE_ONE} ${LINE_TWO} ${LINE_THREE}`;
 
 /** The alphabet the unresolved glyphs cycle through - structure, not letters. */

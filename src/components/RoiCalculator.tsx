@@ -277,14 +277,14 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({
       particleCount: 110,
       spread: 85,
       origin: { y: 0.6 },
-      colors: ["#0078D4", "#10b981", "#f59e0b", "#6366f1", "#06b6d4"],
+      colors: ["#093c56", "#85c602", "#85c602", "#4c7284", "#829da9"],
     });
   };
 
   return (
     <section
       id="calculator"
-      className="py-24 bg-gradient-to-b from-slate-50 via-blue-50/25 to-indigo-50/20 dark:from-slate-950 dark:via-slate-900 dark:to-[#070e24] border-t border-slate-200/80 dark:border-slate-800 relative overflow-hidden text-left"
+      className="py-24 bg-gradient-to-b from-slate-50 via-blue-50/25 to-indigo-50/20 dark:from-slate-950 dark:via-slate-900 dark:to-[#03131c] border-t border-slate-200/80 dark:border-slate-800 relative overflow-hidden text-left"
     >
       {/* Decorative ambient glows */}
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-blue-400/15 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />

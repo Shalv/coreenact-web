@@ -62,7 +62,7 @@ const SECTIONS: Section[] = [
             your information when you visit our website at{" "}
             <a
               href="https://www.coreenact.com/"
-              className="text-[#005a9e] dark:text-sky-400 font-semibold hover:underline"
+              className="text-[#093c56] dark:text-sky-400 font-semibold hover:underline"
             >
               https://www.coreenact.com/
             </a>
@@ -508,7 +508,7 @@ const SECTIONS: Section[] = [
         node: (
           <>
             To exercise an applicable right, contact us using the details in{" "}
-            <a href="#contact" className="text-[#005a9e] dark:text-sky-400 font-semibold hover:underline">
+            <a href="#contact" className="text-[#093c56] dark:text-sky-400 font-semibold hover:underline">
               Contact Us
             </a>{" "}
             below. We may need to verify your identity before acting on a request, and we
@@ -674,7 +674,7 @@ const BlockRenderer: React.FC<{ block: Block }> = ({ block }) => {
 
   if (block.kind === "list") {
     return (
-      <ul className="space-y-2 pl-5 list-disc marker:text-[#005a9e] dark:marker:text-sky-400">
+      <ul className="space-y-2 pl-5 list-disc marker:text-[#093c56] dark:marker:text-sky-400">
         {block.items.map((item, index) => (
           <li
             key={index}
@@ -698,7 +698,7 @@ const BlockRenderer: React.FC<{ block: Block }> = ({ block }) => {
         </p>
       )}
       {block.items && (
-        <ul className="space-y-2 pl-5 list-disc marker:text-[#005a9e] dark:marker:text-sky-400">
+        <ul className="space-y-2 pl-5 list-disc marker:text-[#093c56] dark:marker:text-sky-400">
           {block.items.map((item, index) => (
             <li
               key={index}
@@ -723,7 +723,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#005a9e] dark:text-sky-400" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
           <span>Privacy &amp; Data</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
@@ -755,7 +755,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="block text-xs text-slate-500 dark:text-slate-400 hover:text-[#005a9e] dark:hover:text-sky-400 transition leading-snug py-0.5"
+                  className="block text-xs text-slate-500 dark:text-slate-400 hover:text-[#093c56] dark:hover:text-sky-400 transition leading-snug py-0.5"
                 >
                   <span className="font-bold text-slate-400 dark:text-slate-600 mr-1.5">
                     {index + 1}.
@@ -765,7 +765,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               ))}
               <a
                 href="#contact"
-                className="block text-xs text-slate-500 dark:text-slate-400 hover:text-[#005a9e] dark:hover:text-sky-400 transition leading-snug py-0.5"
+                className="block text-xs text-slate-500 dark:text-slate-400 hover:text-[#093c56] dark:hover:text-sky-400 transition leading-snug py-0.5"
               >
                 <span className="font-bold text-slate-400 dark:text-slate-600 mr-1.5">
                   {SECTIONS.length + 1}.
@@ -780,7 +780,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
           {SECTIONS.map((section, index) => (
             <section key={section.id} id={section.id} className="scroll-mt-28 space-y-4">
               <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 font-heading flex items-baseline gap-2.5">
-                <span className="text-[#005a9e] dark:text-sky-400 tabular-nums">
+                <span className="text-[#093c56] dark:text-sky-400 tabular-nums">
                   {index + 1}.
                 </span>
                 {section.title}
@@ -796,7 +796,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
           {/* Contact */}
           <section id="contact" className="scroll-mt-28 space-y-4">
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 font-heading flex items-baseline gap-2.5">
-              <span className="text-[#005a9e] dark:text-sky-400 tabular-nums">
+              <span className="text-[#093c56] dark:text-sky-400 tabular-nums">
                 {SECTIONS.length + 1}.
               </span>
               Contact Us
@@ -810,7 +810,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
 
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
               <div className="flex items-start gap-3">
-                <Building className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                <Building className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                     Company
@@ -826,12 +826,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
                   href={`mailto:${COREENACT_CONTACT.email}`}
                   className="flex items-start gap-3 group"
                 >
-                  <Mail className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                   <span>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       Email
                     </span>
-                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                       {COREENACT_CONTACT.email}
                     </span>
                   </span>
@@ -841,12 +841,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
                   href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
                   className="flex items-start gap-3 group"
                 >
-                  <Phone className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                  <Phone className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                   <span>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       Phone
                     </span>
-                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                       {COREENACT_CONTACT.phone}
                     </span>
                   </span>
@@ -858,12 +858,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 group"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                  <MessageCircle className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                   <span>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       WhatsApp
                     </span>
-                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition inline-flex items-center gap-1">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition inline-flex items-center gap-1">
                       {COREENACT_CONTACT.phone}
                       <ExternalLink className="w-3 h-3 opacity-60" />
                     </span>
@@ -874,12 +874,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
                   href="https://www.coreenact.com/"
                   className="flex items-start gap-3 group"
                 >
-                  <Globe className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                  <Globe className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                   <span>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       Website
                     </span>
-                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#005a9e] dark:group-hover:text-sky-400 transition">
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-[#093c56] dark:group-hover:text-sky-400 transition">
                       https://www.coreenact.com/
                     </span>
                   </span>
@@ -889,7 +889,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               <div className="pt-1 space-y-3 border-t border-slate-200 dark:border-slate-800">
                 {COREENACT_CONTACT.offices.map((office) => (
                   <div key={office.id} className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#005a9e] dark:text-sky-400 shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#093c56] dark:text-sky-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                         {office.region}
@@ -938,7 +938,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
 
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#005a9e] dark:hover:text-sky-400 transition inline-flex items-center gap-1.5 cursor-pointer"
+            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#093c56] dark:hover:text-sky-400 transition inline-flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowUp className="w-3.5 h-3.5" />
             <span>Back to top</span>

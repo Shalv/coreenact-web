@@ -36,10 +36,10 @@ export const AddonsDrawer: React.FC<AddonsDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 280 }}
-            className="relative w-full max-w-lg h-full bg-[#050917] text-white shadow-2xl z-10 flex flex-col border-l border-blue-900/40 overflow-hidden"
+            className="relative w-full max-w-lg h-full bg-[#03131c] text-white shadow-2xl z-10 flex flex-col border-l border-blue-900/40 overflow-hidden"
           >
             {/* Top Close Header */}
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-[#070d22]">
+            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-[#03131c]">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 bg-blue-500 inline-block shadow-xs shadow-blue-500/50" />
                 <span className="text-sm font-bold tracking-wide uppercase font-heading text-white">
