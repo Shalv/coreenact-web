@@ -1606,7 +1606,12 @@ html.dark [class*="bg-clip-text"][class*="text-transparent"][class*="from-blue-6
   --px-lamp-glow-1: rgba(161, 182, 191, 0);
 }
 
-html.dark {
+/* The dark palette, held on the class rather than on the document.
+   `html.dark` still gets it, and so does any element that wears the class on its
+   own - which is how the homepage fold can stand in a dark room while every
+   other route stays in the lit white one. The tokens inherit, so anything built
+   inside a scoped `.dark` subtree resolves to these values. */
+.dark {
   --px-grid: rgba(161, 182, 191, 0.055);
   --px-hair: rgba(161, 182, 191, 0.13);
   --px-chip-g-0: rgba(3, 19, 28, 0.84);
@@ -1713,6 +1718,33 @@ html.dark {
 .px-stage-grain {
   opacity: var(--px-grain-opacity);
   mix-blend-mode: var(--px-grain-blend);
+}
+
+/* --- The dark fold -------------------------------------------------------
+   The homepage fold is the one band on the site that stands in a night room
+   instead of the lit white one, because the clip under it is a dark field: laid
+   over the white canvas it would read as a smudge and take the caption's
+   contrast down with it. So the section carries its own ground, wears the `dark`
+   class, and everything inside it - headline ink, brand line, description,
+   proof, scroll cue - resolves to the dark palette the design system already
+   defines, with no per-element recolouring.
+
+   Two things still have to be said about the stage itself:
+
+     - the film is the subject here rather than a tint, so it runs near-opaque
+       and the site backdrop stops reading through it. The ground the fold needs
+       is the one painted below;
+     - the flat settle drops, because its job was to quiet a white clip. Over a
+       night field the wash that matters is the plate under the caption, and that
+       one keeps the dark theme's strength.
+
+   The foot of the fold is left dark on purpose: the band ends at the fold line
+   and the solutions grid starts on white below it, which is a seam the page
+   asks for rather than one it apologises for. */
+.px-hero-dark {
+  background: var(--color-ink-950);
+  --px-film-opacity: 0.9;
+  --px-scrim-flat: rgba(3, 19, 28, 0.2);
 }
 
 /* --- Hero headline scale ---------------------------------------------------

@@ -213,8 +213,18 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
   };
 
+  /* The homepage fold is the one band on the site that stands on a dark ground,
+     and at rest the header sits directly over it. Rather than give the bar a
+     fourth palette, it wears the `dark` class while it is there: every surface
+     in it - the utility strip, the logo chips, the frosted links pill, the drawer -
+     already carries the dark rules the design system defines, and the class is
+     what switches them on. Scrolling past 20px takes the class off, because by
+     then the bar has condensed into a frosted pill over white body copy and the
+     fold is behind it. */
+  const darkFold = activePage === "home" && !isScrolled;
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
+    <header className={`fixed top-0 left-0 right-0 z-50 ${darkFold ? "dark" : ""}`}>
       {/* Top Utility Bar - folds away so the navigation can own the viewport */}
       <motion.div
         initial={false}

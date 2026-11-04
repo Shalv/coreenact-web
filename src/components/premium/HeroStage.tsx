@@ -4,24 +4,26 @@ import { HeroFilm } from "./HeroFilm";
 /**
  * HeroStage
  * ---------------------------------------------------------------------------
- * The band behind the hero words, and it is now still: the ambient light clip
- * the fold stands on, plus the washes that keep the caption at full contrast
- * over it. The manufacturing drawing, the dust drifting in its beam and the
- * specular pass that crossed them have been taken out - nothing in this layer
- * moves on its own any more, and nothing here takes clicks; the whole band is
- * pointer-transparent so the caption behaves like the text it is.
+ * The band behind the hero words, and it is now still: the clip the fold stands
+ * on, plus the washes that keep the caption at full contrast over it. The
+ * manufacturing drawing, the dust drifting in its beam and the specular pass
+ * that crossed them have been taken out - nothing in this layer moves on its own
+ * any more, and nothing here takes clicks; the whole band is pointer-transparent
+ * so the caption behaves like the text it is.
  *
- * The stage paints no ground of its own colour. The lit white room that
- * PremiumBackdrop holds behind every route is the surface, and the hero's clip
- * (HeroFilm) is laid onto it as a light plate - so the fold is the same space as
- * every other page, only lit harder.
+ * This is the one band on the site that is not in the lit white room. The clip
+ * is a night field, so the section paints its own ground under it (see
+ * .px-hero-dark in src/index.css) and wears the `dark` class, which is what
+ * turns the caption over to the dark palette. The site's fixed backdrop is still
+ * behind everything, but the film runs near-opaque here, so it stops reading
+ * through the fold: the room the hero stands in is the one it carries.
  *
  * The washes were six layers when the drawing needed settling. Without inked
  * machinery on the plate only the ones that do work remain: a flat settle over
- * the clip, the bright plate the headline sits on, the top edge handed to the
- * nav, and the foot handed back to white so the film never ends on a seam that
- * scrolls. Every value comes from the stage palette tokens, so the same layers
- * serve white and dark.
+ * the clip, the dark plate the headline sits on, the top edge handed to the nav,
+ * and the foot, which is left dark so the band ends at the fold line instead of
+ * thinning out in the middle of the screen. Every value comes from the stage
+ * palette tokens, so the same layers serve white and dark.
  */
 
 export const HeroStage: React.FC = () => {
@@ -30,8 +32,8 @@ export const HeroStage: React.FC = () => {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-[1] overflow-hidden"
     >
-      {/* The ground: one clip of ambient light laid full bleed, kept at 70% so
-          the drifting tint of the site backdrop still comes through it. */}
+      {/* The ground: one clip laid full bleed over the section's own night base,
+          near-opaque so the field is what the fold actually stands on. */}
       <HeroFilm />
 
       <div className="px-scrim-flat absolute inset-0" />
