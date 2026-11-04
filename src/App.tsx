@@ -45,15 +45,9 @@ import { usePointerSpotlight, useScrollReveal } from "./lib/useScrollReveal";
 import { installRevealFailsafe } from "./lib/revealFailsafe";
 import {
   ArrowLeft,
-  Briefcase,
-  Factory,
-  Info,
-  Mail,
   ChevronRight,
   Layers,
   TrendingUp,
-  Sparkles,
-  BookOpen,
 } from "lucide-react";
 import {
   COREENACT_CONTACT,
@@ -62,16 +56,12 @@ import {
   SOLUTION_PILLARS,
 } from "./data/coreenactData";
 import { findSolutionItem, SOLUTION_ITEMS } from "./data/solutionsMeta";
-import { MicrosoftAppBadge } from "./components/icons/MicrosoftIcons";
-import consultantConsultingImg from "./assets/images/indian_d365_consultant_1790050307568.jpg";
-import industryOpsCardImg from "./assets/images/indian_industry_ops_1790050360620.jpg";
-import globalConsultingTeamImg from "./assets/images/enterprise_consulting_team_1790047798645.jpg";
-import agenticAiImg from "./assets/images/agentic_ai_orchestration_1790754514111.jpg";
+import { PortalAccordion } from "./components/PortalAccordion";
 
 /*
  * Route-level chunks. Now that the address decides what renders, everything that
  * is not the landing view is fetched on demand instead of being parsed before
- * first paint: the sub-pages, the ROI calculator and the two chat surfaces
+ * first paint: the sub-pages and the two chat surfaces
  * (which pull in react-markdown) all leave the initial bundle. Components above
  * the fold on home stay eager so the hero never waits on a second request.
  */
@@ -108,9 +98,6 @@ const PrivacyPolicyPage = lazy(() =>
   import("./components/PrivacyPolicyPage").then((m) => ({
     default: m.PrivacyPolicyPage,
   }))
-);
-const RoiCalculator = lazy(() =>
-  import("./components/RoiCalculator").then((m) => ({ default: m.RoiCalculator }))
 );
 const AiAgentsPage = lazy(() =>
   import("./components/AiAgentsPage").then((m) => ({ default: m.AiAgentsPage }))
@@ -494,12 +481,6 @@ export default function App() {
       return;
     }
 
-    // If target is calculator or estimator, navigate to contact page #calculator
-    if (target === "calculator" || target === "estimator" || target === "#estimator") {
-      handleSelectPage("contact", "calculator");
-      return;
-    }
-
     // Otherwise it is a section id that lives on the home page.
     if (currentPage !== "home") {
       handleSelectPage("home");
@@ -721,7 +702,6 @@ export default function App() {
           <>
             {/* 1. Hero Section */}
             <Hero
-              onOpenCalculator={() => handleNavigate("calculator")}
               onOpenContact={() => handleOpenContact()}
             />
 
@@ -730,250 +710,8 @@ export default function App() {
                 stacked on the certified-practices belt inside the hero. */}
             <LogoMarquee />
 
-            {/* Quick Portal Cards mirroring Coreenact main navigation */}
-            <div className="py-12 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#03131c]">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
-                {/* 1. Services Catalog Card */}
-                <div
-                  onClick={() => handleSelectPage("services")}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all duration-300 cursor-pointer group text-left overflow-hidden flex flex-col h-full"
-                >
-                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={consultantConsultingImg}
-                      alt="Coreenact Microsoft Dynamics 365 Business Central Practice Consultant"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <MicrosoftAppBadge app="business-central" />
-                    </div>
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-bold">
-                      <span>D365 & NAV Migrations</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-sm">
-                        <Briefcase className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition">
-                        Full-Lifecycle Services
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                        Business Central ERP Consulting, NAV cutovers, India GST localization & 24/7 SLAs.
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center text-xs font-bold text-blue-600 dark:text-sky-400">
-                      <span>Explore Service Offerings</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* AI & Autonomous Agents Card */}
-                <div
-                  onClick={() => handleSelectPage("ai-agents")}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-sky-500/50 dark:hover:border-sky-500/50 transition-all duration-300 cursor-pointer group text-left overflow-hidden flex flex-col h-full"
-                >
-                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={agenticAiImg}
-                      alt="Agentic AI, Microsoft Copilot and Autonomous ERP Agents"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <MicrosoftAppBadge app="copilot" />
-                    </div>
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-bold">
-                      <span>Copilot 101 & Studio</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center mb-3 shadow-sm">
-                        <Sparkles className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
-                        AI & Agents
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                        Microsoft Copilot 101 guide, Copilot Studio, autonomous ERP agents & Graph grounding.
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center text-xs font-bold text-sky-600 dark:text-sky-400">
-                      <span>Explore AI & Agents</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Industry Blueprints Card */}
-                <div
-                  onClick={() => handleSelectPage("industries")}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300 cursor-pointer group text-left overflow-hidden flex flex-col h-full"
-                >
-                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={industryOpsCardImg}
-                      alt="Manufacturing and discrete engineering operations with Business Central"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <MicrosoftAppBadge app="power-bi" />
-                    </div>
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-bold">
-                      <span>Industry Frameworks</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3 shadow-sm">
-                        <Factory className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
-                        Industry Solutions
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                        Manufacturing, FMCG, Retail, EdCore education ERP, and cold-chain supply.
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                      <span>View Industry Modules</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. About Coreenact Card */}
-                <div
-                  onClick={() => handleSelectPage("about")}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-purple-500/50 dark:hover:border-purple-500/50 transition-all duration-300 cursor-pointer group text-left overflow-hidden flex flex-col h-full"
-                >
-                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={globalConsultingTeamImg}
-                      alt="Coreenact Microsoft enterprise consulting team in executive session"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <MicrosoftAppBadge app="partner" />
-                    </div>
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-bold">
-                      <span>15+ Years NAV Mastery</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-3 shadow-sm">
-                        <Info className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition">
-                        About Coreenact
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                        5-phase delivery framework, Microsoft partner competencies, and verified track record.
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center text-xs font-bold text-purple-600 dark:text-purple-400">
-                      <span>Our Story & Methodology</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. Resources & Release Wave Roadmap Card */}
-                <div
-                  onClick={() => handleSelectPage("resources")}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all duration-300 cursor-pointer group text-left overflow-hidden flex flex-col h-full"
-                >
-                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
-                      alt="Microsoft Dynamics 365 Business Central Documentation & Release Roadmap"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <MicrosoftAppBadge app="business-central" />
-                    </div>
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-bold">
-                      <span>Release Waves & Docs</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-sm">
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition">
-                        Resources & Updates
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                        Official Microsoft documentation, India GST guides, MB-800 & live release wave roadmaps.
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center text-xs font-bold text-blue-600 dark:text-sky-400">
-                      <span>Explore Resources Hub</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* 5. Contact & Hubs Card */}
-                <div
-                  onClick={() => handleSelectPage("contact")}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-amber-500/50 dark:hover:border-amber-500/50 transition-all duration-300 cursor-pointer group text-left overflow-hidden flex flex-col h-full"
-                >
-                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
-                      alt="Coreenact Lead Microsoft Solutions Architect & Global Delivery Hub"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <MicrosoftAppBadge app="azure" />
-                    </div>
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-bold">
-                      <span>Haryana & Mississauga</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <div className="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center mb-3 shadow-sm">
-                        <Mail className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
-                        Contact & Hubs
-                      </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                        Direct consultation with certified architects. Offices in Haryana & Mississauga.
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center text-xs font-bold text-amber-600 dark:text-amber-400">
-                      <span>Reach Advisory Team</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/* Quick portal row: six destinations as an expanding accordion. */}
+            <PortalAccordion onSelectPage={handleSelectPage} />
 
             {/* 2. Enterprise Solutions & EdCore */}
             <SolutionsGrid
@@ -1095,16 +833,9 @@ export default function App() {
         )}
 
         {currentPage === "contact" && (
-          <>
-            <ContactPage
-              onGroundLocation={handleGroundLocation}
-            />
-            <RoiCalculator
-              onOpenContact={(interest) =>
-                handleOpenContact(interest || "Dynamics 365 Business Central Licensing & ROI")
-              }
-            />
-          </>
+          <ContactPage
+            onGroundLocation={handleGroundLocation}
+          />
         )}
 
         {currentPage === "solutions" && route.kind === "page" && (
