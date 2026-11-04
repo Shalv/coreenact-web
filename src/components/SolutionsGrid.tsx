@@ -19,6 +19,7 @@ import { SOLUTION_PILLARS } from "../data/coreenactData";
 // Only MicrosoftLogo is used directly here now; the product-icon dispatcher
 // that needed the rest moved to data/solutionsMeta with the other shared tables.
 import { MicrosoftLogo } from "./icons/MicrosoftIcons";
+import { Coverflow } from "./premium/Coverflow";
 import {
   PILLAR_BANNER_IMAGES,
   PILLAR_GRADIENTS,
@@ -116,7 +117,6 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
         <div className="space-y-16">
           {currentPillars.map((pillar) => {
             const bannerImage = PILLAR_BANNER_IMAGES[pillar.id] || PILLAR_BANNER_IMAGES["run-transform"];
-            const isFourCards = pillar.items.length === 4;
             // This banner carries its own governance badge, so the "Dynamics 365
             // Core" pill would be repeating what the pillar is already not about.
             const showCoreBadge = pillar.id !== "secure-govern";
@@ -186,143 +186,23 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
                       {pillar.description}
                     </p>
 
-                    {/* Mobile swipe hint for single-line 4-card pillars */}
-                    {isFourCards && (
-                      <div className="flex lg:hidden items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-sky-400">
-                        <span>
-                          {pillar.id === "edcore-solution"
-                            ? "Swipe horizontally to view all 4 institutional modules in a single line →"
-                            : "Swipe horizontally to view all 4 capability modules in a single line →"}
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Capability Item Cards Grid with Images */}
-                    <div
-                      className={
-                        isFourCards
-                          ? "flex lg:grid overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 gap-4 xl:gap-5 snap-x snap-mandatory lg:grid-cols-4 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800"
-                          : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-                      }
-                    >
-                      {pillar.items.map((item, itemIdx) => {
-                        const itemImg =
-                          SOLUTION_ITEM_IMAGES[item.name] ||
-                          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80";
-                        const tag = ITEM_TAGS[item.name] || pillar.badge;
-                        const isEdCore = pillar.id === "edcore-solution";
-
-                        return (
-                          <div
-                            key={itemIdx}
-                            className={`rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden group text-left ${
-                              isFourCards
-                                ? "w-[80vw] sm:w-[290px] lg:w-auto shrink-0 lg:shrink snap-center"
-                                : ""
-                            }`}
-                          >
-                            <div>
-                              {/* Card Image Thumbnail */}
-                              <div
-                                className={`${
-                                  isFourCards ? "h-36 sm:h-40 xl:h-44" : "h-48 sm:h-52"
-                                } w-full overflow-hidden relative bg-slate-900`}
-                              >
-                                <img
-                                  src={itemImg}
-                                  alt={item.name}
-                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                  loading="lazy"
-                                  referrerPolicy="no-referrer"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-                                <div className="absolute top-3 left-3">
-                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-950/80 text-white backdrop-blur-md border border-white/20 shadow-xs">
-                                    <MicrosoftLogo className="w-3 h-3" />
-                                    <span>Microsoft Cloud</span>
-                                  </span>
-                                </div>
-                                <div className="absolute top-3 right-3">
-                                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 shadow-xs backdrop-blur-xs flex items-center gap-1.5">
-                                    {getSolutionItemIcon(item.name)}
-                                    <span>{tag}</span>
-                                  </span>
-                                </div>
-                                <div className="absolute bottom-3 left-4 right-4">
-                                  <h4
-                                    className={`text-white font-extrabold ${
-                                      isFourCards ? "text-sm sm:text-base" : "text-sm sm:text-base xl:text-lg"
-                                    } drop-shadow-sm leading-snug`}
-                                  >
-                                    {item.name}
-                                  </h4>
-                                </div>
-                              </div>
-
-                              {/* Card Body */}
-                              <div
-                                className={`${
-                                  isFourCards ? "p-4 sm:p-4.5 xl:p-5" : "p-5 sm:p-6"
-                                } space-y-3.5 sm:space-y-4`}
-                              >
-                                <p
-                                  className={`text-xs ${
-                                    isFourCards ? "sm:text-xs xl:text-sm" : "sm:text-sm"
-                                  } text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3`}
-                                >
-                                  {item.description}
-                                </p>
-
-                                <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                                  {item.features.map((feat, fIdx) => (
-                                    <div
-                                      key={fIdx}
-                                      className={`flex items-center gap-2 ${
-                                        isFourCards ? "text-xs" : "text-xs sm:text-sm"
-                                      } text-slate-700 dark:text-slate-300 font-medium`}
-                                    >
-                                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                                      <span className="truncate">{feat}</span>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-
-                            <div
-                              className={`${
-                                isFourCards ? "p-4 sm:p-4.5 xl:p-5" : "p-5 sm:p-6"
-                              } pt-0 space-y-2.5`}
-                            >
-                              {/* Each module is a page of its own, so the card
-                                  offers the way onto it before the pitch. */}
-                              {onOpenItem && (
-                                <button
-                                  onClick={() => onOpenItem(solutionItemSlug(item.name))}
-                                  className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer group/more shadow-xs"
-                                >
-                                  <span className="truncate">See More</span>
-                                  <ArrowRight className="w-3.5 h-3.5 group-hover/more:translate-x-1 transition-transform shrink-0" />
-                                </button>
-                              )}
-                              <button
-                                onClick={() =>
-                                  onSelectSolution(`${pillar.title} - ${item.name}`)
-                                }
-                                className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-700 dark:text-sky-300 hover:text-blue-800 text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center justify-center gap-1.5 cursor-pointer group/btn"
-                              >
-                                <span className="truncate">
-                                  {isEdCore
-                                    ? "Discuss EdCore"
-                                    : "Discuss Architecture"}
-                                </span>
-                                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform shrink-0" />
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+                    {/* Capability items as a 3D coverflow deck: one module faces the
+                        visitor square on, the rest hinge away in depth. Drag, arrows,
+                        dots or a tap on a side card all drive the same position. */}
+                    <Coverflow
+                      ariaLabel={`${pillar.title} solution modules`}
+                      labels={pillar.items.map((item) => item.name)}
+                      swipeHint="Drag a card, or tap the one beside it to bring it forward"
+                      cards={pillar.items.map((item) => (
+                        <SolutionCapabilityCard
+                          key={item.name}
+                          item={item}
+                          pillar={pillar}
+                          onSelectSolution={onSelectSolution}
+                          onOpenItem={onOpenItem}
+                        />
+                      ))}
+                    />
 
                     {/* Every pillar is a dedicated page at /solutions/:slug. */}
                     {onOpenPillar && (
@@ -379,3 +259,100 @@ export const SolutionsGrid: React.FC<SolutionsGridProps> = ({
   );
 };
 
+
+type Pillar = (typeof SOLUTION_PILLARS)[number];
+type SolutionItem = Pillar["items"][number];
+
+/**
+ * One capability module as a coverflow card: the artwork with its title sitting
+ * in the image, the four promises that matter, then the two ways forward. Every
+ * card is built to the same measure so the deck reads as a regular stack.
+ */
+const SolutionCapabilityCard: React.FC<{
+  item: SolutionItem;
+  pillar: Pillar;
+  onSelectSolution: (solutionTitle: string) => void;
+  onOpenItem?: (slug: string) => void;
+}> = ({ item, pillar, onSelectSolution, onOpenItem }) => {
+  const itemImg =
+    SOLUTION_ITEM_IMAGES[item.name] ||
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80";
+  const tag = ITEM_TAGS[item.name] || pillar.badge;
+  const isEdCore = pillar.id === "edcore-solution";
+
+  return (
+    <article className="rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-950/10 flex flex-col overflow-hidden group text-left">
+      {/* Card Image Thumbnail */}
+      <div className="h-40 sm:h-44 w-full overflow-hidden relative bg-slate-900">
+        <img
+          src={itemImg}
+          alt={item.name}
+          className="w-full h-full object-cover"
+          loading="lazy"
+          draggable={false}
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+        <div className="absolute top-3 left-3">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-950/80 text-white backdrop-blur-md border border-white/20 shadow-xs">
+            <MicrosoftLogo className="w-3 h-3" />
+            <span>Microsoft Cloud</span>
+          </span>
+        </div>
+        <div className="absolute top-3 right-3">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 shadow-xs backdrop-blur-xs flex items-center gap-1.5">
+            {getSolutionItemIcon(item.name)}
+            <span>{tag}</span>
+          </span>
+        </div>
+        <div className="absolute bottom-3 left-4 right-4">
+          <h4 className="text-white font-extrabold text-sm sm:text-base drop-shadow-sm leading-snug">
+            {item.name}
+          </h4>
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="p-4 sm:p-5 space-y-3.5">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+          {item.description}
+        </p>
+
+        <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          {item.features.map((feat, fIdx) => (
+            <div
+              key={fIdx}
+              className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span className="truncate">{feat}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 space-y-2.5">
+        {/* Each module is a page of its own, so the card offers the way onto it
+            before the pitch. */}
+        {onOpenItem && (
+          <button
+            onClick={() => onOpenItem(solutionItemSlug(item.name))}
+            className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer group/more shadow-xs"
+          >
+            <span className="truncate">See More</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover/more:translate-x-1 transition-transform shrink-0" />
+          </button>
+        )}
+        <button
+          onClick={() => onSelectSolution(`${pillar.title} - ${item.name}`)}
+          className="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-700 dark:text-sky-300 hover:text-blue-800 text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center justify-center gap-1.5 cursor-pointer group/btn"
+        >
+          <span className="truncate">
+            {isEdCore ? "Discuss EdCore" : "Discuss Architecture"}
+          </span>
+          <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform shrink-0" />
+        </button>
+      </div>
+    </article>
+  );
+};
