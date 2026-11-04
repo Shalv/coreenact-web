@@ -684,15 +684,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleLink("contact", "calculator")}
-                  className="hover:text-amber-700 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group text-amber-700 dark:text-amber-300/90 font-medium"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  <span>BC Migration & ROI Estimator</span>
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => handleLink("case-studies")}
                   className="hover:text-emerald-600 dark:hover:text-cyan-300 transition text-left cursor-pointer flex items-center gap-2 group"
                 >

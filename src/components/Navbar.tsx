@@ -248,10 +248,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-semibold text-[11px] text-violet-700 dark:text-violet-300 px-glass px-hairline whitespace-nowrap shrink-0">
-              <Sparkles className="w-3 h-3 animate-float" />
-              <span>AI &amp; Agents live</span>
-            </span>
             <a
               href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
               className="inline-flex items-center gap-1 text-slate-900 dark:text-slate-100 hover:text-blue-700 dark:hover:text-sky-400 font-mono font-bold transition whitespace-nowrap"

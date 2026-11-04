@@ -85,7 +85,7 @@ export const PAGE_DESCRIPTIONS: Record<PageType, string> = {
   about: "How Coreenact works: a five-phase delivery framework, Microsoft partner competencies, leadership, global delivery centres in Haryana, India and Mississauga, Canada, and the enterprise engagements that ran through it.",
   "case-studies": "Enterprise engagement outcomes with measured results: NAV-to-Business Central migrations, GST localization, cold-chain distribution, manufacturing costing and education ERP rollouts.",
   resources: "Curated Microsoft documentation, release wave roadmaps, India GST and e-Invoicing guides, MB-800 certification material and Business Central licensing references.",
-  contact: "Talk to a Dynamics 365 Business Central architect in India or Canada: offices, direct line, project enquiry form and an ROI estimator for licensing and implementation cost.",
+  contact: "Talk to a Dynamics 365 Business Central architect in India or Canada: offices, direct line and the project enquiry form.",
   "privacy-policy": "How Coreenact handles personal data on this website: enquiry forms, live chat, browser local storage, lawful basis, retention periods, sub-processors and how to exercise your privacy rights.",
 };
 
