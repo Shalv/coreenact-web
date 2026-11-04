@@ -4,14 +4,14 @@ import { useMotionReduced } from "../../lib/motion";
 /**
  * HeroFilm
  * ---------------------------------------------------------------------------
- * The ground the fold stands on: one continuous clip of ambient light, laid full
- * bleed behind the process drawing and pushed so slowly that the loop is never
- * found. It is treated as a light plate rather than as footage - no subject, no
- * faces, nothing that competes with a headline - and it is not opaque, so the
- * tint the site backdrop is drifting underneath keeps coming through it.
+ * The ground the fold stands on: one continuous night field, laid full bleed and
+ * pushed so slowly that the loop is never found. It is a dark render - a form
+ * turning in low light, no subject to read, no face to follow - so the caption
+ * can sit across the whole width of it and still hold contrast, and the washes
+ * above it in HeroStage are what settle the middle for the words.
  *
  * Three manners, because a background clip is a bill the visitor pays:
- *   - reduced motion  : holds on its first frame, which is a still glow anyway
+ *   - reduced motion  : holds on its first frame, which is a still field anyway
  *   - off screen      : paused, so nothing is decoded once the fold has left
  *   - no JavaScript    : never plays at all (autoPlay is set by React)
  */

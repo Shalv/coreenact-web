@@ -76,16 +76,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
   return (
     <>
       {/* =========================================================================
-          HERO: a full-bleed stage. The ground is one continuous clip of ambient
-          light laid over the site's own fixed backdrop, so the fold shares one
-          space with every other route but is lit harder. Nothing is drawn on it -
-          the caption takes the whole width of the site and carries the movement
-          itself, one gesture, one screen.
+          HERO: a full-bleed stage, and the one fold on the site that is not in the
+          lit white room. Its ground is a night field - a slow, dark render laid
+          full bleed and run near-opaque - so the section carries its own base and
+          wears the `dark` class, which puts the whole caption on the dark palette
+          the design system already defines: white ink, sky accents, the brand line
+          in its light gradient. Nothing is drawn on the field; the caption takes
+          the whole width of the site and carries the movement itself, one gesture,
+          one screen.
           ========================================================================= */}
       <section
         id="hero"
         ref={heroRef}
-        className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden pt-28 pb-6 text-left sm:pt-32 lg:pt-32"
+        className="dark px-hero-dark relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden pt-28 pb-6 text-left sm:pt-32 lg:pt-32"
       >
         <HeroStage />
 
