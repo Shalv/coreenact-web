@@ -243,7 +243,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                       Extensive
                     </span>
                     <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
-                      Digiatl Transformation
+                      Digital Transformation
                     </span>
                   </motion.div>
                   <motion.div {...riseIn(2.39)} className="flex items-baseline gap-2">

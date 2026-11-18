@@ -121,6 +121,11 @@ const ConsultantReplyPortal = lazy(() =>
     default: m.ConsultantReplyPortal,
   }))
 );
+const EnterpriseArchitecture3D = lazy(() =>
+  import("./components/EnterpriseArchitecture3D").then((m) => ({
+    default: m.EnterpriseArchitecture3D,
+  }))
+);
 
 /**
  * Reserves roughly the height of a page while its chunk arrives. Lighthouse
@@ -713,6 +718,21 @@ export default function App() {
               onOpenContact={handleOpenContact}
               onSelectPage={handleSelectPage}
             />
+
+            {/* 1c. Interactive Three.js 3D Enterprise Architecture Studio */}
+            <Suspense
+              fallback={
+                <div
+                  className="h-[620px] w-full border-t border-slate-200/80 bg-[#e9f0f0] sm:h-[680px] lg:h-[760px]"
+                  aria-label="Loading 3D Enterprise Architecture Studio"
+                />
+              }
+            >
+              <EnterpriseArchitecture3D
+                onOpenService={handleOpenService}
+                onOpenContact={handleOpenContact}
+              />
+            </Suspense>
 
             {/* Logo wall. It lands after the Blueprint studio section, so it
                 reads as evidence following the demo rather than a second ticker
