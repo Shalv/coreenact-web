@@ -29,7 +29,7 @@ import type { VisibilitySnapshotRequest } from "./digitalPresenceAgent.js";
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3001;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
@@ -943,7 +943,7 @@ app.post("/api/live-chat/message", async (req, res) => {
       }
     }
 
-    const host = req.get("host") || "localhost:3001";
+    const host = req.get("host") || "localhost:3000";
     const protocol = req.protocol === "https" || req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
     const replyLink = `${protocol}://${host}?replySession=${sessionId}`;
 
@@ -1986,6 +1986,9 @@ app.post("/api/generate-image", async (req, res) => {
     }
 
     const ai = getGenAI();
+    if (!ai) {
+      return res.status(503).json({ error: "GEMINI_API_KEY is not configured." });
+    }
 
     // Use gemini-3-pro-image-preview per instruction
     const response = await ai.models.generateContent({
@@ -2047,6 +2050,9 @@ app.post("/api/generate-video", async (req, res) => {
     } = req.body;
 
     const ai = getGenAI();
+    if (!ai) {
+      return res.status(503).json({ error: "GEMINI_API_KEY is not configured." });
+    }
 
     const videoParams: any = {
       model: "veo-3.1-fast-generate-preview",
@@ -2090,6 +2096,9 @@ app.post("/api/video-status", async (req, res) => {
     }
 
     const ai = getGenAI();
+    if (!ai) {
+      return res.status(503).json({ error: "GEMINI_API_KEY is not configured." });
+    }
     const op = new GenerateVideosOperation();
     op.name = operationName;
 

@@ -60,7 +60,7 @@ export const LogoMarquee: React.FC = () => {
     >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <p className="text-center text-[11px] font-mono uppercase tracking-[0.32em] text-slate-500 dark:text-slate-400">
-          Microsoft stack · Certified delivery
+          Enterprise platforms · Certified delivery
         </p>
       </div>
 

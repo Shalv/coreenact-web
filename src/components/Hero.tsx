@@ -2,7 +2,6 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronRight, Layers } from "lucide-react";
 import { MagneticButton } from "./premium/MagneticButton";
-import { HeroStage } from "./premium/HeroStage";
 import { HeroHeading } from "./premium/HeroHeading";
 import { CountUp } from "./premium/CountUp";
 import { EASE, useMotionReduced } from "../lib/motion";
@@ -76,21 +75,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
   return (
     <>
       {/* =========================================================================
-          HERO: a full-bleed stage, and the one fold on the site that is not in the
-          lit white room. Its ground is a night field - a slow, dark render laid
-          full bleed and run near-opaque - so the section carries its own base and
-          wears the `dark` class, which puts the whole caption on the dark palette
-          the design system already defines: white ink, sky accents, the brand line
-          in its light gradient. Nothing is drawn on the field; the caption takes
-          the whole width of the site and carries the movement itself, one gesture,
-          one screen.
+          HERO: clear white background with high-contrast dark typography.
           ========================================================================= */}
       <section
         id="hero"
         ref={heroRef}
-        className="dark px-hero-dark relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden pt-28 pb-6 text-left sm:pt-32 lg:pt-32"
+        className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-[#ffffff] pt-28 pb-6 text-left sm:pt-32 lg:pt-32"
       >
-        <HeroStage />
 
         {/* The fold's container is wider than the rest of the site on purpose:
             every other route stops at 1480px, the hero is given 1760px so the
@@ -124,16 +115,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
               >
                 <motion.span
                   {...drawIn(0.2, "right")}
-                  className="h-px w-8 bg-gradient-to-r from-transparent to-blue-600/35 sm:w-12 dark:to-sky-300/70"
+                  className="h-px w-8 bg-gradient-to-r from-transparent to-blue-600/45 sm:w-12"
                 />
-                <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-blue-900/70 dark:text-sky-100/75">
+                <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
                   Design Intelligence
-                  <span className="mx-2 text-slate-400 dark:text-white/45">/</span>
+                  <span className="mx-2 text-slate-400">/</span>
                   By Coreenact
                 </span>
                 <motion.span
                   {...drawIn(0.2, "left")}
-                  className="h-px w-8 bg-gradient-to-l from-transparent to-blue-600/35 sm:w-12 dark:to-sky-300/70"
+                  className="h-px w-8 bg-gradient-to-l from-transparent to-blue-600/45 sm:w-12"
                 />
               </motion.div>
 
@@ -165,14 +156,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
               <div className="px-hero-desc mx-auto max-w-2xl space-y-3">
                 <motion.p
                   {...fadeIn(1.45)}
-                  className="text-base font-medium leading-relaxed text-slate-700 sm:text-[1.05rem] dark:text-slate-100"
+                  className="text-base font-medium leading-relaxed text-slate-800 sm:text-[1.05rem]"
                 >
                   At Coreenact, Design Intelligence is built upon the belief that AI should unlock
                   human expertise and operational velocity, not replace it.
                 </motion.p>
                 <motion.p
                   {...fadeIn(1.6)}
-                  className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300"
+                  className="text-sm leading-relaxed text-slate-600 sm:text-base"
                 >
                   We combine two decades of enterprise solution architecture with modern
                   generative AI agents and Business Central cloud migrations to help businesses
@@ -197,9 +188,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
 
                 <button
                   onClick={scrollToSolutions}
-                  className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-slate-700 transition-colors hover:text-blue-700 cursor-pointer dark:text-slate-200 dark:hover:text-white"
+                  className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-slate-800 transition-colors hover:text-blue-600 cursor-pointer"
                 >
-                  <Layers className="w-4 h-4 text-blue-600 dark:text-sky-300" />
+                  <Layers className="w-4 h-4 text-blue-600" />
                   <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-current">
                     Explore Solutions &amp; Add-ons
                   </span>
@@ -208,7 +199,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                 {onOpenCalculator && (
                   <button
                     onClick={onOpenCalculator}
-                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-blue-700 cursor-pointer dark:text-slate-300 dark:hover:text-white"
+                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600 cursor-pointer"
                   >
                     <span>Calculate Migration ROI</span>
                     <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -229,17 +220,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
               <div className="px-hero-proof relative w-full pt-6">
                 <motion.span
                   {...drawIn(2.05, "center")}
-                  className="absolute inset-x-0 top-0 h-px bg-slate-200 dark:bg-white/12"
+                  className="absolute inset-x-0 top-0 h-px bg-slate-200"
                 />
                 <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:justify-between">
                   <motion.div {...riseIn(2.15)} className="flex items-baseline gap-2">
                     <CountUp
-                      value={20}
+                      value={12}
                       suffix="+"
-                      className="px-display px-figures text-3xl font-bold text-slate-900 dark:text-white"
+                      className="px-display px-figures text-3xl font-bold text-slate-900"
                     />
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 sm:text-xs dark:text-slate-300">
-                      Years Microsoft practice
+                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
+                      Years
                     </span>
                   </motion.div>
                   <motion.div {...riseIn(2.27)} className="flex items-baseline gap-2">
@@ -248,16 +239,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
                         stays the numerals' 8px - .px-display tracks -0.045em, but
                         the trailing space it costs is not part of the ink, so the
                         word and the figures leave the same measure behind them. */}
-                    <span className="px-display text-3xl font-bold text-slate-900 dark:text-white">
+                    <span className="px-display text-3xl font-bold text-slate-900">
                       Extensive
                     </span>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 sm:text-xs dark:text-slate-300">
-                      Business Central modules
+                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
+                      Digiatl Transformation
                     </span>
                   </motion.div>
                   <motion.div {...riseIn(2.39)} className="flex items-baseline gap-2">
-                    <span className="px-display px-figures text-3xl font-bold text-slate-900 dark:text-white">24/7</span>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500 sm:text-xs dark:text-slate-300">
+                    <span className="px-display px-figures text-3xl font-bold text-slate-900">24/7</span>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
                       Managed support
                     </span>
                   </motion.div>
@@ -280,18 +271,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) =
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: reduced ? 0 : 2.6 }}
-            className="px-scroll-cue group mt-8 flex items-center justify-center gap-3 text-slate-500 transition-colors hover:text-slate-900 sm:mt-12 dark:text-slate-300 dark:hover:text-white"
+            className="px-scroll-cue group mt-8 flex items-center justify-center gap-3 text-slate-600 transition-colors hover:text-slate-900 sm:mt-12"
             aria-label="Scroll to the solutions and add-ons section"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] transition-colors group-hover:text-blue-700 dark:group-hover:text-white">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] transition-colors group-hover:text-blue-600">
               Scroll
             </span>
             {/* The only loop left in the fold, and it earns its place: a pulse
                 travelling down the rule is the one thing here that points at the
                 rest of the page rather than at itself. Under reduced motion the
                 keyframe rests at its end state, which is nothing but the rule. */}
-            <span className="relative h-px w-24 overflow-hidden bg-gradient-to-r from-slate-300 to-transparent sm:w-32 dark:from-white/30">
-              <span className="animate-scroll-cue-h absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-transparent via-blue-600 to-indigo-500 dark:via-sky-300 dark:to-blue-400" />
+            <span className="relative h-px w-24 overflow-hidden bg-gradient-to-r from-slate-300 to-transparent sm:w-32">
+              <span className="animate-scroll-cue-h absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-transparent via-blue-600 to-indigo-500" />
             </span>
           </motion.a>
         </div>
