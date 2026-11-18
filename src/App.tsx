@@ -4,10 +4,7 @@ import { Hero } from "./components/Hero";
 import { CoreCapabilitiesSection } from "./components/CoreCapabilitiesSection";
 import { SolutionsGrid } from "./components/SolutionsGrid";
 import { CaseStudies } from "./components/CaseStudies";
-import { GlobalHubs } from "./components/GlobalHubs";
-import { TechStackShowcase } from "./components/TechStackShowcase";
 import { Footer } from "./components/Footer";
-import { DiscoveryCtaBand } from "./components/DiscoveryCtaBand";
 import { ContactModal } from "./components/ContactModal";
 import { AddonsSuiteSection } from "./components/AddonsSuiteSection";
 import { AddonDetailModal } from "./components/AddonDetailModal";
@@ -714,11 +711,6 @@ export default function App() {
               onSelectPage={handleSelectPage}
             />
 
-            {/* Logo wall. It lands after the Blueprint studio section, so it
-                reads as evidence following the demo rather than a second ticker
-                stacked on the certified-practices belt inside the hero. */}
-            <LogoMarquee />
-
             {/* Quick portal row: six destinations as an expanding accordion. */}
             <PortalAccordion onSelectPage={handleSelectPage} />
 
@@ -731,17 +723,8 @@ export default function App() {
               excludePillarIds={["scale-localize", "secure-govern"]}
             />
 
-            {/* 3b. Interactive Real Microsoft Technology Stack Showcase */}
-            <TechStackShowcase onOpenContact={() => handleOpenContact()} />
-
-            {/* 7. Global Hubs & Delivery Centers */}
-            <GlobalHubs
-              onGroundLocation={handleGroundLocation}
-              onOpenContact={() => handleOpenContact()}
-            />
-
-            {/* 8. Discovery call band - the last conversion point before the footer */}
-            <DiscoveryCtaBand onOpenContact={handleOpenContact} />
+            {/* Enterprise platforms & certified delivery matrix before footer */}
+            <LogoMarquee />
           </>
         )}
 

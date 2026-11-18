@@ -11,6 +11,7 @@ import { SERVICES_CATALOG } from "../data/coreenactData";
 import { SERVICE_MS_APP, getServiceIcon } from "../data/solutionsMeta";
 import { ServiceItem } from "../types";
 import { MicrosoftAppBadge, MicrosoftLogo } from "./icons/MicrosoftIcons";
+import { TechStackShowcase } from "./TechStackShowcase";
 
 interface ServicesPageProps {
   onOpenContact: () => void;
@@ -55,7 +56,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   };
 
   return (
-    <div className="py-12 sm:py-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
+    <>
+      <div className="py-12 sm:py-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
@@ -292,6 +294,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           })}
         </div>
       </div>
-    </div>
+      </div>
+
+      {/* Microsoft Cloud Ecosystem: Enterprise Architecture & Technology Stack */}
+      <TechStackShowcase onOpenContact={onOpenContact} />
+    </>
   );
 };
