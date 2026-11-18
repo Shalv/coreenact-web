@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { CoreCapabilitiesSection } from "./components/CoreCapabilitiesSection";
 import { SolutionsGrid } from "./components/SolutionsGrid";
 import { CaseStudies } from "./components/CaseStudies";
 import { GlobalHubs } from "./components/GlobalHubs";
@@ -703,6 +704,14 @@ export default function App() {
             {/* 1. Hero Section */}
             <Hero
               onOpenContact={() => handleOpenContact()}
+            />
+
+            {/* 1b. Core Capabilities & Multi-Platform Services */}
+            <CoreCapabilitiesSection
+              onOpenService={handleOpenService}
+              onOpenServicesCatalog={() => handleSelectPage("services")}
+              onOpenContact={handleOpenContact}
+              onSelectPage={handleSelectPage}
             />
 
             {/* Logo wall. It lands after the Blueprint studio section, so it

@@ -475,6 +475,35 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     ],
   },
   {
+    id: "it-infrastructure",
+    image: "/images/dynamics_365_core_erp_1790754528919.jpg",
+    title: "IT Infrastructure & Cloud Engineering",
+    subtitle: "Hybrid & Multi-Cloud Architecture, Network Modernization & 24/7 NOC Operations",
+    badge: "Infrastructure",
+    iconName: "Server",
+    color: "from-slate-700 to-blue-700",
+    description:
+      "Design, modernize, and operate resilient IT foundations across Azure, AWS, and on-premise data centers. We engineer high-availability servers, secure networks, disaster recovery, and continuous infrastructure operations.",
+    phases: [
+      "Infrastructure Discovery, Capacity Audit & Topology Mapping",
+      "Cloud & Hybrid Landing Zone Architecture (Azure, AWS & On-Premises)",
+      "Network Segmentation, Server Consolidation & Identity Integration",
+      "Automated Backup, Failover & Disaster Recovery Validation",
+      "24/7 NOC Monitoring, Patch Management & SLA Operations",
+    ],
+    deliverables: [
+      "Resilient multi-cloud or hybrid infrastructure blueprint",
+      "Zero-downtime server, storage & virtualization migration runbooks",
+      "Tested Business Continuity & Disaster Recovery (BCDR) playbooks",
+      "24/7 infrastructure telemetry, patching & incident response SLA",
+    ],
+    benefits: [
+      "99.95% infrastructure availability with tested failover readiness",
+      "Predictable cloud and hardware spend through right-sized compute",
+      "Unified security and operational visibility across every site and cloud",
+    ],
+  },
+  {
     id: "digital-marketing",
     image:
       "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80",

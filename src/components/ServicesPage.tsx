@@ -65,11 +65,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
           Enterprise Services for the{" "}
           <span className="text-[#093c56] dark:text-sky-400">
-            Microsoft Cloud
+            Modern Digital Core
           </span>
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-          From turnkey Microsoft Dynamics 365 Business Central implementations and legacy NAV migrations to 24/7 SLA managed care and India statutory compliance, we provide full-lifecycle enterprise engineering.
+          From ERP implementation, independent health audits, and cloud migrations to cybersecurity governance, IT infrastructure engineering, and 24/7 managed care, we deliver full-lifecycle enterprise technology services.
         </p>
       </div>
 

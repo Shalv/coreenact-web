@@ -9,6 +9,7 @@ import {
   Headphones,
   TrendingUp,
   Layers,
+  Server,
 } from "lucide-react";
 import {
   BusinessCentralIcon,
@@ -169,6 +170,7 @@ export const SERVICE_MS_APP: Record<
   "india-localization": "business-central",
   "security-governance": "azure",
   "managed-services": "partner",
+  "it-infrastructure": "azure",
   "digital-marketing": "power-bi",
 };
 
@@ -191,6 +193,8 @@ export const getServiceIcon = (iconName: string, className = "w-5 h-5") => {
       return <Headphones className={className} />;
     case "TrendingUp":
       return <TrendingUp className={className} />;
+    case "Server":
+      return <Server className={className} />;
     default:
       return <Layers className={className} />;
   }
