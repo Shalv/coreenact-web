@@ -12,6 +12,10 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { PageType } from "../types";
+import erpConsultingImg from "../assets/images/erp_implementation_consulting_1794976148173.jpg";
+import erpAuditImg from "../assets/images/erp_audit_diagnostics_1794976148271.jpg";
+import cybersecurityImg from "../assets/images/cybersecurity_governance_shield_1794976148943.jpg";
+import cloudInfraImg from "../assets/images/cloud_infrastructure_noc_1794976150229.jpg";
 
 interface CoreCapabilitiesSectionProps {
   onOpenService: (serviceId: string) => void;
@@ -30,6 +34,8 @@ interface CapabilityPillar {
   outcome: string;
   spanClass: string;
   featured?: boolean;
+  image: string;
+  imageAlt: string;
   Icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -50,6 +56,8 @@ const CORE_CAPABILITIES: CapabilityPillar[] = [
     outcome: "40% faster go-live cycles with unified finance, supply chain, and inventory.",
     spanClass: "lg:col-span-7",
     featured: true,
+    image: erpConsultingImg,
+    imageAlt: "Solution architects reviewing a multi-entity cloud ERP implementation roadmap",
     Icon: Briefcase,
   },
   {
@@ -67,6 +75,8 @@ const CORE_CAPABILITIES: CapabilityPillar[] = [
     ],
     outcome: "Average 18% licensing savings and measurable system speed recovery.",
     spanClass: "lg:col-span-5",
+    image: erpAuditImg,
+    imageAlt: "Enterprise systems diagnostic workstation displaying database and API latency telemetry",
     Icon: ShieldCheck,
   },
   {
@@ -84,6 +94,8 @@ const CORE_CAPABILITIES: CapabilityPillar[] = [
     ],
     outcome: "Continuous protection and audit-ready governance across finance and IT.",
     spanClass: "lg:col-span-5",
+    image: cybersecurityImg,
+    imageAlt: "Enterprise security operations center monitoring zero-trust identity access nodes",
     Icon: Lock,
   },
   {
@@ -102,6 +114,8 @@ const CORE_CAPABILITIES: CapabilityPillar[] = [
     outcome: "99.95% infrastructure availability with tested failover resilience.",
     spanClass: "lg:col-span-7",
     featured: true,
+    image: cloudInfraImg,
+    imageAlt: "Modern hybrid cloud data center and 24/7 network operations center corridor",
     Icon: Server,
   },
 ];
@@ -204,68 +218,86 @@ export const CoreCapabilitiesSection: React.FC<CoreCapabilitiesSectionProps> = (
             return (
               <article
                 key={cap.serviceId}
-                className={`${cap.spanClass} flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#f7fafb] p-6 sm:p-8 transition-colors hover:border-blue-600/40`}
+                className={`${cap.spanClass} group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#f7fafb] transition-all duration-300 hover:border-blue-600/40 hover:shadow-lg`}
               >
-                <div>
-                  <div className="mb-5 flex items-start justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2.5 text-xs font-mono font-semibold text-slate-500">
-                        <span className="text-blue-600">{cap.number}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{cap.scope}</span>
-                      </div>
-                      <h3 className="font-heading text-xl font-bold text-slate-900 sm:text-2xl">
-                        {cap.title}
-                      </h3>
-                    </div>
+                {/* Card Visual Header */}
+                <div className="relative h-48 w-full overflow-hidden bg-slate-900 sm:h-56">
+                  <img
+                    src={cap.image}
+                    alt={cap.imageAlt}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
 
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-blue-600">
-                      <Icon className="h-5 w-5" />
+                  <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-slate-950/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm">
+                      <span className="text-[#a5d548]">{cap.number}</span>
+                      <span className="hidden sm:inline text-slate-200">{cap.scope}</span>
+                    </span>
+
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/95 text-blue-600 shadow-xs">
+                      <Icon className="h-4 w-4" />
                     </div>
                   </div>
 
-                  <p className="mb-6 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                    {cap.summary}
-                  </p>
-
-                  <ul
-                    className={`mb-6 grid gap-2.5 ${
-                      cap.featured ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
-                    }`}
-                  >
-                    {cap.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-slate-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="absolute bottom-3.5 left-4 right-4 sm:left-6 sm:right-6">
+                    <h3 className="font-heading text-xl font-bold text-white drop-shadow-sm sm:text-2xl">
+                      {cap.title}
+                    </h3>
+                  </div>
                 </div>
 
-                <div className="border-t border-slate-200/80 pt-5">
-                  <p className="mb-4 text-xs font-medium text-slate-600">
-                    <span className="font-semibold text-slate-900">Outcome: </span>
-                    {cap.outcome}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onOpenService(cap.serviceId)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 cursor-pointer whitespace-nowrap"
+                {/* Card Body */}
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                  <div>
+                    <p className="mb-2 font-mono text-[11px] font-semibold text-slate-500 sm:hidden">
+                      {cap.scope}
+                    </p>
+                    <p className="mb-6 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                      {cap.summary}
+                    </p>
+
+                    <ul
+                      className={`mb-6 grid gap-2.5 ${
+                        cap.featured ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+                      }`}
                     >
-                      <span>Explore Practice</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onOpenContact(cap.title)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 underline-offset-4 hover:text-blue-600 hover:underline cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Request Scoping</span>
-                    </button>
+                      {cap.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-slate-700"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="border-t border-slate-200/80 pt-5">
+                    <p className="mb-4 text-xs font-medium text-slate-600">
+                      <span className="font-semibold text-slate-900">Outcome: </span>
+                      {cap.outcome}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => onOpenService(cap.serviceId)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 cursor-pointer whitespace-nowrap"
+                      >
+                        <span>Explore Practice</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onOpenContact(cap.title)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 underline-offset-4 hover:text-blue-600 hover:underline cursor-pointer whitespace-nowrap"
+                      >
+                        <span>Request Scoping</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
