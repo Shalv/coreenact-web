@@ -83,7 +83,7 @@ export const ConsultantReplyPortal: React.FC<ConsultantReplyPortalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-sm sm:text-base">Reply to {visitorName}</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
               </div>
               <div className="text-[11px] text-emerald-100/90 font-mono flex items-center gap-2">
                 <span>Session #{sessionId.slice(-8)}</span>

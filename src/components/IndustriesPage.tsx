@@ -40,18 +40,17 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
     <div className="py-12 sm:py-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Factory className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
-          <span>Industry Solutions</span>
-        </div>
+        <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#093c56] dark:text-[#00bceb]">
+          Industry Blueprints &middot; Dynamics 365 Business Central
+        </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
-          Tailored ERP & AI for Your{" "}
+          Vertical blueprints built on{" "}
           <span className="text-[#093c56] dark:text-sky-400">
-            Specific Operating Model
+            Business Central
           </span>
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-          Generic ERP templates fail because every industry operates with distinct economics, compliance mandates, and supply chain constraints. We configure Microsoft Dynamics 365 to fit your exact reality.
+          Pre-configured charts of accounts, shop-floor routing, batch traceability, India GST rules, and campus finance workflows engineered directly on Microsoft Dynamics 365 Business Central.
         </p>
       </div>
 
@@ -86,27 +85,28 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="rounded-3xl p-[2px] bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-xl mb-16 overflow-hidden"
+        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm mb-16 overflow-hidden"
       >
-        <div className="rounded-[22px] bg-white dark:bg-slate-900 overflow-hidden">
+        <div>
           {/* Industry photo banner - Increased Height */}
           <div className="h-72 sm:h-96 md:h-[460px] lg:h-[500px] w-full relative overflow-hidden bg-slate-900 group">
             <img
               src={INDUSTRY_IMAGES[activeIndustry.id]}
               alt={`${activeIndustry.name} industry`}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              referrerPolicy="no-referrer"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent" />
             <div className="absolute top-5 left-5 z-10">
               <MicrosoftAppBadge app={INDUSTRY_MS_APP[activeIndustry.id] || "business-central"} size="md" />
             </div>
-            <span className="absolute top-5 right-5 inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3.5 py-1.5 rounded-full shadow-md backdrop-blur-xs">
+            <span className="absolute top-5 right-5 inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3 py-1 rounded-md shadow-md backdrop-blur-xs">
               <MicrosoftLogo className="w-4 h-4" />
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Built on Dynamics 365</span>
+              <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Built on Dynamics 365 Business Central</span>
             </span>
             <div className="absolute bottom-6 left-6 sm:left-10 right-6">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-500/80 text-white mb-2 backdrop-blur-xs shadow-sm">
-                Operational Framework
+              <span className="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-[#093c56]/90 text-white mb-2 backdrop-blur-xs shadow-sm">
+                Industry Blueprint
               </span>
               <h2 className="text-white text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading drop-shadow-md">
                 {activeIndustry.name}
@@ -245,7 +245,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                   <MicrosoftAppBadge app={INDUSTRY_MS_APP[ind.id] || "business-central"} size="sm" />
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-slate-900/90 text-blue-700 dark:text-sky-300 shadow-xs backdrop-blur-xs">
+                  <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white/90 dark:bg-slate-900/90 text-blue-700 dark:text-sky-300 shadow-xs backdrop-blur-xs font-mono tabular-nums">
                     {ind.resultMetric.value}
                   </span>
                 </div>

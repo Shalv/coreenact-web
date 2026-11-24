@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, CheckCircle2, ShieldCheck, ArrowRight, Mail, User, Building } from "lucide-react";
 import confetti from "canvas-confetti";
+import { useSiteContent } from "../context/SiteContentContext";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -14,6 +15,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   onClose,
   initialInterest,
 }) => {
+  const { cms } = useSiteContent();
+  const companyName = cms.branding.companyName || "Coreenact";
+  const contactEmail = cms.contact.email || "info@coreenact.com";
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusInfo, setStatusInfo] = useState<{
@@ -121,7 +125,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     Schedule Business Central Review
                   </h3>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Direct consultation with Coreenact (info@coreenact.com) • Haryana & Mississauga
+                    Direct consultation with {companyName} ({contactEmail}) • Haryana & Mississauga
                   </p>
                 </div>
               </div>

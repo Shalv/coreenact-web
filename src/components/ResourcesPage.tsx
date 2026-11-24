@@ -3,7 +3,6 @@ import {
   Search,
   ExternalLink,
   BookOpen,
-  Sparkles,
   ShieldCheck,
   GraduationCap,
   Code2,
@@ -149,22 +148,21 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onOpenContact }) =
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-3xl space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-sky-300 text-xs font-bold tracking-wide">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-sky-300 text-xs font-bold tracking-wide">
                   <MicrosoftLogo className="w-3.5 h-3.5" />
-                  <span>Official Microsoft Dynamics 365 Business Central Resources</span>
+                  <span>Learn &middot; Microsoft Dynamics 365 Business Central</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Release Wave 2025/2026 Sync Active</span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                  <span>Release Wave 2025/2026 Tracked</span>
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white font-heading text-balance">
-                Business Central Resources & Live Upcoming Updates
+                Business Central documentation &amp; release waves
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl text-balance">
-                Explore Microsoft's complete suite of official technical documentation, India GST statutory frameworks, certification study paths, developer APIs, and real-time release plans.
+                Official technical documentation, India GST statutory frameworks, AL API references, certification paths, and Microsoft Release Wave plans for Business Central.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-500 dark:text-slate-400">
@@ -295,8 +293,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onOpenContact }) =
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping" />
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-sky-400">
+                <span className="text-xs font-semibold tracking-wide text-blue-700 dark:text-sky-400">
                   Continuous Release Cadence
                 </span>
               </div>

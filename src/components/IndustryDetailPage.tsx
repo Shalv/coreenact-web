@@ -56,9 +56,9 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="rounded-3xl p-[2px] bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-xl overflow-hidden"
+        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden"
       >
-        <div className="rounded-[22px] bg-white dark:bg-slate-900 overflow-hidden">
+        <div>
           {/* Banner */}
           <div className="h-64 sm:h-80 md:h-[420px] w-full relative overflow-hidden bg-slate-900 group">
             <img
@@ -74,15 +74,15 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({
                 size="md"
               />
             </div>
-            <span className="absolute top-5 right-5 inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3.5 py-1.5 rounded-full shadow-md backdrop-blur-xs">
+            <span className="absolute top-5 right-5 inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3 py-1 rounded-md shadow-md backdrop-blur-xs">
               <MicrosoftLogo className="w-4 h-4" />
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                Built on Dynamics 365
+                Built on Dynamics 365 Business Central
               </span>
             </span>
             <div className="absolute bottom-6 left-6 sm:left-10 right-6">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-500/80 text-white mb-2 backdrop-blur-xs shadow-sm">
-                Operational Framework
+              <span className="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-[#093c56]/90 text-white mb-2 backdrop-blur-xs shadow-sm">
+                Industry Blueprint
               </span>
               <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading drop-shadow-md tracking-tight">
                 {industry.name}

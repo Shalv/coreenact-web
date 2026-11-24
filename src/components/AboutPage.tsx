@@ -13,9 +13,13 @@ import {
 } from "lucide-react";
 import { ABOUT_COREENACT, COREENACT_CONTACT } from "../data/coreenactData";
 import { MicrosoftLogo, TechIcon, MicrosoftAppBadge } from "./icons/MicrosoftIcons";
+import { useSiteContent } from "../context/SiteContentContext";
+import { safeAssetUrl } from "../data/siteDefaults";
 import enterpriseTeamImg from "../assets/images/indian_enterprise_team_1790050320734.jpg";
 import chiefArchitectImg from "../assets/images/lead_architect_portrait_1790047813689.jpg";
 import advisoryLeadImg from "../assets/images/indian_advisory_lead_1790050344886.jpg";
+import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
+import enterpriseHubImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
 
 interface AboutPageProps {
   onOpenContact: () => void;
@@ -26,40 +30,51 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onOpenContact,
   onGroundLocation,
 }) => {
+  const { cms } = useSiteContent();
+  const phone = cms.contact.phone || COREENACT_CONTACT.phone;
+  const phoneRaw = cms.contact.phoneRaw || COREENACT_CONTACT.phoneRaw;
+  const email = cms.contact.email || COREENACT_CONTACT.email;
+  const whatsappUrl = safeAssetUrl(cms.contact.whatsappUrl, COREENACT_CONTACT.whatsappUrl);
+  const offices = COREENACT_CONTACT.offices.map((o) => ({
+    ...o,
+    address:
+      o.id === "india"
+        ? cms.contact.addressIndia || o.address
+        : o.id === "canada"
+          ? cms.contact.addressCanada || o.address
+          : o.address,
+  }));
+
   return (
     <div className="py-12 sm:py-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 text-left space-y-16">
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Building className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
-          <span>About Coreenact Solutions</span>
-        </div>
+        <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--color-brand)] dark:text-[#00bceb]">
+          Why {cms.branding.companyName} &middot; Microsoft Solutions Partner
+        </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
-          Engineered for Enterprise{" "}
-          <span className="text-[#093c56] dark:text-sky-400">
-            Certainty & Velocity
-          </span>
+          {cms.about.headline}
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-          Coreenact is an enterprise consulting and digital engineering firm specializing in Microsoft Dynamics 365 Business Central, cloud transformations, and automated business workflows.
+          {cms.about.mission}
         </p>
       </div>
 
-      {/* Hero Image Strip - Nested Gradient Border */}
-      <div className="rounded-3xl p-[2px] bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 max-w-5xl mx-auto shadow-2xl shadow-blue-500/15">
-        <div className="relative rounded-[22px] overflow-hidden max-w-5xl mx-auto h-72 sm:h-96 group">
+      {/* Hero Image Strip */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 max-w-5xl mx-auto shadow-lg overflow-hidden bg-slate-900">
+        <div className="relative h-72 sm:h-96 group">
           <img
             src={enterpriseTeamImg}
-            alt="Coreenact Microsoft enterprise consulting team in modern executive center"
+            alt="Coreenact Microsoft Dynamics 365 Business Central engineering team"
             className="w-full h-full object-cover object-top"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
           <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-3">
             <span className="text-white text-base sm:text-lg font-bold drop-shadow-sm">
-              Certified Indian Architects • Global Multi-Entity Delivery • Real Microsoft Technology
+              Certified AL Architects &middot; Multi-Entity Business Central &middot; 24/7 Cloud NOC
             </span>
-            <span className="inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3.5 py-1.5 rounded-full shadow-md">
+            <span className="inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3 py-1 rounded-md shadow-md">
               <MicrosoftLogo className="w-4 h-4" />
               <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Solutions Partner</span>
             </span>
@@ -84,17 +99,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
-          {ABOUT_COREENACT.story}
+          {cms.about.story || ABOUT_COREENACT.story}
         </p>
 
         {/* Key Differentiators */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-          {ABOUT_COREENACT.pillars.map((pil, idx) => (
+          {cms.about.pillars.map((pil, idx) => (
             <div
               key={idx}
               className="p-6 sm:p-7 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5"
             >
-              <div className="flex items-center gap-2 text-[#093c56] dark:text-sky-400 text-base font-semibold">
+              <div className="flex items-center gap-2 text-[var(--color-brand)] dark:text-sky-400 text-base font-semibold">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>{pil.title}</span>
               </div>
@@ -154,14 +169,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {/* Architect Card 1: Nested Gradient Bordered */}
-          <div className="rounded-3xl p-[2px] bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 shadow-xl">
-            <div className="rounded-[22px] bg-white dark:bg-slate-900 overflow-hidden flex flex-col justify-between h-full">
+          {/* Architect Card 1 */}
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden flex flex-col justify-between h-full">
+            <div>
               {/* Photo & Header */}
               <div className="relative h-56 w-full overflow-hidden bg-slate-900">
                 <img
                   src={chiefArchitectImg}
-                  alt="Lead Solutions Architect - Coreenact Indian Dynamics 365 Practice"
+                  alt="Lead Solutions Architect - Coreenact Dynamics 365 Business Central Practice"
                   className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"
                 />
@@ -170,7 +185,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <MicrosoftAppBadge app="business-central" />
                 </div>
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-blue-900 shadow-md">
+                  <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-[#093c56] shadow-md">
                     Chief Architect
                   </span>
                   <span className="text-xs font-semibold text-sky-200">
@@ -199,7 +214,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </span>
                   <button
                     onClick={onOpenContact}
-                    className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold transition shadow-xs flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#093c56] hover:bg-[#072e43] text-white text-xs font-bold transition shadow-xs flex items-center gap-1 cursor-pointer"
                   >
                     <span>Book Consultation</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -209,14 +224,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </div>
           </div>
 
-          {/* Architect Card 2: Nested Gradient Bordered */}
-          <div className="rounded-3xl p-[2px] bg-gradient-to-br from-purple-600 via-pink-600 to-indigo-600 shadow-xl">
-            <div className="rounded-[22px] bg-white dark:bg-slate-900 overflow-hidden flex flex-col justify-between h-full">
+          {/* Architect Card 2 */}
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden flex flex-col justify-between h-full">
+            <div>
               {/* Photo & Header */}
               <div className="relative h-56 w-full overflow-hidden bg-slate-900">
                 <img
                   src={advisoryLeadImg}
-                  alt="Principal Advisory Consultant - Coreenact Indian ERP Practice"
+                  alt="Principal Advisory Consultant - Coreenact Dynamics 365 Business Central Practice"
                   className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"
                 />
@@ -225,10 +240,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <MicrosoftAppBadge app="copilot" />
                 </div>
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-purple-900 shadow-md">
+                  <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-[#093c56] shadow-md">
                     Principal Advisory
                   </span>
-                  <span className="text-xs font-semibold text-purple-200">
+                  <span className="text-xs font-semibold text-sky-200">
                     Cloud ERP & AI Copilot Integration
                   </span>
                 </div>
@@ -254,7 +269,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </span>
                   <button
                     onClick={onOpenContact}
-                    className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-bold transition shadow-xs flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#093c56] hover:bg-[#072e43] text-white text-xs font-bold transition shadow-xs flex items-center gap-1 cursor-pointer"
                   >
                     <span>Book Consultation</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -351,7 +366,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           <div className="space-y-4">
-            {COREENACT_CONTACT.offices.map((office) => (
+            {offices.map((office) => (
               <div
                 key={office.id}
                 className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 overflow-hidden space-y-2.5 group"
@@ -360,18 +375,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <img
                     src={
                       office.id === "india" || office.city.toLowerCase().includes("haryana")
-                        ? "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=900&q=70"
-                        : "https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?auto=format&fit=crop&w=900&q=70"
+                        ? enterpriseHubImg
+                        : spotlightErpImg
                     }
                     alt={`${office.city} enterprise office`}
                     className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" />
                 </div>
                 <div className="px-5 space-y-2.5 pb-5">
                 <div className="flex items-center justify-between">
                   <div className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                    <Building className="w-4 h-4 text-[#093c56] dark:text-sky-400" />
+                    <Building className="w-4 h-4 text-[var(--color-brand)] dark:text-sky-400" />
                     <span>
                       {office.city}, {office.country}
                     </span>
@@ -387,7 +403,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </span>
                   <button
                     onClick={() => onGroundLocation(office.city)}
-                    className="text-[#093c56] dark:text-sky-400 hover:text-[#093c56] dark:hover:text-sky-300 font-bold flex items-center gap-1 text-sm cursor-pointer"
+                    className="text-[var(--color-brand)] dark:text-sky-400 hover:opacity-80 font-bold flex items-center gap-1 text-sm cursor-pointer"
                   >
                     <Compass className="w-3.5 h-3.5" />
                     <span>View Location</span>
@@ -402,28 +418,28 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="flex items-center gap-2">
               <span>Primary Contact:</span>
               <a
-                href={`mailto:${COREENACT_CONTACT.email}`}
-                className="text-[#093c56] dark:text-sky-400 hover:underline font-mono font-bold"
+                href={`mailto:${email}`}
+                className="text-[var(--color-brand)] dark:text-sky-400 hover:underline font-mono font-bold"
               >
-                {COREENACT_CONTACT.email}
+                {email}
               </a>
             </div>
             <div className="flex items-center gap-2">
               <span>Phone:</span>
               <a
-                href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
-                className="text-[#093c56] dark:text-sky-400 hover:underline font-mono font-bold"
+                href={`tel:+91${phoneRaw}`}
+                className="text-[var(--color-brand)] dark:text-sky-400 hover:underline font-mono font-bold"
               >
-                {COREENACT_CONTACT.phone}
+                {phone}
               </a>
             </div>
             <a
-              href={COREENACT_CONTACT.whatsappUrl}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-semibold text-xs hover:bg-emerald-100 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-semibold text-xs hover:bg-emerald-100 transition"
             >
-              <span>WhatsApp ({COREENACT_CONTACT.phoneRaw})</span>
+              <span>WhatsApp ({phoneRaw})</span>
             </a>
           </div>
         </div>

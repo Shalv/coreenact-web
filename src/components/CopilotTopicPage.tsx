@@ -7,7 +7,7 @@ import {
   Calendar,
   CheckCircle2,
   ShieldCheck,
-  Sparkles,
+  Layers,
 } from "lucide-react";
 import {
   COPILOT_RELATED_STORIES,
@@ -184,7 +184,7 @@ export const CopilotTopicPage: React.FC<CopilotTopicPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
               <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#093c56] dark:text-sky-400" />
+                <Layers className="w-4 h-4 text-[#093c56] dark:text-sky-400" />
                 <span>Key Capabilities</span>
               </h2>
               <ul className="space-y-3">

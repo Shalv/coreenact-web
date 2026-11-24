@@ -8,7 +8,7 @@ import {
   Minimize2,
   CheckCheck,
   ExternalLink,
-  Sparkles,
+  MessageSquare,
 } from "lucide-react";
 
 export interface LiveChatMessage {
@@ -272,32 +272,22 @@ export const WhatsAppLiveChatWidget: React.FC<WhatsAppLiveChatWidgetProps> = ({
       {/* 1. Floating WhatsApp Launcher Button */}
       {!isOpen && (
         <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 text-white text-xs font-semibold shadow-lg backdrop-blur-md border border-white/10 animate-fade-in">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold shadow-sm border border-slate-800">
             <span>Chat on WhatsApp</span>
           </div>
 
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open WhatsApp Live Chat"
-            className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ring-4 ring-emerald-400/30 p-2.5"
+            className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-lg transition-colors duration-150 cursor-pointer p-2.5"
           >
-            {/* Glow */}
-            <div className="absolute inset-0 rounded-full bg-emerald-500 blur-md opacity-50 group-hover:opacity-80 transition duration-300 -z-10" />
-
             {/* Official WhatsApp Icon */}
             <svg
-              className="w-7 h-7 fill-current drop-shadow-sm transition-transform duration-300 group-hover:scale-110"
+              className="w-7 h-7 fill-current"
               viewBox="0 0 24 24"
             >
               <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.83.493 3.555 1.353 5.048L2 22l5.064-1.328A9.97 9.97 0 0 0 12.031 22C17.568 22 22 17.506 22 12.031 22 6.494 17.568 2 12.031 2zm0 18.286c-1.574 0-3.07-.42-4.38-1.156l-.314-.176-3.007.788.803-2.93-.194-.31a8.26 8.26 0 0 1-1.258-4.471c0-4.57 3.717-8.286 8.35-8.286 4.632 0 8.35 3.716 8.35 8.286 0 4.57-3.718 8.286-8.35 8.286zm4.58-6.19c-.25-.125-1.48-.73-1.71-.813-.23-.083-.396-.125-.563.125-.166.25-.646.813-.792.98-.146.166-.292.187-.542.062-.25-.125-1.053-.388-2.006-1.238-.742-.662-1.243-1.48-1.388-1.73-.146-.25-.016-.385.11-.51.114-.114.25-.292.375-.438.125-.146.167-.25.25-.417.083-.167.042-.313-.02-.438-.063-.125-.563-1.354-.77-1.854-.203-.487-.41-.42-.563-.428l-.48-.008c-.166 0-.437.062-.666.312-.23.25-.875.854-.875 2.083 0 1.23.896 2.417 1.021 2.583.125.167 1.764 2.695 4.274 3.78.597.258 1.064.413 1.428.529.6.19 1.147.163 1.58.098.481-.072 1.48-.604 1.688-1.188.208-.583.208-1.083.146-1.188-.063-.104-.23-.166-.48-.291z" />
             </svg>
-
-            {/* Online Indicator Dot */}
-            <span className="absolute top-0 right-0 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-white border-2 border-[#25D366]" />
-            </span>
           </button>
         </div>
       )}
@@ -309,25 +299,23 @@ export const WhatsAppLiveChatWidget: React.FC<WhatsAppLiveChatWidgetProps> = ({
             isExpanded
               ? "inset-2 sm:inset-6 md:inset-10"
               : "bottom-4 right-4 sm:bottom-6 sm:right-6 w-[95vw] sm:w-[460px] md:w-[480px] h-[640px] max-h-[90vh]"
-          } flex flex-col bg-[#efeae2] dark:bg-[#0b141a] border border-slate-300 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden font-sans`}
+          } flex flex-col bg-[#efeae2] dark:bg-[#0b141a] border border-slate-300 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden font-sans`}
         >
           {/* WhatsApp Header */}
-          <div className="bg-[#075E54] dark:bg-[#1f2c34] text-white p-3.5 sm:p-4 flex items-center justify-between border-b border-[#054c44] shrink-0 shadow-md">
+          <div className="bg-[#075E54] dark:bg-[#1f2c34] text-white p-3.5 sm:p-4 flex items-center justify-between border-b border-[#054c44] shrink-0">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="relative w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-md shrink-0 ring-2 ring-white/30">
+              <div className="relative w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-white shrink-0">
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                   <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.83.493 3.555 1.353 5.048L2 22l5.064-1.328A9.97 9.97 0 0 0 12.031 22C17.568 22 22 17.506 22 12.031 22 6.494 17.568 2 12.031 2zm0 18.286c-1.574 0-3.07-.42-4.38-1.156l-.314-.176-3.007.788.803-2.93-.194-.31a8.26 8.26 0 0 1-1.258-4.471c0-4.57 3.717-8.286 8.35-8.286 4.632 0 8.35 3.716 8.35 8.286 0 4.57-3.718 8.286-8.35 8.286zm4.58-6.19c-.25-.125-1.48-.73-1.71-.813-.23-.083-.396-.125-.563.125-.166.25-.646.813-.792.98-.146.166-.292.187-.542.062-.25-.125-1.053-.388-2.006-1.238-.742-.662-1.243-1.48-1.388-1.73-.146-.25-.016-.385.11-.51.114-.114.25-.292.375-.438.125-.146.167-.25.25-.417.083-.167.042-.313-.02-.438-.063-.125-.563-1.354-.77-1.854-.203-.487-.41-.42-.563-.428l-.48-.008c-.166 0-.437.062-.666.312-.23.25-.875.854-.875 2.083 0 1.23.896 2.417 1.021 2.583.125.167 1.764 2.695 4.274 3.78.597.258 1.064.413 1.428.529.6.19 1.147.163 1.58.098.481-.072 1.48-.604 1.688-1.188.208-.583.208-1.083.146-1.188-.063-.104-.23-.166-.48-.291z" />
                 </svg>
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-[#075E54] rounded-full" />
               </div>
 
               <div className="min-w-0">
                 <span className="font-bold text-sm sm:text-base tracking-tight truncate block">
                   Coreenact Support
                 </span>
-                <div className="flex items-center gap-1.5 text-xs text-emerald-100/90">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-                  <span>Online</span>
+                <div className="text-xs text-emerald-100/90">
+                  Direct WhatsApp Desk
                 </div>
               </div>
             </div>
@@ -417,7 +405,7 @@ export const WhatsAppLiveChatWidget: React.FC<WhatsAppLiveChatWidgetProps> = ({
                       isVisitor
                         ? "bg-[#d9fdd3] dark:bg-[#005c4b] text-slate-900 dark:text-white rounded-tr-xs"
                         : isConsultant
-                        ? "bg-white dark:bg-[#202c33] text-slate-900 dark:text-white rounded-tl-xs border-l-4 border-[#25D366]"
+                        ? "bg-white dark:bg-[#202c33] text-slate-900 dark:text-white rounded-tl-xs border border-[#25D366]/50"
                         : "bg-white/90 dark:bg-[#182229] text-slate-800 dark:text-slate-200 rounded-tl-xs border border-emerald-300/60 dark:border-emerald-800/60"
                     }`}
                   >
@@ -475,8 +463,7 @@ export const WhatsAppLiveChatWidget: React.FC<WhatsAppLiveChatWidgetProps> = ({
 
             {isLoading && (
               <div className="flex items-start gap-2">
-                <div className="rounded-2xl rounded-tl-xs p-3 bg-white dark:bg-[#202c33] text-xs text-slate-500 dark:text-slate-400 shadow-sm flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <div className="rounded-xl p-3 bg-white dark:bg-[#202c33] text-xs text-slate-500 dark:text-slate-400 shadow-sm">
                   <span>Sending message to WhatsApp...</span>
                 </div>
               </div>
@@ -488,9 +475,9 @@ export const WhatsAppLiveChatWidget: React.FC<WhatsAppLiveChatWidgetProps> = ({
           {/* Quick Prompts Bar */}
           {messages.length <= 4 && (
             <div className="px-3.5 py-2 bg-white/90 dark:bg-[#202c33]/90 border-t border-slate-200 dark:border-slate-800 shrink-0">
-              <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-emerald-500" />
-                <span>Suggested Inquiries:</span>
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 flex items-center gap-1.5">
+                <MessageSquare className="w-3 h-3 text-emerald-600" />
+                <span>Suggested Inquiries</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {quickPrompts.map((p, idx) => (
@@ -498,7 +485,7 @@ export const WhatsAppLiveChatWidget: React.FC<WhatsAppLiveChatWidgetProps> = ({
                     key={idx}
                     onClick={() => handleSendMessage(p)}
                     disabled={isLoading}
-                    className="text-[11px] text-left px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 transition cursor-pointer truncate max-w-full"
+                    className="text-[11px] text-left px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-600 hover:text-emerald-700 transition cursor-pointer truncate max-w-full"
                   >
                     {p}
                   </button>

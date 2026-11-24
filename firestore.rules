@@ -1,0 +1,173 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything unless explicitly permitted below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'shalvsharma89@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidPayloadMap(payload) {
+      return payload is map
+        && payload.keys().hasAll([
+          'branding',
+          'hero',
+          'spotlights',
+          'capabilities',
+          'proof',
+          'about',
+          'services',
+          'solutions',
+          'contact',
+          'footer'
+        ])
+        && payload.keys().hasOnly([
+          'branding',
+          'hero',
+          'spotlights',
+          'capabilities',
+          'proof',
+          'about',
+          'services',
+          'solutions',
+          'contact',
+          'footer'
+        ])
+        && payload.branding is map
+        && payload.hero is map
+        && payload.spotlights is map
+        && payload.capabilities is map
+        && payload.proof is map
+        && payload.about is map
+        && payload.services is list
+        && payload.solutions is list
+        && payload.contact is map
+        && payload.footer is map;
+    }
+
+    function isValidSiteDocument(data, docId) {
+      return data.keys().hasAll(['status', 'version', 'updatedAt', 'updatedBy', 'updatedByEmail', 'payload'])
+        && data.keys().hasOnly(['status', 'version', 'updatedAt', 'updatedBy', 'updatedByEmail', 'summary', 'payload'])
+        && (data.status == 'published' || data.status == 'draft')
+        && data.status == docId
+        && data.version is int
+        && data.version >= 1
+        && data.updatedAt == request.time
+        && data.updatedBy is string
+        && data.updatedBy == request.auth.uid
+        && data.updatedByEmail is string
+        && data.updatedByEmail.size() >= 3
+        && data.updatedByEmail.size() <= 200
+        && data.updatedByEmail == request.auth.token.email
+        && (!('summary' in data) || (data.summary is string && data.summary.size() <= 240))
+        && isValidPayloadMap(data.payload);
+    }
+
+    function isValidSiteRevision(data) {
+      return data.keys().hasAll(['version', 'summary', 'publishedAt', 'publishedBy', 'publishedByEmail', 'payload'])
+        && data.keys().hasOnly(['version', 'summary', 'publishedAt', 'publishedBy', 'publishedByEmail', 'payload'])
+        && data.version is int
+        && data.version >= 1
+        && data.summary is string
+        && data.summary.size() <= 240
+        && data.publishedAt == request.time
+        && data.publishedBy is string
+        && data.publishedBy == request.auth.uid
+        && data.publishedByEmail is string
+        && data.publishedByEmail.size() >= 3
+        && data.publishedByEmail.size() <= 200
+        && data.publishedByEmail == request.auth.token.email
+        && isValidPayloadMap(data.payload);
+    }
+
+    function isValidAdminUser(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'addedAt', 'addedBy'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'addedAt', 'addedBy'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 200
+        && data.role == 'admin'
+        && data.addedAt == request.time
+        && data.addedBy is string
+        && data.addedBy == request.auth.uid;
+    }
+
+    // Public connection health-check document (read-only ping)
+    match /test/{docId} {
+      allow get: if isValidId(docId) && docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // Live website config ('published' is public read; 'draft' is strictly admin-only)
+    match /site_settings/{docId} {
+      allow get: if isValidId(docId) && (
+        docId == 'published' || (docId == 'draft' && isAdmin())
+      );
+      allow list: if isPrimaryAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(docId)
+        && (docId == 'published' || docId == 'draft')
+        && isValidSiteDocument(incoming(), docId)
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(docId)
+        && (docId == 'published' || docId == 'draft')
+        && isValidSiteDocument(incoming(), docId)
+        && incoming().status == existing().status
+        && incoming().diff(existing()).affectedKeys().hasOnly(['version', 'updatedAt', 'updatedBy', 'updatedByEmail', 'summary', 'payload'])
+        && isAdmin();
+      allow delete: if isPrimaryAdmin() && isValidId(docId) && docId == 'draft';
+    }
+
+    // Immutable audit trail of published site snapshots
+    match /site_revisions/{revisionId} {
+      allow get: if isValidId(revisionId) && isAdmin();
+      allow list: if isPrimaryAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(revisionId)
+        && isValidSiteRevision(incoming())
+        && isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Admin allowlist: primary admin manages secondary admins; admins may read their own record
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isPrimaryAdmin() || (isVerifiedUser() && request.auth.uid == userId));
+      allow list: if isPrimaryAdmin();
+      allow create: if isPrimaryAdmin()
+        && isValidId(userId)
+        && isValidAdminUser(incoming(), userId);
+      allow update, delete: if isPrimaryAdmin() && isValidId(userId);
+    }
+  }
+}

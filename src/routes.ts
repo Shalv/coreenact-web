@@ -24,6 +24,7 @@ export const PAGE_PATHS: Record<PageType, string> = {
   // Legal text is reachable from the footer bar, not the main navigation, so it
   // is a real page with a real URL rather than a modal bolted onto Contact.
   "privacy-policy": "/privacy-policy",
+  admin: "/admin",
 };
 
 /** Overlay views that sit on top of whatever page is underneath. */
@@ -50,21 +51,22 @@ const CATALOG_REDIRECTS: Record<string, string> = {
   [`${SERVICE_PREFIX}/digital-marketing`]: "/digital-marketing",
 };
 
-const HOME_TITLE = "Coreenact - Microsoft Dynamics 365 Business Central Partner";
+const HOME_TITLE = "Coreenact - Microsoft Dynamics 365 Business Central & Enterprise Cloud";
 
-/** document.title per route. Home keeps the original site title for SEO. */
+/** document.title per route. Home keeps the primary Business Central brand title for SEO. */
 export const PAGE_TITLES: Record<PageType, string> = {
   home: HOME_TITLE,
-  solutions: "Solutions | Coreenact",
-  services: "Services | Coreenact",
-  "ai-agents": "AI & Agents | Coreenact",
-  "digital-marketing": "Digital Marketing | Coreenact",
-  industries: "Industries | Coreenact",
-  about: "About Us | Coreenact",
-  "case-studies": "Case Studies | Coreenact",
-  resources: "Resources | Coreenact",
-  contact: "Contact Us | Coreenact",
+  solutions: "Products & Business Central | Coreenact",
+  services: "Lifecycle Services | Coreenact",
+  "ai-agents": "AI & Copilot for Business Central | Coreenact",
+  "digital-marketing": "B2B Growth & Search | Coreenact",
+  industries: "Industry Blueprints | Coreenact",
+  about: "Why Coreenact | Coreenact",
+  "case-studies": "Customers | Coreenact",
+  resources: "Learn & Release Waves | Coreenact",
+  contact: "Contact | Coreenact",
   "privacy-policy": "Privacy Policy | Coreenact",
+  admin: "CMS Admin Studio | Coreenact",
 };
 
 export const NOT_FOUND_TITLE = "Page not found | Coreenact";
@@ -76,17 +78,18 @@ export const NOT_FOUND_TITLE = "Page not found | Coreenact";
  * that actually matches the query.
  */
 export const PAGE_DESCRIPTIONS: Record<PageType, string> = {
-  home: "Coreenact is a Microsoft Solutions Partner delivering Dynamics 365 Business Central implementations, NAV-to-cloud migrations, India GST and e-Invoicing localization, agentic AI and 24/7 managed support from delivery hubs in India and Canada.",
-  solutions: "Solution pillars for Dynamics 365 Business Central and Finance & Operations: core ERP, CRM, Power Platform, Power BI and Fabric analytics, AI agents inside the ERP, security and governance, and the EdCore education ERP.",
-  services: "Full-lifecycle Business Central services: implementation consulting, NAV-to-cloud cutovers, ERP health audits, global multi-entity rollouts, India statutory localization and SLA-driven managed support.",
-  "ai-agents": "Microsoft Copilot 101 explained for enterprises: what a copilot is, how AI agents reason and act, Copilot Studio architecture, Graph and ERP grounding, plus the autonomous agents Coreenact builds to grow its own digital presence.",
-  "digital-marketing": "Demand generation for B2B and enterprise brands: technical SEO and generative engine optimization, Google and LinkedIn performance media, account-based marketing, marketing automation and AI growth agents.",
-  industries: "Industry blueprints for manufacturing, FMCG, retail, education, professional services, construction, maritime, healthcare and distribution, with the friction points and the Dynamics 365 capabilities that resolve them.",
-  about: "How Coreenact works: a five-phase delivery framework, Microsoft partner competencies, leadership, global delivery centres in Haryana, India and Mississauga, Canada, and the enterprise engagements that ran through it.",
-  "case-studies": "Enterprise engagement outcomes with measured results: NAV-to-Business Central migrations, GST localization, cold-chain distribution, manufacturing costing and education ERP rollouts.",
-  resources: "Curated Microsoft documentation, release wave roadmaps, India GST and e-Invoicing guides, MB-800 certification material and Business Central licensing references.",
-  contact: "Talk to a Dynamics 365 Business Central architect in India or Canada: offices, direct line and the project enquiry form.",
-  "privacy-policy": "How Coreenact handles personal data on this website: enquiry forms, live chat, browser local storage, lawful basis, retention periods, sub-processors and how to exercise your privacy rights.",
+  home: "Coreenact builds AI-ready enterprise operations on Microsoft Dynamics 365 Business Central: turnkey cloud ERP, NAV-to-BC SaaS migrations, India GST and e-Invoicing localization, Copilot Studio agents, zero-trust security, and 24/7 managed care from India and Canada.",
+  solutions: "Microsoft Dynamics 365 Business Central portfolio: Core Cloud ERP, Copilot and autonomous AI agents, Power BI and Microsoft Fabric analytics, India GST localization, zero-trust RBAC governance, the 9-module BC Add-on Suite, and EdCore Education ERP.",
+  services: "Full-lifecycle Microsoft Dynamics 365 Business Central services modeled for operational certainty: architecture advisory, 90-day implementation, 60-day NAV-to-Cloud cutover, independent ERP audits, India statutory compliance, hybrid cloud NOC, and 15-minute SLA managed care.",
+  "ai-agents": "Microsoft Copilot and Copilot Studio architecture for Dynamics 365 Business Central: how reasoning agents automate invoice matching, bank reconciliation, Graph grounding, and governance with zero model training on tenant data.",
+  "digital-marketing": "Enterprise B2B demand generation connected to Dynamics 365: technical SEO and generative answer-engine optimization (GEO), paid acquisition, account-based marketing, and closed-loop ERP revenue attribution.",
+  industries: "Configured Microsoft Dynamics 365 Business Central and EdCore blueprints across manufacturing, FMCG, retail, higher education, professional services, construction, maritime logistics, healthcare, and wholesale distribution.",
+  about: "Why enterprises choose Coreenact: an engineering-led Microsoft Solutions Partner operating a 5-phase Business Central delivery framework across India and North America hubs.",
+  "case-studies": "Verified enterprise outcomes on Microsoft Dynamics 365 Business Central, cloud ERP modernization, cold-chain compliance, and Copilot Studio workflow automation.",
+  resources: "Microsoft Dynamics 365 Business Central learning hub: semi-annual Release Wave briefings, official learn guides, India GST e-Invoicing documentation, AL developer references, and licensing matrices.",
+  contact: "Connect with a certified Microsoft Dynamics 365 Business Central architect in Haryana, India or Mississauga, Canada for project scoping, migration audits, or managed support.",
+  "privacy-policy": "How Coreenact handles personal data on this website: enquiry forms, live chat, browser local storage, lawful basis, retention periods, sub-processors, and privacy rights.",
+  admin: "Authorized Coreenact CMS backend for updating website branding, copy, visuals, and publishing live updates.",
 };
 
 const PATH_TO_PAGE = new Map<string, PageType>(

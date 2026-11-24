@@ -12,6 +12,7 @@ import { SERVICE_MS_APP, getServiceIcon } from "../data/solutionsMeta";
 import { ServiceItem } from "../types";
 import { MicrosoftAppBadge, MicrosoftLogo } from "./icons/MicrosoftIcons";
 import { TechStackShowcase } from "./TechStackShowcase";
+import { useSiteContent } from "../context/SiteContentContext";
 
 interface ServicesPageProps {
   onOpenContact: () => void;
@@ -25,7 +26,25 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onNavigateDigitalMarketing,
   onOpenService,
 }) => {
-  const coreErpServices = SERVICES_CATALOG.filter(
+  const { cms } = useSiteContent();
+  const mergedCatalog = React.useMemo(
+    () =>
+      SERVICES_CATALOG.map((svc) => {
+        const over = cms.services.find((o) => o.id === svc.id);
+        return over
+          ? {
+              ...svc,
+              title: over.title || svc.title,
+              subtitle: over.subtitle || svc.subtitle,
+              badge: over.badge || svc.badge,
+              description: over.description || svc.description,
+            }
+          : svc;
+      }),
+    [cms.services]
+  );
+
+  const coreErpServices = mergedCatalog.filter(
     (s) => s.id !== "digital-marketing"
   );
   const [activeServiceId, setActiveServiceId] = useState<string>(
@@ -60,24 +79,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
       <div className="py-12 sm:py-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-          <Briefcase className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
-          <span>Coreenact Services</span>
-        </div>
+        <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#093c56] dark:text-[#00bceb]">
+          Lifecycle Services &middot; Microsoft Dynamics 365 Business Central
+        </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
-          Enterprise Services for the{" "}
+          Lifecycle services for{" "}
           <span className="text-[#093c56] dark:text-sky-400">
-            Modern Digital Core
+            Business Central &amp; Cloud
           </span>
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-          From ERP implementation, independent health audits, and cloud migrations to cybersecurity governance, IT infrastructure engineering, and 24/7 managed care, we deliver full-lifecycle enterprise technology services.
+          From Business Central implementations, NAV-to-Cloud cutovers, and independent health audits to India GST compliance, Zero-Trust governance, and 24/7 managed SLA care.
         </p>
       </div>
 
       {/* Services Nav Pill Selector */}
       <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar border-b border-slate-200 dark:border-slate-800">
-        {SERVICES_CATALOG.map((svc) => {
+        {mergedCatalog.map((svc) => {
           const isSelected = svc.id === activeServiceId;
           const isDigitalMarketing = svc.id === "digital-marketing";
           return (
@@ -237,7 +255,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           Explore All Coreenact Service Practices
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES_CATALOG.map((svc) => {
+          {mergedCatalog.map((svc) => {
             const isDigitalMarketing = svc.id === "digital-marketing";
             return (
               <div

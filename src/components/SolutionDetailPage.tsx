@@ -11,6 +11,7 @@ import {
   getSolutionItemIcon,
   solutionItemSlug,
 } from "../data/solutionsMeta";
+import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
 
 interface SolutionDetailPageProps {
   pillar: SolutionPillar;
@@ -72,13 +73,12 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent" />
           <div className="absolute top-5 left-5 sm:left-8 right-5 sm:right-8 flex items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 shadow-sm backdrop-blur-xs">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 shadow-sm backdrop-blur-xs">
               <span>{pillar.badge}</span>
             </div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-200 shadow-sm backdrop-blur-xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-200 shadow-sm backdrop-blur-xs">
               <MicrosoftLogo className="w-4 h-4" />
-              <span className="hidden sm:inline">Microsoft Dynamics 365 Core</span>
+              <span className="hidden sm:inline">Microsoft Dynamics 365 Business Central</span>
             </div>
           </div>
           <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 md:p-10">
@@ -130,8 +130,7 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
             >
               {pillar.items.map((item) => {
                 const itemImg =
-                  SOLUTION_ITEM_IMAGES[item.name] ||
-                  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80";
+                  SOLUTION_ITEM_IMAGES[item.name] || dynamicsCoreImg;
                 const tag = ITEM_TAGS[item.name] || pillar.badge;
 
                 return (
@@ -149,7 +148,7 @@ export const SolutionDetailPage: React.FC<SolutionDetailPageProps> = ({
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                       <div className="absolute top-3 left-3">
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 shadow-xs backdrop-blur-xs flex items-center gap-1.5">
+                        <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-white/95 dark:bg-slate-900/95 text-blue-700 dark:text-sky-300 shadow-xs backdrop-blur-xs flex items-center gap-1.5">
                           {getSolutionItemIcon(item.name)}
                           <span>{tag}</span>
                         </span>

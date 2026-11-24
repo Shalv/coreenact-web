@@ -18,17 +18,26 @@ import {
   Truck,
   Layers,
 } from "lucide-react";
+import industryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
+import erpConsultingImg from "../assets/images/erp_implementation_consulting_1794976148173.jpg";
+import copilotBcImg from "../assets/images/copilot_dynamics_business_central_1790325891460.jpg";
+import spotlightEdcoreImg from "../assets/images/spotlight_edcore_campus_1795506833684.jpg";
+import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
+import cloudInfraImg from "../assets/images/cloud_infrastructure_noc_1794976150229.jpg";
+import cybersecurityImg from "../assets/images/cybersecurity_governance_shield_1794976148943.jpg";
+import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
 
 export const INDUSTRY_IMAGES: Record<string, string> = {
-  manufacturing: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=75",
-  fmcg: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=75",
-  retail: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=75",
-  education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=75",
-  "professional-services": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1400&q=75",
-  construction: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=75",
-  "maritime-logistics": "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1400&q=75",
-  healthcare: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=75",
-  distribution: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+  manufacturing: industryOpsImg,
+  fmcg: dynamicsCoreImg,
+  retail: copilotBcImg,
+  education: spotlightEdcoreImg,
+  "professional-services": enterpriseTeamImg,
+  construction: erpConsultingImg,
+  "maritime-logistics": cloudInfraImg,
+  healthcare: cybersecurityImg,
+  distribution: heroEnterpriseCoreImg,
 };
 
 export const INDUSTRY_MS_APP: Record<
