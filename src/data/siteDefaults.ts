@@ -3,6 +3,11 @@ import { CASE_STUDIES } from "./solutionsData";
 import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
 import heroArchitecturalStudioImg from "../assets/images/hero_architectural_studio_1795509423451.jpg";
 import heroTechArchitectureImg from "../assets/images/hero_tech_architecture_1795509587923.jpg";
+import heroErpConsultingImg from "../assets/images/hero_erp_consulting_1795510258469.jpg";
+import capErpRolloutImg from "../assets/images/capability_erp_rollout_1795510260185.jpg";
+import capErpAuditImg from "../assets/images/capability_erp_audit_1795510260254.jpg";
+import capSecurityRbacImg from "../assets/images/capability_security_rbac_1795510260626.jpg";
+import capCloudOpsImg from "../assets/images/capability_cloud_ops_1795510259815.jpg";
 import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
 import spotlightAiImg from "../assets/images/spotlight_ai_automation_1795506834430.jpg";
 import spotlightEdcoreImg from "../assets/images/spotlight_edcore_campus_1795506833684.jpg";
@@ -11,6 +16,8 @@ import erpAuditImg from "../assets/images/erp_audit_diagnostics_1794976148271.jp
 import cybersecurityImg from "../assets/images/cybersecurity_governance_shield_1794976148943.jpg";
 import cloudInfraImg from "../assets/images/cloud_infrastructure_noc_1794976150229.jpg";
 import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
+import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
+import industryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
 
 export interface CmsBranding {
   companyName: string;
@@ -175,6 +182,13 @@ export interface SiteCmsPayload {
 }
 
 export const PRESET_IMAGES: Array<{ label: string; url: string }> = [
+  { label: "ERP Consulting Executive Session", url: heroErpConsultingImg },
+  { label: "Multi-Entity ERP Rollout Workshop", url: capErpRolloutImg },
+  { label: "ERP Code & Ledger Audit", url: capErpAuditImg },
+  { label: "Security & RBAC Governance Briefing", url: capSecurityRbacImg },
+  { label: "Cloud Operations Engineering Floor", url: capCloudOpsImg },
+  { label: "Dynamics 365 Core Operations", url: dynamicsCoreImg },
+  { label: "Industry Manufacturing Operations", url: industryOpsImg },
   { label: "Precision Cloud Infrastructure", url: heroTechArchitectureImg },
   { label: "Architectural Engineering Studio", url: heroArchitecturalStudioImg },
   { label: "Enterprise Core Operations", url: heroEnterpriseCoreImg },
@@ -228,7 +242,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
       "Unify cloud ERP financials, India GST compliance, Copilot agents, zero-trust governance, and hybrid IT operations—delivered from India and Canada.",
     primaryCtaLabel: "Schedule BC Architecture Review",
     secondaryCtaLabel: "Explore portfolio",
-    heroImageUrl: heroTechArchitectureImg,
+    heroImageUrl: heroErpConsultingImg,
     stats: [
       { value: "12+", label: "Years NAV & D365" },
       { value: "60 Days", label: "Cloud cutover" },
@@ -307,7 +321,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
         ],
         metricValue: "3.4x",
         metricLabel: "Faster invoice-to-pay throughput",
-        imageUrl: agenticAiImg,
+        imageUrl: dynamicsCoreImg,
         primaryCtaLabel: "Explore AI & Copilot",
         secondaryCtaLabel: "Design a Copilot Pilot",
       },
@@ -361,7 +375,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
         ],
         metricValue: "9+",
         metricLabel: "Industry vertical blueprints & add-ons",
-        imageUrl: cybersecurityImg,
+        imageUrl: industryOpsImg,
         primaryCtaLabel: "Browse All Industries",
         secondaryCtaLabel: "Discuss Vertical Scope",
       },
@@ -389,7 +403,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
           "Native India GST, NIC IRP e-Invoicing & multi-country tax",
         ],
         outcome: "40% faster go-live cycles with unified finance and supply chain.",
-        imageUrl: erpConsultingImg,
+        imageUrl: capErpRolloutImg,
       },
       {
         number: "02",
@@ -404,7 +418,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
           "Essential / Premium license & RBAC cleanup",
         ],
         outcome: "Average 18% licensing savings and measurable system speed recovery.",
-        imageUrl: erpAuditImg,
+        imageUrl: capErpAuditImg,
       },
       {
         number: "03",
@@ -419,7 +433,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
           "ISO 27001, SOC 2 & GDPR compliance readiness",
         ],
         outcome: "Audit-ready governance across finance and IT operations.",
-        imageUrl: cybersecurityImg,
+        imageUrl: capSecurityRbacImg,
       },
       {
         number: "04",
@@ -434,7 +448,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
           "CI/CD automation & 24/7 NOC infrastructure monitoring",
         ],
         outcome: "99.95% infrastructure availability with tested failover resilience.",
-        imageUrl: cloudInfraImg,
+        imageUrl: capCloudOpsImg,
       },
     ],
     focused: [

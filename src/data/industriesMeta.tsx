@@ -19,14 +19,14 @@ import {
   Layers,
 } from "lucide-react";
 import industryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
-import erpConsultingImg from "../assets/images/erp_implementation_consulting_1794976148173.jpg";
 import copilotBcImg from "../assets/images/copilot_dynamics_business_central_1790325891460.jpg";
 import spotlightEdcoreImg from "../assets/images/spotlight_edcore_campus_1795506833684.jpg";
 import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
-import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
 import cloudInfraImg from "../assets/images/cloud_infrastructure_noc_1794976150229.jpg";
 import cybersecurityImg from "../assets/images/cybersecurity_governance_shield_1794976148943.jpg";
 import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
+import heroArchitecturalStudioImg from "../assets/images/hero_architectural_studio_1795509423451.jpg";
+import indianEnterpriseTeamImg from "../assets/images/indian_enterprise_team_1790050320734.jpg";
 
 export const INDUSTRY_IMAGES: Record<string, string> = {
   manufacturing: industryOpsImg,
@@ -34,10 +34,10 @@ export const INDUSTRY_IMAGES: Record<string, string> = {
   retail: copilotBcImg,
   education: spotlightEdcoreImg,
   "professional-services": enterpriseTeamImg,
-  construction: erpConsultingImg,
+  construction: heroArchitecturalStudioImg,
   "maritime-logistics": cloudInfraImg,
   healthcare: cybersecurityImg,
-  distribution: heroEnterpriseCoreImg,
+  distribution: indianEnterpriseTeamImg,
 };
 
 export const INDUSTRY_MS_APP: Record<

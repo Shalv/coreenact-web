@@ -1,13 +1,13 @@
 import { ServiceItem, IndustryItem } from "../types";
-import erpConsultingImg from "../assets/images/erp_implementation_consulting_1794976148173.jpg";
 import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
 import erpAuditImg from "../assets/images/erp_audit_diagnostics_1794976148271.jpg";
 import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
-import industryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
 import cybersecurityImg from "../assets/images/cybersecurity_governance_shield_1794976148943.jpg";
 import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
-import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
-import spotlightAiImg from "../assets/images/spotlight_ai_automation_1795506834430.jpg";
+import indianConsultantImg from "../assets/images/indian_d365_consultant_1790050307568.jpg";
+import heroConsultantImg from "../assets/images/hero_d365_consultant_1790047784633.jpg";
+import capCloudOpsImg from "../assets/images/capability_cloud_ops_1795510259815.jpg";
+import aiProductivityImg from "../assets/images/ai_productivity_copilot_1790754545049.jpg";
 
 export const COREENACT_CONTACT = {
   email: "info@coreenact.com",
@@ -274,7 +274,7 @@ export const SOLUTION_PILLARS = [
 export const SERVICES_CATALOG: ServiceItem[] = [
   {
     id: "erp-consulting",
-    image: erpConsultingImg,
+    image: heroConsultantImg,
     title: "Business Central Implementation & Advisory",
     subtitle: "Turnkey Microsoft Dynamics 365 Business Central & F&O Architecture",
     badge: "Advise & Deploy",
@@ -391,7 +391,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   },
   {
     id: "india-localization",
-    image: industryOpsImg,
+    image: indianConsultantImg,
     title: "India Localization & Statutory Compliance",
     subtitle: "Automated GST, NIC IRP e-Invoicing, e-Way Bills & TDS/RCM in Business Central",
     badge: "India Statutory",
@@ -478,7 +478,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   },
   {
     id: "it-infrastructure",
-    image: dynamicsCoreImg,
+    image: capCloudOpsImg,
     title: "IT Infrastructure & Hybrid Cloud NOC",
     subtitle: "Azure Landing Zones, Network Segmentation & 24/7 NOC Operations",
     badge: "Cloud Infrastructure",
@@ -507,7 +507,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   },
   {
     id: "digital-marketing",
-    image: spotlightAiImg,
+    image: aiProductivityImg,
     title: "B2B Digital Growth & Generative Search",
     subtitle: "Technical SEO, GEO Answer-Engine Optimization & D365 Attribution",
     badge: "Revenue Growth",
