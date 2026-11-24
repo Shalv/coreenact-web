@@ -88,34 +88,33 @@ export const DigitalMarketingSection: React.FC<DigitalMarketingSectionProps> = (
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-sky-300 text-xs font-mono font-bold tracking-wide shadow-2xs">
-            <TrendingUp className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-            <span>COREENACT DIGITAL GROWTH LAB</span>
-          </div>
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#093c56] dark:text-[#00bceb]">
+            B2B Growth &amp; Search &middot; Dynamics 365 Closed-Loop Attribution
+          </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-slate-100 font-heading">
-            Full-Funnel Digital Marketing & B2B Revenue Acceleration
+            Search, GEO &amp; revenue attribution wired to Business Central
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Dominate search rankings, acquire high-intent enterprise buyers, and bridge your digital campaigns directly to Microsoft Dynamics 365 CRM & ERP pipelines with closed-loop attribution.
+            Capture high-intent enterprise demand across search and AI answer engines, and connect every campaign lead directly to Microsoft Dynamics 365 CRM and Business Central invoicing.
           </p>
 
-          {/* Quick Value Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+          {/* Quick Value Points */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              Google & Meta Certified
+              Google &amp; Meta Certified
             </span>
-            <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
               B2B Account-Based Marketing (ABM)
             </span>
-            <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-              Dynamics 365 Customer Insights & Automation
+              Dynamics 365 &amp; Business Central Sync
             </span>
-            <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              Transparent ROAS & ROI Metrics
+              Transparent ROAS &amp; CAC Telemetry
             </span>
           </div>
         </div>

@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { LatestSpotlightsSection } from "./components/LatestSpotlightsSection";
 import { CoreCapabilitiesSection } from "./components/CoreCapabilitiesSection";
+import { EnterpriseProofSection } from "./components/EnterpriseProofSection";
 import { SolutionsGrid } from "./components/SolutionsGrid";
 import { CaseStudies } from "./components/CaseStudies";
 import { Footer } from "./components/Footer";
@@ -11,6 +13,7 @@ import { AddonDetailModal } from "./components/AddonDetailModal";
 import { AddonsDrawer } from "./components/AddonsDrawer";
 import { AddonItem, ADDONS_LIST } from "./data/addonsData";
 import { PageType } from "./types";
+import { useSiteContent } from "./context/SiteContentContext";
 import {
   Route,
   ADDONS_PATH,
@@ -36,16 +39,13 @@ import { setPageMeta, setNoIndex } from "./lib/seo";
 import type { NavAction } from "./lib/navMenus";
 import { PremiumBackdrop } from "./components/premium/PremiumBackdrop";
 import { ScrollProgress } from "./components/premium/ScrollProgress";
-import { CursorGlow } from "./components/premium/CursorGlow";
 import { PageTransition } from "./components/premium/PageTransition";
-import { LogoMarquee } from "./components/premium/LogoMarquee";
 import { usePointerSpotlight, useScrollReveal } from "./lib/useScrollReveal";
 import { installRevealFailsafe } from "./lib/revealFailsafe";
 import {
   ArrowLeft,
   ChevronRight,
   Layers,
-  TrendingUp,
 } from "lucide-react";
 import {
   COREENACT_CONTACT,
@@ -54,7 +54,6 @@ import {
   SOLUTION_PILLARS,
 } from "./data/coreenactData";
 import { findSolutionItem, SOLUTION_ITEMS } from "./data/solutionsMeta";
-import { PortalAccordion } from "./components/PortalAccordion";
 
 /*
  * Route-level chunks. Now that the address decides what renders, everything that
@@ -118,6 +117,11 @@ const ConsultantReplyPortal = lazy(() =>
     default: m.ConsultantReplyPortal,
   }))
 );
+const AdminPortalPage = lazy(() =>
+  import("./components/AdminPortalPage").then((m) => ({
+    default: m.AdminPortalPage,
+  }))
+);
 
 /**
  * Reserves roughly the height of a page while its chunk arrives. Lighthouse
@@ -175,6 +179,42 @@ export default function App() {
     installRevealFailsafe();
   }, []);
 
+  const { cms } = useSiteContent();
+
+  const mergedServices = React.useMemo(
+    () =>
+      SERVICES_CATALOG.map((svc) => {
+        const over = cms.services.find((o) => o.id === svc.id);
+        return over
+          ? {
+              ...svc,
+              title: over.title || svc.title,
+              subtitle: over.subtitle || svc.subtitle,
+              badge: over.badge || svc.badge,
+              description: over.description || svc.description,
+            }
+          : svc;
+      }),
+    [cms.services]
+  );
+
+  const mergedPillars = React.useMemo(
+    () =>
+      SOLUTION_PILLARS.map((pil) => {
+        const over = cms.solutions.find((o) => o.id === pil.id);
+        return over
+          ? {
+              ...pil,
+              title: over.title || pil.title,
+              subtitle: over.subtitle || pil.subtitle,
+              badge: over.badge || pil.badge,
+              description: over.description || pil.description,
+            }
+          : pil;
+      }),
+    [cms.solutions]
+  );
+
   // Everything below is derived from the route rather than stored alongside it,
   // so no view can ever disagree with the address bar.
   const currentPage: PageType = pageForRoute(route) ?? pageBehind;
@@ -186,11 +226,11 @@ export default function App() {
   // have is a genuine not-found page rather than a page rendered from nothing.
   const selectedService =
     route.kind === "service"
-      ? SERVICES_CATALOG.find((service) => service.id === route.id) ?? null
+      ? mergedServices.find((service) => service.id === route.id) ?? null
       : null;
   const selectedPillar =
     route.kind === "solution"
-      ? SOLUTION_PILLARS.find((pillar) => pillar.id === route.id) ?? null
+      ? mergedPillars.find((pillar) => pillar.id === route.id) ?? null
       : null;
   // /solutions/:slug carries two families: a pillar, or one capability item that
   // is not a pillar. Only the second lookup runs once the first has missed.
@@ -252,29 +292,29 @@ export default function App() {
   useEffect(() => {
     if (isNotFound) {
       document.title = NOT_FOUND_TITLE;
-      // A miss should not be indexed, and the tag has to be lifted the moment a
-      // real page renders in the same document.
       setPageMeta({ title: NOT_FOUND_TITLE, path: "/", description: "This page does not exist on coreenact.com." });
       setNoIndex(true);
       return;
     }
-    setNoIndex(false);
-    // The AI topic page titles itself: its catalogue stays out of this bundle, so
-    // App cannot name the record and must not overwrite what the page set.
+    setNoIndex(currentPage === "admin");
     if (route.kind === "aiTopic") return;
-    // A practice page carries its own name so a shared link reads correctly in a
-    // tab, instead of every detail page claiming to be "Services".
-    const title = detailTitle ? `${detailTitle} | Coreenact` : PAGE_TITLES[currentPage];
+    const brandName = cms.branding.companyName || "Coreenact";
+    const title = detailTitle
+      ? `${detailTitle} | ${brandName}`
+      : currentPage === "home"
+        ? cms.branding.siteTitle || PAGE_TITLES.home
+        : PAGE_TITLES[currentPage];
+    const description =
+      detailDescription ??
+      (currentPage === "home"
+        ? cms.branding.siteDescription || PAGE_DESCRIPTIONS.home
+        : PAGE_DESCRIPTIONS[currentPage]);
     setPageMeta({
       title,
-      description: detailDescription ?? PAGE_DESCRIPTIONS[currentPage],
-      // Overlays (/addons/<id>, /enquiry) are views on a page rather than pages,
-      // so their metadata rolls up to the page underneath them.
+      description,
       path: routeKey(route) ?? pagePath(currentPage),
     });
-    // Keyed on the route rather than the page so two detail pages of the same
-    // catalog still re-title when only the slug changed.
-  }, [currentPage, detailTitle, detailDescription, isNotFound, route]);
+  }, [currentPage, detailTitle, detailDescription, isNotFound, route, cms.branding.companyName, cms.branding.siteTitle, cms.branding.siteDescription]);
 
   /**
    * /services/digital-marketing names a practice that already owns a full page.
@@ -347,23 +387,25 @@ export default function App() {
       case "home":
         return "Home";
       case "solutions":
-        return "Solutions";
+        return "Products & BC";
       case "services":
         return "Services";
       case "ai-agents":
-        return "AI & Agents";
+        return "AI & Copilot";
       case "digital-marketing":
-        return "Digital Marketing";
+        return "Digital Growth";
       case "industries":
         return "Industries";
       case "about":
-        return "About Us";
+        return "Why Coreenact";
       case "case-studies":
-        return "Case Studies";
+        return "Customers";
       case "resources":
-        return "Resources";
+        return "Learn";
       case "contact":
-        return "Contact Us";
+        return "Contact";
+      case "admin":
+        return "CMS Admin";
       default:
         return (page as string).replace("-", " ");
     }
@@ -559,7 +601,6 @@ export default function App() {
           per section. Sits at -z-10 with the root surface made transparent. */}
       <PremiumBackdrop />
       <ScrollProgress />
-      <CursorGlow />
 
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
@@ -588,8 +629,8 @@ export default function App() {
       />
 
       {/* Page Breadcrumb / Bar for Subpages */}
-      {currentPage !== "home" && (
-        <div className="pt-48 sm:pt-40 pb-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+      {currentPage !== "home" && currentPage !== "admin" && (
+        <div className="pt-20 sm:pt-24 pb-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
             <div className="flex items-center gap-2.5 sm:gap-3 text-slate-500 dark:text-slate-400 min-w-0">
               <button
@@ -698,12 +739,23 @@ export default function App() {
           <>
         {currentPage === "home" && (
           <>
-            {/* 1. Hero Section */}
+            {/* 1. Cisco-style Hero & Quick Task Strip */}
             <Hero
-              onOpenContact={() => handleOpenContact()}
+              onOpenContact={handleOpenContact}
+              onSelectPage={handleSelectPage}
+              onOpenService={handleOpenService}
+              onOpenAddons={openAddonsDrawer}
             />
 
-            {/* 1b. Core Capabilities & Multi-Platform Services */}
+            {/* 2. Latest Spotlights & Tabbed Technology Portfolio */}
+            <LatestSpotlightsSection
+              onSelectPage={handleSelectPage}
+              onOpenService={handleOpenService}
+              onOpenSolution={handleOpenSolution}
+              onOpenContact={handleOpenContact}
+            />
+
+            {/* 3. Core Capabilities & Multi-Platform Services */}
             <CoreCapabilitiesSection
               onOpenService={handleOpenService}
               onOpenServicesCatalog={() => handleSelectPage("services")}
@@ -711,20 +763,12 @@ export default function App() {
               onSelectPage={handleSelectPage}
             />
 
-            {/* Quick portal row: six destinations as an expanding accordion. */}
-            <PortalAccordion onSelectPage={handleSelectPage} />
-
-            {/* 2. Enterprise Solutions & EdCore */}
-            <SolutionsGrid
-              onSelectSolution={() => handleOpenContact()}
-              onOpenContact={() => handleOpenContact()}
-              onOpenPillar={handleOpenSolution}
-              onOpenItem={handleOpenSolutionItem}
-              excludePillarIds={["scale-localize", "secure-govern"]}
+            {/* 4. Quantified Customer Impact & Technical Briefings */}
+            <EnterpriseProofSection
+              onSelectPage={handleSelectPage}
+              onOpenService={handleOpenService}
+              onOpenContact={handleOpenContact}
             />
-
-            {/* Enterprise platforms & certified delivery matrix before footer */}
-            <LogoMarquee />
           </>
         )}
 
@@ -772,7 +816,7 @@ export default function App() {
         {selectedService && (
           <ServiceDetailPage
             service={selectedService}
-            siblings={SERVICES_CATALOG.filter((svc) => svc.id !== selectedService.id)}
+            siblings={mergedServices.filter((svc) => svc.id !== selectedService.id)}
             onOpenContact={handleOpenContact}
             onBack={() => handleSelectPage("services")}
             onOpenService={handleOpenService}
@@ -853,7 +897,7 @@ export default function App() {
         {selectedPillar && (
           <SolutionDetailPage
             pillar={selectedPillar}
-            siblings={SOLUTION_PILLARS.filter((other) => other.id !== selectedPillar.id)}
+            siblings={mergedPillars.filter((other) => other.id !== selectedPillar.id)}
             onOpenContact={handleOpenContact}
             onBack={() => handleSelectPage("solutions")}
             onOpenSolution={handleOpenSolution}
@@ -883,6 +927,12 @@ export default function App() {
             />
           </div>
         )}
+
+        {currentPage === "admin" && (
+          <div className="pt-16">
+            <AdminPortalPage onViewLiveSite={() => handleSelectPage("home")} />
+          </div>
+        )}
           </>
         )}
       </Suspense>
@@ -892,45 +942,40 @@ export default function App() {
       {/* Footer reveal belt. The footer sits outside main, so it gets its own
           scan root - otherwise its columns would arrive as a block while every
           section above them staggered. */}
-      <div ref={footerRef}>
-        <Footer
-          onNavigate={handleNavigate}
-        />
-      </div>
+      {currentPage !== "admin" && (
+        <div ref={footerRef}>
+          <Footer
+            onNavigate={handleNavigate}
+          />
+        </div>
+      )}
 
-      {/* Floating Action Button for Add-on Suite */}
-      <div className="fixed bottom-6 left-6 z-40">
-        <button
-          onClick={openAddonsDrawer}
-          className="p-3 sm:px-4 sm:py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 shadow-md transition-all duration-150 flex items-center gap-3 cursor-pointer border border-slate-700/50 dark:border-slate-200"
-          title="Explore Microsoft Dynamics 365 Business Central Add-ons"
-        >
-          <div className="w-7 h-7 rounded-lg bg-[#093c56] text-white flex items-center justify-center">
-            <Layers className="w-4 h-4" />
-          </div>
-          <div className="text-left hidden sm:block">
-            <div className="font-bold text-xs leading-tight flex items-center gap-1.5">
-              <span>BC Add-on Suite</span>
-              <span className="text-[10px] bg-[#093c56]/20 text-[#093c56] dark:bg-blue-100 dark:text-blue-800 px-1.5 py-0.5 rounded font-mono font-medium">
-                9 Modules
-              </span>
-            </div>
-            <div className="text-[10px] text-slate-400 dark:text-slate-600 font-mono mt-0.5 leading-none">
-              Dynamics 365 BC Extensions
-            </div>
-          </div>
-        </button>
-      </div>
+      {/* Minimal Floating Add-on Suite Trigger */}
+      {cms.branding.showAddonsFab && currentPage !== "admin" && (
+        <div className="fixed bottom-5 left-5 z-40">
+          <button
+            type="button"
+            onClick={openAddonsDrawer}
+            className="px-3.5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-900 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-white shadow-sm transition-colors duration-150 flex items-center gap-2 cursor-pointer border border-slate-200 dark:border-slate-700 text-xs font-semibold"
+            title="Explore Microsoft Dynamics 365 Business Central Add-ons"
+          >
+            <Layers className="w-4 h-4 text-[var(--color-brand)] dark:text-sky-300 shrink-0" />
+            <span className="hidden sm:inline">BC Add-on Suite (9)</span>
+          </button>
+        </div>
+      )}
 
       {/* WhatsApp Real-Time Live Chat with Consultant (+91 84487 96169) */}
       {/* Empty fallback on purpose: the launcher is position:fixed, so nothing
           shifts when it arrives a moment later. */}
-      <Suspense fallback={null}>
-        <WhatsAppLiveChatWidget
-          consultantPhone="918448796169"
-          displayPhone="+91 84487 96169"
-        />
-      </Suspense>
+      {currentPage !== "admin" && (
+        <Suspense fallback={null}>
+          <WhatsAppLiveChatWidget
+            consultantPhone="918448796169"
+            displayPhone={cms.contact.phone || "+91 84487 96169"}
+          />
+        </Suspense>
+      )}
 
       {/* Add-on Detailed Modal */}
       <AddonDetailModal

@@ -12,7 +12,6 @@ import {
   KeyRound,
   ScanLine,
   ShieldCheck,
-  Sparkles,
   Table2,
   Truck,
   UserRound,
@@ -55,7 +54,7 @@ const STEP_ICONS: Record<string, React.ComponentType<{ className?: string }>> = 
   shield: ShieldCheck,
   irn: Fingerprint,
   sign: FileCheck2,
-  ai: Sparkles,
+  ai: Bot,
 };
 
 interface WorkflowRailProps {

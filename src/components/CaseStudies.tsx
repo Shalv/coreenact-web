@@ -5,16 +5,16 @@ import {
   ArrowRight,
   Building2,
 } from "lucide-react";
-import { CASE_STUDIES } from "../data/solutionsData";
-import { MicrosoftLogo, TechIcon, MicrosoftAppBadge } from "./icons/MicrosoftIcons";
+import { MicrosoftLogo, MicrosoftAppBadge } from "./icons/MicrosoftIcons";
+import { useSiteContent } from "../context/SiteContentContext";
+import indianIndustryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
+import enterpriseConsultingImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
 
 const CASE_IMAGES: Record<string, string> = {
-  "logistics-global":
-    "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
-  "medtech-retail":
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=80",
-  "fintech-enterprise":
-    "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1400&q=80",
+  "logistics-global": indianIndustryOpsImg,
+  "medtech-retail": enterpriseConsultingImg,
+  "fintech-enterprise": agenticAiImg,
 };
 
 const CASE_TECH_BADGES: Record<string, Array<"business-central" | "copilot" | "power-bi" | "azure" | "power-automate" | "dataverse">> = {
@@ -38,48 +38,49 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
   onOpenContact,
   focusRequest,
 }) => {
-  const [selectedCase, setSelectedCase] = useState<string>(CASE_STUDIES[0].id);
-  const activeCase = CASE_STUDIES.find((c) => c.id === selectedCase) || CASE_STUDIES[0];
+  const { cms } = useSiteContent();
+  const caseStudies = cms.proof.caseStudies;
+  const [selectedCase, setSelectedCase] = useState<string>(caseStudies[0]?.id || "logistics-global");
+  const activeCase = caseStudies.find((c) => c.id === selectedCase) || caseStudies[0];
 
   useEffect(() => {
-    if (focusRequest && CASE_STUDIES.some((c) => c.id === focusRequest.id)) {
+    if (focusRequest && caseStudies.some((c) => c.id === focusRequest.id)) {
       setSelectedCase(focusRequest.id);
     }
-  }, [focusRequest]);
+  }, [focusRequest, caseStudies]);
 
   return (
     <section id="case-studies" className="py-24 bg-white border-t border-slate-200/80 relative overflow-hidden text-left scroll-mt-28">
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
-            <Award className="w-3.5 h-3.5 text-[#093c56] dark:text-sky-400" />
-            <span>Enterprise Case Studies</span>
-          </div>
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#093c56] dark:text-[#00bceb]">
+            Customer Outcomes &middot; Dynamics 365 Business Central
+          </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
-            Industry Vertical{" "}
+            Verified deployments across{" "}
             <span className="text-[#093c56] dark:text-sky-400">
-              Success Stories
+              regulated verticals
             </span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            See how mid-market and enterprise organizations replaced obsolete legacy software with Microsoft Dynamics 365, Azure Cloud, and automated workflows to drive verified business value.
+            How multi-entity manufacturers, distributors, financial teams, and campuses replaced legacy systems with Microsoft Dynamics 365 Business Central and automated workflows.
           </p>
         </div>
 
-        {/* Vertical Selection Selector Bar - Vibrant Gradient Active State */}
+        {/* Vertical Selection Selector Bar */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-          {CASE_STUDIES.map((c) => (
+          {caseStudies.map((c) => (
             <button
               key={c.id}
               onClick={() => setSelectedCase(c.id)}
-              className={`px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+              className={`px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 cursor-pointer ${
                 selectedCase === c.id
-                  ? "bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-md shadow-blue-500/25 scale-[1.02]"
+                  ? "bg-[#093c56] text-white shadow-sm"
                   : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750 hover:border-slate-300 shadow-2xs"
               }`}
             >
-              <Building2 className={`w-4 h-4 ${selectedCase === c.id ? "text-white" : "text-blue-600 dark:text-sky-400"}`} />
+              <Building2 className={`w-4 h-4 ${selectedCase === c.id ? "text-[#00bceb]" : "text-blue-600 dark:text-sky-400"}`} />
               <span>{c.industry}</span>
             </button>
           ))}
@@ -103,7 +104,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
               <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-blue-600 dark:text-sky-400 mb-2 shadow-md">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 dark:bg-slate-900/95 text-[#093c56] dark:text-sky-400 mb-2 shadow-md">
                     <Building2 className="w-3.5 h-3.5" />
                     {activeCase.industry}
                   </span>
@@ -111,9 +112,9 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
                     {activeCase.headline}
                   </h3>
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3.5 py-1.5 rounded-full shadow-md shrink-0">
+                <span className="hidden sm:inline-flex items-center gap-2 bg-white/95 dark:bg-slate-900/95 px-3 py-1 rounded-md shadow-md shrink-0">
                   <MicrosoftLogo className="w-4 h-4" />
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Delivered on Microsoft Dynamics 365</span>
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Delivered on Dynamics 365 Business Central</span>
                 </span>
               </div>
             </div>
@@ -121,8 +122,8 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
             <div className="p-6 sm:p-10 space-y-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
                 <div className="space-y-2">
-                  <div className="text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                    Delivery Partner: Coreenact Microsoft Dynamics 365 Practice
+                  <div className="text-sm font-bold text-[#093c56] dark:text-sky-400">
+                    Delivery Practice: Coreenact Microsoft Dynamics 365 Business Central
                   </div>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     {(CASE_TECH_BADGES[activeCase.id] ?? ["business-central"]).map((app) => (
@@ -134,7 +135,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
                 {/* Quick Consultation Shortcut */}
                 <button
                   onClick={onOpenContact}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shrink-0 transition shadow-md shadow-blue-500/20 cursor-pointer"
+                  className="px-5 py-2.5 rounded-lg bg-[#093c56] hover:bg-[#072e43] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shrink-0 transition shadow-sm cursor-pointer"
                 >
                   <span>Discuss Vertical with Architect</span>
                   <ArrowRight className="w-4 h-4" />

@@ -9,7 +9,7 @@ import {
   Radar,
   Search,
   ShieldCheck,
-  Sparkles,
+  Info,
   Zap,
 } from "lucide-react";
 
@@ -217,7 +217,7 @@ export const DigitalPresenceAgentPanel: React.FC<DigitalPresenceAgentPanelProps>
 
         {loading && (
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <Sparkles className="w-3.5 h-3.5 animate-pulse text-sky-500" />
+            <Info className="w-3.5 h-3.5 text-sky-500" />
             <span>Free scans are limited per address per hour, so the queue stays open to real prospects.</span>
           </div>
         )}

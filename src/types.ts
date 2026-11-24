@@ -49,7 +49,8 @@ export type PageType =
   | 'case-studies'
   | 'resources'
   | 'contact'
-  | 'privacy-policy';
+  | 'privacy-policy'
+  | 'admin';
 
 export interface ServiceItem {
   id: string;

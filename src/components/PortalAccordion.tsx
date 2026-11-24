@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   Briefcase,
-  Sparkles,
+  Bot,
   Factory,
   Info,
   BookOpen,
@@ -14,6 +14,8 @@ import consultantConsultingImg from "../assets/images/indian_d365_consultant_179
 import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
 import industryOpsCardImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
 import globalConsultingTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import copilotCanvasImg from "../assets/images/copilot_studio_agent_canvas_1790326388757.jpg";
+import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
 
 /**
  * PortalAccordion
@@ -98,7 +100,7 @@ const PORTAL_PANELS: PortalPanel[] = [
     src: agenticAiImg,
     alt: "Agentic AI, Microsoft Copilot and Autonomous ERP Agents",
     badge: "copilot",
-    Icon: Sparkles,
+    Icon: Bot,
     chip: "bg-sky-600",
     accent: "text-sky-300",
     edge: "border-sky-500/60 dark:border-sky-400/50",
@@ -143,7 +145,7 @@ const PORTAL_PANELS: PortalPanel[] = [
     blurb:
       "Official Microsoft documentation, India GST guides, MB-800 & live release wave roadmaps.",
     cta: "Explore Resources Hub",
-    src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+    src: copilotCanvasImg,
     alt: "Microsoft Dynamics 365 Business Central Documentation & Release Roadmap",
     badge: "business-central",
     Icon: BookOpen,
@@ -159,7 +161,7 @@ const PORTAL_PANELS: PortalPanel[] = [
     blurb:
       "Direct consultation with certified architects. Offices in Haryana & Mississauga.",
     cta: "Reach Advisory Team",
-    src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+    src: spotlightErpImg,
     alt: "Coreenact Lead Microsoft Solutions Architect & Global Delivery Hub",
     topCrop: true,
     badge: "azure",

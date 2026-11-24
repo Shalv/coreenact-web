@@ -3,14 +3,13 @@ import { motion } from "motion/react";
 import { MapPin, Building, Compass } from "lucide-react";
 import { GLOBAL_OFFICES } from "../data/solutionsData";
 import { MicrosoftLogo } from "./icons/MicrosoftIcons";
+import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
 
 const OFFICE_IMAGES: Record<string, string> = {
-  Haryana:
-    "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=75",
-  "New Delhi":
-    "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=75",
-  "Mississauga / Toronto":
-    "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=1200&q=75",
+  Haryana: enterpriseTeamImg,
+  "New Delhi": enterpriseTeamImg,
+  "Mississauga / Toronto": spotlightErpImg,
 };
 
 interface GlobalHubsProps {
@@ -26,18 +25,18 @@ export const GlobalHubs: React.FC<GlobalHubsProps> = ({
     <section id="maps" className="py-24 bg-white border-t border-slate-200/80 relative overflow-hidden text-left">
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold">
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#093c56] dark:text-[#00bceb] flex items-center justify-center gap-2">
             <MicrosoftLogo className="w-3.5 h-3.5" />
-            <span>Global Microsoft Delivery Network</span>
-          </div>
+            <span>Global Delivery Network</span>
+          </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-heading">
-            Worldwide Delivery Centers &{" "}
+            Engineering centers for{" "}
             <span className="text-[#093c56] dark:text-sky-400">
-              Microsoft Cloud Hubs
+              Dynamics 365 Business Central
             </span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Dedicated enterprise delivery centers in Haryana, India and Mississauga, Canada providing 24/7 Microsoft Dynamics 365 Business Central engineering and consulting.
+            Dedicated engineering centers in Haryana, India and Mississauga, Canada running 24/7 Business Central delivery, AL extensions, and managed NOC operations.
           </p>
         </div>
 
@@ -72,7 +71,7 @@ export const GlobalHubs: React.FC<GlobalHubsProps> = ({
                     <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
                       <Building className="w-6 h-6" />
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 font-mono">
+                    <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 font-mono">
                       {office.country}
                     </span>
                   </div>

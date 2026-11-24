@@ -2,6 +2,8 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
+import { SiteContentProvider } from './context/SiteContentContext.tsx';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
 
 (window as any).gm_authFailure = () => {
@@ -18,8 +20,12 @@ console.error = (...args: unknown[]) => {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <SiteContentProvider>
+          <App />
+        </SiteContentProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

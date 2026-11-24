@@ -1,3 +1,11 @@
+import spotlightAiImg from "../assets/images/spotlight_ai_automation_1795506834430.jpg";
+import erpAuditImg from "../assets/images/erp_audit_diagnostics_1794976148271.jpg";
+import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import copilotM365Img from "../assets/images/copilot_m365_apps_1790326376459.jpg";
+import copilotCanvasImg from "../assets/images/copilot_studio_agent_canvas_1790326388757.jpg";
+import cloudInfraImg from "../assets/images/cloud_infrastructure_noc_1794976150229.jpg";
+import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
+
 export interface MarketingService {
   id: string;
   title: string;
@@ -31,7 +39,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "Organic Growth",
     icon: "Search",
     accentColor: "from-blue-600 to-cyan-600",
-    image: "https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?auto=format&fit=crop&w=1200&q=80",
+    image: spotlightAiImg,
     description:
       "Dominate search results across Google, Bing, and new AI-powered search engines (Perplexity, ChatGPT Search, Google Gemini). We build high-converting organic engines powered by deep technical health, high-intent keyword clustering, and authoritative digital PR.",
     keyFeatures: [
@@ -59,7 +67,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "Paid Acquisition",
     icon: "TrendingUp",
     accentColor: "from-emerald-600 to-teal-600",
-    image: "https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=1200&q=80",
+    image: erpAuditImg,
     description:
       "Maximize return on ad spend (ROAS) through tightly targeted paid campaigns. From Google Search capturing bottom-of-funnel buyers to LinkedIn Ads targeting verified C-level executives in India, North America, and the Middle East.",
     keyFeatures: [
@@ -87,7 +95,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "Enterprise Pipeline",
     icon: "Target",
     accentColor: "from-purple-600 to-indigo-600",
-    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80",
+    image: enterpriseTeamImg,
     description:
       "Win high-value enterprise accounts with tailored 1:1 and 1:few ABM programs. We identify your Ideal Customer Profile (ICP), map out key buying committees, and coordinate hyper-personalized outreach across digital touchpoints.",
     keyFeatures: [
@@ -115,7 +123,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "Brand Authority",
     icon: "FileText",
     accentColor: "from-amber-600 to-orange-600",
-    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
+    image: copilotM365Img,
     description:
       "Build undeniable authority in your market. We craft technical whitepapers, comprehensive industry benchmark studies, and executive LinkedIn thought leadership that positions your leadership team as true industry pioneers.",
     keyFeatures: [
@@ -143,7 +151,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "Brand Visibility",
     icon: "Share2",
     accentColor: "from-rose-600 to-pink-600",
-    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
+    image: copilotCanvasImg,
     description:
       "Transform your corporate social media from an afterthought into a powerful brand engine. We manage end-to-end design, copywriting, video shorts, and community engagement across LinkedIn, YouTube, and Twitter/X.",
     keyFeatures: [
@@ -171,7 +179,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "MarTech & Data",
     icon: "Cpu",
     accentColor: "from-cyan-600 to-blue-700",
-    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80",
+    image: cloudInfraImg,
     description:
       "Eliminate lead leakage by bridging your marketing engine with your ERP/CRM core. We design automated lead nurture flows in Microsoft Dynamics 365 Customer Insights or HubSpot, track closed-loop revenue, and deliver Power BI dashboards.",
     keyFeatures: [
@@ -199,7 +207,7 @@ export const DIGITAL_MARKETING_SERVICES: MarketingService[] = [
     badge: "Agentic Marketing",
     icon: "Bot",
     accentColor: "from-indigo-600 to-purple-700",
-    image: "/images/agentic_ai_orchestration_1790754514111.jpg",
+    image: agenticAiImg,
     description:
       "The same six agents Coreenact runs on its own site, deployed on yours. They crawl and score visibility, draft and distribute content, qualify every inbound enquiry into the CRM, watch review platforms, and track how ChatGPT, Copilot, Gemini and Perplexity describe your business. Humans stay the approver of record on anything that publishes or reaches out.",
     keyFeatures: [

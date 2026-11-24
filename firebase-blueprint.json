@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "SiteDocument": {
+      "title": "SiteDocument",
+      "description": "Full CMS configuration document for either the draft or published state of the Coreenact website.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"],
+          "description": "Publication slot matching the document ID."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Monotonically incremented revision counter."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last save or publish action."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the admin who wrote the document."
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified email address of the admin who wrote the document."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Human-readable change summary for this save or publish."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Structured website branding, hero, spotlight, capability, proof, services, solutions, about, contact, and footer data."
+        }
+      },
+      "required": ["status", "version", "updatedAt", "updatedBy", "updatedByEmail", "payload"]
+    },
+    "SiteRevision": {
+      "title": "SiteRevision",
+      "description": "Immutable snapshot recorded each time an admin publishes changes live.",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "description": "Published revision number."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Release note describing what was published."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the snapshot was published."
+        },
+        "publishedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the publishing admin."
+        },
+        "publishedByEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified email of the publishing admin."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Snapshot of the full published website payload."
+        }
+      },
+      "required": ["version", "summary", "publishedAt", "publishedBy", "publishedByEmail", "payload"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized CMS administrator profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified Google email address of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Assigned CMS role."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        },
+        "addedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the primary administrator who granted access."
+        }
+      },
+      "required": ["uid", "email", "role", "addedAt", "addedBy"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteDocument" },
+      "description": "Stores the live 'published' and editable 'draft' website configuration."
+    },
+    "/site_revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/SiteRevision" },
+      "description": "Stores immutable published website snapshots for audit and rollback."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Allowlist of additional verified administrators permitted to manage the CMS."
+    }
+  }
+}

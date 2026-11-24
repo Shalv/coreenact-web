@@ -1,293 +1,220 @@
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ChevronRight, Layers } from "lucide-react";
-import { MagneticButton } from "./premium/MagneticButton";
-import { HeroHeading } from "./premium/HeroHeading";
-import { CountUp } from "./premium/CountUp";
-import { EASE, useMotionReduced } from "../lib/motion";
+import React, { useState } from "react";
+import {
+  ArrowRight,
+  Bot,
+  BookOpen,
+  FileCheck2,
+  Layers,
+  ShieldCheck,
+  Award,
+  ChevronRight,
+} from "lucide-react";
+import type { PageType } from "../types";
+import heroTechArchitectureImg from "../assets/images/hero_tech_architecture_1795509587923.jpg";
+import { useSiteContent } from "../context/SiteContentContext";
+import { safeAssetUrl } from "../data/siteDefaults";
 
 interface HeroProps {
   onOpenCalculator?: () => void;
   onOpenContact: (interest?: string) => void;
+  onSelectPage?: (page: PageType, sectionId?: string) => void;
+  onOpenService?: (serviceId: string) => void;
+  onOpenAddons?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenCalculator, onOpenContact }) => {
-  const reduced = useMotionReduced();
+export const Hero: React.FC<HeroProps> = ({
+  onOpenContact,
+  onSelectPage,
+  onOpenService,
+  onOpenAddons,
+}) => {
+  const { cms } = useSiteContent();
+  const hero = cms.hero;
+  const heroImgSrc = safeAssetUrl(hero.heroImageUrl, heroTechArchitectureImg);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const heroImgFailed = failedSrc === heroImgSrc;
 
-  // Nothing is moving behind the words any more, so the fold's depth comes from
-  // the words themselves: as the hero scrolls away the copy travels up and dims
-  // a little, which is what keeps it from reading as a banner being pushed off
-  // the top of the screen.
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const copyShift = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -40]);
-  const copyFade = useTransform(scrollYProgress, [0, 0.9], [1, reduced ? 1 : 0.42]);
-
-  /**
-   * Entrance for the copy column. Sequence: label, headline, description,
-   * buttons, proof - each one waiting on the last so the fold assembles rather
-   * than appearing. Under reduced motion every block is simply present.
-   */
-  const riseIn = (delay: number) =>
-    reduced
-      ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
-      : {
-          initial: { opacity: 0, y: 18, filter: "blur(6px)" },
-          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 1.05, ease: EASE.premium, delay },
-        };
-
-  /**
-   * Entrance for a paragraph: no mask to rise through, so it dissolves up into
-   * place on the beat after the line above it.
-   */
-  const fadeIn = (delay: number) =>
-    reduced
-      ? { initial: { opacity: 1 }, animate: { opacity: 1 } }
-      : {
-          initial: { opacity: 0, y: 9, filter: "blur(7px)" },
-          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 1.35, ease: EASE.premium, delay },
-        };
-
-  /**
-   * A hairline that draws itself out from the edge nearest the type it frames,
-   * used by the category label's rules and the proof strip's divider.
-   */
-  const drawIn = (delay: number, origin: "left" | "right" | "center") => ({
-    initial: reduced ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0 },
-    animate: { opacity: 1, scaleX: 1 },
-    transition: reduced ? { duration: 0 } : { duration: 1.1, ease: EASE.premium, delay },
-    style: { transformOrigin: origin },
-  });
-
-  // The fold's only way down is the copy's own run sheet: the scroll cue and
-  // the secondary action both hand the visitor to the solutions grid.
   const scrollToSolutions = () => {
-    document.getElementById("solutions")?.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
+    document.getElementById("latest-spotlights")?.scrollIntoView({
+      behavior: "smooth",
     });
   };
 
+  const quickTaskRoutes: Array<{
+    Icon: React.ComponentType<{ className?: string }>;
+    onClick: () => void;
+  }> = [
+    {
+      Icon: Layers,
+      onClick: () => (onOpenAddons ? onOpenAddons() : scrollToSolutions()),
+    },
+    {
+      Icon: BookOpen,
+      onClick: () =>
+        onOpenService
+          ? onOpenService("nav-migration")
+          : onOpenContact("NAV to Business Central Cloud Migration"),
+    },
+    {
+      Icon: Bot,
+      onClick: () =>
+        onSelectPage
+          ? onSelectPage("ai-agents")
+          : onOpenContact("Microsoft Copilot & Autonomous Agents"),
+    },
+    {
+      Icon: FileCheck2,
+      onClick: () =>
+        onOpenService
+          ? onOpenService("india-localization")
+          : onOpenContact("India GST & e-Invoicing Localization"),
+    },
+    {
+      Icon: ShieldCheck,
+      onClick: () =>
+        onOpenService
+          ? onOpenService("erp-audit")
+          : onOpenContact("ERP Audit & Health Check"),
+    },
+    {
+      Icon: Award,
+      onClick: () =>
+        onSelectPage
+          ? onSelectPage("case-studies")
+          : onOpenContact("Enterprise Case Studies"),
+    },
+  ];
+
+  const quickTasks = hero.quickTasks.map((qt, idx) => {
+    const routeDef = quickTaskRoutes[idx % quickTaskRoutes.length];
+    return {
+      label: qt.label,
+      detail: qt.detail,
+      Icon: routeDef.Icon,
+      onClick: routeDef.onClick,
+    };
+  });
+
   return (
-    <>
-      {/* =========================================================================
-          HERO: clear white background with high-contrast dark typography.
-          ========================================================================= */}
-      <section
-        id="hero"
-        ref={heroRef}
-        className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden bg-[#ffffff] pt-28 pb-6 text-left sm:pt-32 lg:pt-32"
-      >
+    <section id="hero" className="relative pt-16 text-left">
+      {/* Clean Enterprise Split Hero Stage */}
+      <div className="bg-[#03131c] text-white">
+        <div className="mx-auto max-w-[1480px]">
+          <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+            {/* Left Proposition Column */}
+            <div className="flex flex-col justify-between px-4 py-14 sm:px-6 sm:py-16 lg:col-span-6 lg:px-8 lg:py-20">
+              <div className="space-y-6">
+                <p className="text-xs font-semibold tracking-wide text-[#a1b6bf] sm:text-[13px]">
+                  {hero.eyebrow}
+                </p>
 
-        {/* The fold's container is wider than the rest of the site on purpose:
-            every other route stops at 1480px, the hero is given 1760px so the
-            headline can be sized off the screen rather than off a column. The
-            gutter keeps the type off the edge of the viewport at any width. */}
-        <div className="relative z-[1] mx-auto w-full max-w-[1760px] px-4 sm:px-6 lg:px-8">
-          {/* The headline is set against the hero container rather than a
-              narrower column inside it, so the measure is the container's measure
-              and the size scales with it - see .px-hero-title in src/index.css,
-              which bounds that size on two axes at once: the measure, and the
-              height the fold can still hold. The description keeps its own
-              shorter measure, because a sentence of body type stretched across
-              1700px is not readable at all. */}
-          <div className="mx-auto w-full">
-            {/* The stack's rhythm is a flex gap rather than space-y margins, so the
-               short-viewport rule in src/index.css can tighten it without reaching
-               for a utility selector it cannot override. Same measure, same
-               centred column. */}
-            <motion.div
-              style={reduced ? undefined : { y: copyShift, opacity: copyFade }}
-              className="px-hero-copy flex flex-col gap-6 text-center sm:gap-8"
-            >
-              {/* 1. Technology category label - a caption held between two rules
-                     that draw outward from it, so the line arrives as a stamp being
-                     set rather than as text appearing. On white it is mono, wide
-                     tracking, a saturated blue at reduced weight so it never
-                     competes with the headline above the fold's real subject. */}
-              <motion.div
-                {...riseIn(0.12)}
-                className="flex items-center justify-center gap-3 pt-4"
-              >
-                <motion.span
-                  {...drawIn(0.2, "right")}
-                  className="h-px w-8 bg-gradient-to-r from-transparent to-blue-600/45 sm:w-12"
-                />
-                <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">
-                  Design Intelligence
-                  <span className="mx-2 text-slate-400">/</span>
-                  By Coreenact
-                </span>
-                <motion.span
-                  {...drawIn(0.2, "left")}
-                  className="h-px w-8 bg-gradient-to-l from-transparent to-blue-600/45 sm:w-12"
-                />
-              </motion.div>
+                <h1 className="font-heading text-[clamp(2.25rem,3.9vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white [text-wrap:balance]">
+                  {hero.headline}
+                </h1>
 
-              {/* 2. Oversized headline, set the width of the site. Each line is
-                     revealed by a different machine - the sentence decodes out of
-                     the stream, the product name is uncovered by a scan pass with a
-                     lit edge running ahead of it, the tail is typed behind a caret -
-                     and the three sit at different depths in one plane, so the brand
-                     line stands forward of the ink and the tilt separates them.
-                     Movement is for the arrival only: nothing shifts while reading,
-                     and the plane is at rest until the pointer or the scroll asks.
-                     The line breaks are set so the measure never runs past the
-                     container and the phrase lands in three shapes instead of a wrap.
-                     On white the display face carries real weight and tight tracking
-                     - ink on paper needs neither glow nor letter-spacing to hold
-                     together, and its cast is a few px of soft shade, not a halo.
-                     The size scale lives in .px-hero-title rather than in Tailwind
-                     steps, because it is bounded on two axes at once: how wide the
-                     container is, and how tall the viewport is. A line sized off
-                     width alone would push the scroll cue under the fold, so the
-                     fold gets the last say. */}
-              <HeroHeading scrollProgress={scrollYProgress} reduced={reduced} />
+                <p className="max-w-xl text-base leading-[1.65] text-[#d3dee1] sm:text-[17px]">
+                  {hero.subtitle}
+                </p>
 
-              {/* 3. The business description, as plain type on the canvas - no card
-                     holding it, because the drawing behind already carries weight.
-                     The two paragraphs fade in on their own beats and stay set a
-                     step lighter than the headline, so the fold has a tonal fade
-                     from statement to explanation. */}
-              <div className="px-hero-desc mx-auto max-w-2xl space-y-3">
-                <motion.p
-                  {...fadeIn(1.45)}
-                  className="text-base font-medium leading-relaxed text-slate-800 sm:text-[1.05rem]"
-                >
-                  At Coreenact, Design Intelligence is built upon the belief that AI should unlock
-                  human expertise and operational velocity, not replace it.
-                </motion.p>
-                <motion.p
-                  {...fadeIn(1.6)}
-                  className="text-sm leading-relaxed text-slate-600 sm:text-base"
-                >
-                  We combine two decades of enterprise solution architecture with modern
-                  generative AI agents and Business Central cloud migrations to help businesses
-                  scale.
-                </motion.p>
-              </div>
-
-              {/* 4. Actions: one raised object, two lines of text */}
-              <motion.div
-                {...riseIn(1.9)}
-                className="px-hero-actions flex flex-wrap items-center justify-center gap-x-7 gap-y-3 pt-1"
-              >
-                <MagneticButton
-                  tone="primary"
-                  pull={7}
-                  onClick={() => onOpenContact("Dynamics 365 Business Central Consultation")}
-                  className="px-8 py-4 text-base"
-                >
-                  <span>Get Started</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </MagneticButton>
-
-                <button
-                  onClick={scrollToSolutions}
-                  className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-slate-800 transition-colors hover:text-blue-600 cursor-pointer"
-                >
-                  <Layers className="w-4 h-4 text-blue-600" />
-                  <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-current">
-                    Explore Solutions &amp; Add-ons
-                  </span>
-                </button>
-
-                {onOpenCalculator && (
+                <div className="flex flex-wrap items-center gap-6 pt-2">
                   <button
-                    onClick={onOpenCalculator}
-                    className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600 cursor-pointer"
+                    type="button"
+                    onClick={() =>
+                      onOpenContact(
+                        hero.primaryCtaLabel ||
+                          "Microsoft Dynamics 365 Business Central Architecture Review"
+                      )
+                    }
+                    className="group inline-flex items-center gap-2.5 rounded-lg bg-[var(--color-accent)] px-6 py-3.5 text-sm font-bold text-[#03131c] transition-opacity duration-150 hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#03131c]"
                   >
-                    <span>Calculate Migration ROI</span>
-                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    <span>{hero.primaryCtaLabel}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                   </button>
-                )}
-              </motion.div>
 
-              {/* 5. Proof strip, spread across the same measure as the headline.
-                    The divider draws outward from its own centre and each figure
-                    rises one beat after the last, so the band lands as three
-                    separate claims rather than a row appearing at once. The two
-                    numbers here are ones the site already claims elsewhere - the
-                    practice age and the support coverage. The middle claim is a
-                    word, not a count: the module count is stated as a figure on
-                    the add-on suite card and in the footer, so repeating it here
-                    would put the same 9 on the fold twice, and the band reads as
-                    breadth rather than as a tally. */}
-              <div className="px-hero-proof relative w-full pt-6">
-                <motion.span
-                  {...drawIn(2.05, "center")}
-                  className="absolute inset-x-0 top-0 h-px bg-slate-200"
-                />
-                <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:justify-between">
-                  <motion.div {...riseIn(2.15)} className="flex items-baseline gap-2">
-                    <CountUp
-                      value={12}
-                      suffix="+"
-                      className="px-display px-figures text-3xl font-bold text-slate-900"
-                    />
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
-                      Years
-                    </span>
-                  </motion.div>
-                  <motion.div {...riseIn(2.27)} className="flex items-baseline gap-2">
-                    {/* No .px-figures here: that class is tabular numerals for a
-                        rolling count, and this is a word that never rolls. The gap
-                        stays the numerals' 8px - .px-display tracks -0.045em, but
-                        the trailing space it costs is not part of the ink, so the
-                        word and the figures leave the same measure behind them. */}
-                    <span className="px-display text-3xl font-bold text-slate-900">
-                      Extensive
-                    </span>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
-                      Digital Transformation
-                    </span>
-                  </motion.div>
-                  <motion.div {...riseIn(2.39)} className="flex items-baseline gap-2">
-                    <span className="px-display px-figures text-3xl font-bold text-slate-900">24/7</span>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate-600 sm:text-xs">
-                      Managed support
-                    </span>
-                  </motion.div>
+                  <button
+                    type="button"
+                    onClick={scrollToSolutions}
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#e1eaeb] underline-offset-4 transition-colors duration-150 hover:text-white hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <span>{hero.secondaryCtaLabel}</span>
+                    <ChevronRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                  </button>
                 </div>
               </div>
-            </motion.div>
-          </div>
 
-          {/* Scroll cue sits in the flow rather than pinned to the section edge, so
-              it is part of the fold's height instead of floating under it. That
-              makes it the first thing a tall headline pushes off screen, which is
-              why the short-viewport block in src/index.css buys it back from the
-              hero's padding and this cue's own margin. */}
-          <motion.a
-            href="#solutions"
-            onClick={(event) => {
-              event.preventDefault();
-              scrollToSolutions();
-            }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: reduced ? 0 : 2.6 }}
-            className="px-scroll-cue group mt-8 flex items-center justify-center gap-3 text-slate-600 transition-colors hover:text-slate-900 sm:mt-12"
-            aria-label="Scroll to the solutions and add-ons section"
-          >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] transition-colors group-hover:text-blue-600">
-              Scroll
-            </span>
-            {/* The only loop left in the fold, and it earns its place: a pulse
-                travelling down the rule is the one thing here that points at the
-                rest of the page rather than at itself. Under reduced motion the
-                keyframe rests at its end state, which is nothing but the rule. */}
-            <span className="relative h-px w-24 overflow-hidden bg-gradient-to-r from-slate-300 to-transparent sm:w-32">
-              <span className="animate-scroll-cue-h absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-transparent via-blue-600 to-indigo-500" />
-            </span>
-          </motion.a>
+              {/* Clean Tabular Proof Strip */}
+              <div className="mt-12 grid grid-cols-3 gap-6 border-t border-white/15 pt-6">
+                {hero.stats.map((stat, idx) => (
+                  <div key={`${stat.label}-${idx}`}>
+                    <div className="font-heading tabular-nums text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                      {stat.value}
+                    </div>
+                    <div className="mt-1 text-xs text-[#a1b6bf]">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Clean Hardware & Enterprise Infrastructure Photography */}
+            <div className="relative min-h-[280px] bg-[#062536] sm:min-h-[360px] lg:col-span-6 lg:min-h-[520px]">
+              {!heroImgFailed ? (
+                <img
+                  key={heroImgSrc}
+                  src={heroImgSrc}
+                  alt={hero.headline}
+                  referrerPolicy="no-referrer"
+                  onError={() => setFailedSrc(heroImgSrc)}
+                  className="h-full w-full object-cover object-center"
+                />
+              ) : (
+                <div className="h-full w-full bg-gradient-to-br from-[#093c56] via-[#062536] to-[#03131c]" />
+              )}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03131c]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#03131c] lg:via-[#03131c]/20 lg:to-transparent"
+              />
+            </div>
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+
+      {/* Full-Width Clean Quick-Navigation Rail */}
+      <div
+        aria-label="Quick navigation tasks"
+        className="border-b border-slate-200/80 bg-[#f7fafb]"
+      >
+        <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 divide-y divide-slate-200/80 sm:grid-cols-3 sm:divide-x lg:grid-cols-6 lg:divide-y-0">
+            {quickTasks.map((task, idx) => {
+              const Icon = task.Icon;
+              return (
+                <button
+                  key={`${task.label}-${idx}`}
+                  type="button"
+                  onClick={task.onClick}
+                  className="group flex flex-col items-start justify-between gap-2.5 px-4 py-4 text-left transition-colors duration-150 hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-brand)]"
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <Icon className="h-4 w-4 shrink-0 text-[var(--color-brand)]/80 transition-colors duration-150 group-hover:text-[var(--color-brand)]" />
+                    <ChevronRight className="h-3.5 w-3.5 text-slate-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-brand)]" />
+                  </div>
+                  <div className="w-full min-w-0">
+                    <div className="truncate text-[13px] font-semibold text-slate-900 transition-colors duration-150 group-hover:text-[var(--color-brand)]">
+                      {task.label}
+                    </div>
+                    <div className="mt-0.5 truncate text-xs text-slate-500">
+                      {task.detail}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 

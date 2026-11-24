@@ -27,6 +27,8 @@ import {
   useMapsLibrary,
 } from "@vis.gl/react-google-maps";
 import { COREENACT_CONTACT } from "../data/coreenactData";
+import { useSiteContent } from "../context/SiteContentContext";
+import { safeAssetUrl } from "../data/siteDefaults";
 
 const GOOGLE_MAPS_API_KEY =
   (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string) || "";
@@ -219,9 +221,28 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [routeError, setRouteError] = useState<string | null>(null);
   const [isLocatingUser, setIsLocatingUser] = useState<boolean>(false);
 
+  const { cms } = useSiteContent();
+  const email = cms.contact.email || COREENACT_CONTACT.email;
+  const phone = cms.contact.phone || COREENACT_CONTACT.phone;
+  const phoneRaw = cms.contact.phoneRaw || COREENACT_CONTACT.phoneRaw;
+  const whatsappUrl = safeAssetUrl(cms.contact.whatsappUrl, COREENACT_CONTACT.whatsappUrl);
+  const offices = React.useMemo(
+    () =>
+      COREENACT_CONTACT.offices.map((o) => ({
+        ...o,
+        address:
+          o.id === "india"
+            ? cms.contact.addressIndia || o.address
+            : o.id === "canada"
+              ? cms.contact.addressCanada || o.address
+              : o.address,
+      })),
+    [cms.contact.addressIndia, cms.contact.addressCanada]
+  );
+
   const selectedOffice =
-    COREENACT_CONTACT.offices.find((o) => o.id === selectedOfficeId) ||
-    COREENACT_CONTACT.offices[0];
+    offices.find((o) => o.id === selectedOfficeId) ||
+    offices[0];
 
   const handleSelectOfficeOnMap = (officeId: string, cityName: string) => {
     setSelectedOfficeId(officeId);
@@ -384,17 +405,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   Primary Enterprise Email
                 </div>
                 <a
-                  href={`mailto:${COREENACT_CONTACT.email}`}
-                  className="text-base sm:text-lg font-bold text-[#093c56] dark:text-sky-400 hover:underline font-mono transition"
+                  href={`mailto:${email}`}
+                  className="text-base sm:text-lg font-bold text-[var(--color-brand)] dark:text-sky-400 hover:underline font-mono transition"
                 >
-                  {COREENACT_CONTACT.email}
+                  {email}
                 </a>
               </div>
             </div>
 
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-[#093c56] dark:text-sky-400 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 flex items-center justify-center text-[var(--color-brand)] dark:text-sky-400 shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -402,16 +423,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     Direct Phone & WhatsApp
                   </div>
                   <a
-                    href={`tel:+91${COREENACT_CONTACT.phoneRaw}`}
-                    className="text-base font-bold text-slate-900 dark:text-slate-100 hover:text-[#093c56] dark:hover:text-sky-400 font-mono transition"
+                    href={`tel:+91${phoneRaw}`}
+                    className="text-base font-bold text-slate-900 dark:text-slate-100 hover:text-[var(--color-brand)] dark:hover:text-sky-400 font-mono transition"
                   >
-                    {COREENACT_CONTACT.phone}
+                    {phone}
                   </a>
                 </div>
               </div>
 
               <a
-                href={COREENACT_CONTACT.whatsappUrl}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs transition"
@@ -427,7 +448,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </div>
 
           {/* Detailed Office Cards */}
-          {COREENACT_CONTACT.offices.map((office) => (
+          {offices.map((office) => (
             <div
               key={office.id}
               className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition group"
@@ -778,7 +799,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
               {/* Hub Selector Tabs */}
               <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                {COREENACT_CONTACT.offices.map((office) => (
+                {offices.map((office) => (
                   <button
                     key={office.id}
                     type="button"

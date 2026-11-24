@@ -28,6 +28,21 @@ import {
 import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
 import dynamicsCoreImg from "../assets/images/dynamics_365_core_erp_1790754528919.jpg";
 import aiProductivityImg from "../assets/images/ai_productivity_copilot_1790754545049.jpg";
+import erpConsultingImg from "../assets/images/erp_implementation_consulting_1794976148173.jpg";
+import erpAuditImg from "../assets/images/erp_audit_diagnostics_1794976148271.jpg";
+import cybersecurityImg from "../assets/images/cybersecurity_governance_shield_1794976148943.jpg";
+import cloudInfraImg from "../assets/images/cloud_infrastructure_noc_1794976150229.jpg";
+import copilotBcImg from "../assets/images/copilot_dynamics_business_central_1790325891460.jpg";
+import copilotM365Img from "../assets/images/copilot_m365_apps_1790326376459.jpg";
+import copilotSecurityImg from "../assets/images/copilot_security_trust_1790326648762.jpg";
+import copilotCanvasImg from "../assets/images/copilot_studio_agent_canvas_1790326388757.jpg";
+import copilotArchImg from "../assets/images/copilot_studio_agent_architecture_1790325878184.jpg";
+import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
+import spotlightAiImg from "../assets/images/spotlight_ai_automation_1795506834430.jpg";
+import spotlightEdcoreImg from "../assets/images/spotlight_edcore_campus_1795506833684.jpg";
+import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
+import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import industryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
 import { SOLUTION_PILLARS } from "./coreenactData";
 
 /**
@@ -41,11 +56,11 @@ export type SolutionPillarItem = SolutionPillar["items"][number];
 
 export const PILLAR_BANNER_IMAGES: Record<string, string> = {
   "run-transform": dynamicsCoreImg,
-  "data-ai-insights": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1600&q=80",
-  "scale-localize": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80",
-  "secure-govern": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80",
+  "data-ai-insights": spotlightAiImg,
+  "scale-localize": spotlightErpImg,
+  "secure-govern": cybersecurityImg,
   "ai-productivity": aiProductivityImg,
-  "edcore-solution": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80",
+  "edcore-solution": spotlightEdcoreImg,
 };
 
 export const PILLAR_GRADIENTS: Record<string, string> = {
@@ -59,39 +74,39 @@ export const PILLAR_GRADIENTS: Record<string, string> = {
 
 export const SOLUTION_ITEM_IMAGES: Record<string, string> = {
   // Run & Transform (Microsoft Dynamics 365 Core)
-  "Dynamics 365 Business Central": dynamicsCoreImg,
-  "Dynamics 365 Finance & Operations": "https://images.unsplash.com/photo-1580983218765-f663bec07b37?auto=format&fit=crop&w=800&q=80",
-  "Dynamics 365 CRM": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80",
+  "Dynamics 365 Business Central": copilotBcImg,
+  "Dynamics 365 Finance & Operations": heroEnterpriseCoreImg,
+  "Dynamics 365 CRM": enterpriseTeamImg,
   "AI Agent in ERP": agenticAiImg,
-  "AI-OCR Document Recognition": "https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=800&q=80",
-  "Power Apps & Power Automate": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
+  "AI-OCR Document Recognition": copilotCanvasImg,
+  "Power Apps & Power Automate": copilotM365Img,
 
   // Data, AI & Insights
-  "Power BI Executive Dashboards": "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80",
-  "Jet Reports for Business Central": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-  "Microsoft Fabric & OneLake": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-  "Data & AI Advisory": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
+  "Power BI Executive Dashboards": spotlightAiImg,
+  "Jet Reports for Business Central": erpAuditImg,
+  "Microsoft Fabric & OneLake": cloudInfraImg,
+  "Data & AI Advisory": copilotArchImg,
 
   // Scale & Localize
-  "Global ERP Rollouts": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
-  "India Localization & Statutory Compliance": "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80",
-  "NAV to Cloud Migration": "https://images.unsplash.com/photo-1619410283995-43d9134e7656?auto=format&fit=crop&w=800&q=80",
+  "Global ERP Rollouts": erpConsultingImg,
+  "India Localization & Statutory Compliance": industryOpsImg,
+  "NAV to Cloud Migration": spotlightErpImg,
 
   // Secure & Govern
-  "Security & Role Governance (RBAC)": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
-  "ERP Audit & Health Check": "https://images.unsplash.com/photo-1573166364366-3f4f8b1857ea?auto=format&fit=crop&w=800&q=80",
-  "24/7 Managed Services & Support": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+  "Security & Role Governance (RBAC)": copilotSecurityImg,
+  "ERP Audit & Health Check": erpAuditImg,
+  "24/7 Managed Services & Support": cloudInfraImg,
 
   // AI & Productivity (Agentic AI)
   "Microsoft Copilot for Business Central": aiProductivityImg,
   "Custom Agentic AI Solutions": agenticAiImg,
-  "Digital Transformation Advisory": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
+  "Digital Transformation Advisory": enterpriseTeamImg,
 
   // EdCore
-  "Student Lifecycle & Admissions": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
-  "Automated Fee & Financial Accounting": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
-  "Academic Planning & Timetable Engine": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-  "Integrated LMS & Student Portal": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
+  "Student Lifecycle & Admissions": spotlightEdcoreImg,
+  "Automated Fee & Financial Accounting": erpConsultingImg,
+  "Academic Planning & Timetable Engine": copilotCanvasImg,
+  "Integrated LMS & Student Portal": copilotM365Img,
 };
 
 export const ITEM_TAGS: Record<string, string> = {

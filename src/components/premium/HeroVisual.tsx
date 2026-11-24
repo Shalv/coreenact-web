@@ -9,7 +9,6 @@ import {
   Layers,
   LineChart,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { EASE, SPRING, useMotionReduced } from "../../lib/motion";
 
@@ -356,7 +355,7 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({ scrollProgress, classNam
           <div className={reduced ? undefined : "px-drift-3"}>
             <div className="px-glass px-hairline rounded-2xl border px-3.5 py-3">
               <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">
-                <Sparkles className="h-3 w-3 text-violet-500" />
+                <Activity className="h-3 w-3 text-violet-500" />
                 Reorder signal
               </p>
               <p className="mt-1.5 text-[12px] font-semibold leading-tight text-slate-800">
