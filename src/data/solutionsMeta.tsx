@@ -43,6 +43,15 @@ import spotlightEdcoreImg from "../assets/images/spotlight_edcore_campus_1795506
 import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
 import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
 import industryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
+import heroErpConsultingImg from "../assets/images/hero_erp_consulting_1795510258469.jpg";
+import capErpRolloutImg from "../assets/images/capability_erp_rollout_1795510260185.jpg";
+import capErpAuditImg from "../assets/images/capability_erp_audit_1795510260254.jpg";
+import capSecurityRbacImg from "../assets/images/capability_security_rbac_1795510260626.jpg";
+import capCloudOpsImg from "../assets/images/capability_cloud_ops_1795510259815.jpg";
+import heroTechArchitectureImg from "../assets/images/hero_tech_architecture_1795509587923.jpg";
+import heroCopilotEnterpriseImg from "../assets/images/hero_copilot_enterprise_ai_1790325863542.jpg";
+import copilotWorkRolesImg from "../assets/images/copilot_work_roles_1790326662849.jpg";
+import copilot101HeroImg from "../assets/images/copilot_101_hero_ui_1790326350268.jpg";
 import { SOLUTION_PILLARS } from "./coreenactData";
 
 /**
@@ -57,7 +66,7 @@ export type SolutionPillarItem = SolutionPillar["items"][number];
 export const PILLAR_BANNER_IMAGES: Record<string, string> = {
   "run-transform": dynamicsCoreImg,
   "data-ai-insights": spotlightAiImg,
-  "scale-localize": spotlightErpImg,
+  "scale-localize": capErpRolloutImg,
   "secure-govern": cybersecurityImg,
   "ai-productivity": aiProductivityImg,
   "edcore-solution": spotlightEdcoreImg,
@@ -83,30 +92,30 @@ export const SOLUTION_ITEM_IMAGES: Record<string, string> = {
 
   // Data, AI & Insights
   "Power BI Executive Dashboards": spotlightAiImg,
-  "Jet Reports for Business Central": erpAuditImg,
-  "Microsoft Fabric & OneLake": cloudInfraImg,
+  "Jet Reports for Business Central": capErpAuditImg,
+  "Microsoft Fabric & OneLake": heroTechArchitectureImg,
   "Data & AI Advisory": copilotArchImg,
 
   // Scale & Localize
-  "Global ERP Rollouts": erpConsultingImg,
+  "Global ERP Rollouts": capErpRolloutImg,
   "India Localization & Statutory Compliance": industryOpsImg,
   "NAV to Cloud Migration": spotlightErpImg,
 
   // Secure & Govern
-  "Security & Role Governance (RBAC)": copilotSecurityImg,
+  "Security & Role Governance (RBAC)": capSecurityRbacImg,
   "ERP Audit & Health Check": erpAuditImg,
-  "24/7 Managed Services & Support": cloudInfraImg,
+  "24/7 Managed Services & Support": capCloudOpsImg,
 
   // AI & Productivity (Agentic AI)
   "Microsoft Copilot for Business Central": aiProductivityImg,
-  "Custom Agentic AI Solutions": agenticAiImg,
-  "Digital Transformation Advisory": enterpriseTeamImg,
+  "Custom Agentic AI Solutions": heroCopilotEnterpriseImg,
+  "Digital Transformation Advisory": heroErpConsultingImg,
 
   // EdCore
   "Student Lifecycle & Admissions": spotlightEdcoreImg,
   "Automated Fee & Financial Accounting": erpConsultingImg,
-  "Academic Planning & Timetable Engine": copilotCanvasImg,
-  "Integrated LMS & Student Portal": copilotM365Img,
+  "Academic Planning & Timetable Engine": copilotWorkRolesImg,
+  "Integrated LMS & Student Portal": copilot101HeroImg,
 };
 
 export const ITEM_TAGS: Record<string, string> = {

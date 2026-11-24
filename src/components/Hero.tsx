@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import type { PageType } from "../types";
-import heroTechArchitectureImg from "../assets/images/hero_tech_architecture_1795509587923.jpg";
+import heroErpConsultingImg from "../assets/images/hero_erp_consulting_1795510258469.jpg";
 import { useSiteContent } from "../context/SiteContentContext";
 import { safeAssetUrl } from "../data/siteDefaults";
 
@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const { cms } = useSiteContent();
   const hero = cms.hero;
-  const heroImgSrc = safeAssetUrl(hero.heroImageUrl, heroTechArchitectureImg);
+  const heroImgSrc = safeAssetUrl(hero.heroImageUrl, heroErpConsultingImg);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const heroImgFailed = failedSrc === heroImgSrc;
 

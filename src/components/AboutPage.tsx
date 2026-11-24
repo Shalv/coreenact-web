@@ -18,8 +18,8 @@ import { safeAssetUrl } from "../data/siteDefaults";
 import enterpriseTeamImg from "../assets/images/indian_enterprise_team_1790050320734.jpg";
 import chiefArchitectImg from "../assets/images/lead_architect_portrait_1790047813689.jpg";
 import advisoryLeadImg from "../assets/images/indian_advisory_lead_1790050344886.jpg";
-import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
-import enterpriseHubImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
+import indiaHubImg from "../assets/images/indian_lead_architect_1790050330867.jpg";
+import canadaHubImg from "../assets/images/hero_architectural_studio_1795509423451.jpg";
 
 interface AboutPageProps {
   onOpenContact: () => void;
@@ -375,8 +375,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <img
                     src={
                       office.id === "india" || office.city.toLowerCase().includes("haryana")
-                        ? enterpriseHubImg
-                        : spotlightErpImg
+                        ? indiaHubImg
+                        : canadaHubImg
                     }
                     alt={`${office.city} enterprise office`}
                     className="w-full h-full object-cover"

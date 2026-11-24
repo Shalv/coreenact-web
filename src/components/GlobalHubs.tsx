@@ -3,13 +3,14 @@ import { motion } from "motion/react";
 import { MapPin, Building, Compass } from "lucide-react";
 import { GLOBAL_OFFICES } from "../data/solutionsData";
 import { MicrosoftLogo } from "./icons/MicrosoftIcons";
-import enterpriseTeamImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
-import spotlightErpImg from "../assets/images/spotlight_erp_cloud_1795506833942.jpg";
+import indianEnterpriseTeamImg from "../assets/images/indian_enterprise_team_1790050320734.jpg";
+import indianConsultantImg from "../assets/images/indian_d365_consultant_1790050307568.jpg";
+import heroArchitecturalStudioImg from "../assets/images/hero_architectural_studio_1795509423451.jpg";
 
 const OFFICE_IMAGES: Record<string, string> = {
-  Haryana: enterpriseTeamImg,
-  "New Delhi": enterpriseTeamImg,
-  "Mississauga / Toronto": spotlightErpImg,
+  Haryana: indianEnterpriseTeamImg,
+  "New Delhi": indianConsultantImg,
+  "Mississauga / Toronto": heroArchitecturalStudioImg,
 };
 
 interface GlobalHubsProps {

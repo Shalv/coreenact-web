@@ -8,13 +8,13 @@ import {
 import { MicrosoftLogo, MicrosoftAppBadge } from "./icons/MicrosoftIcons";
 import { useSiteContent } from "../context/SiteContentContext";
 import indianIndustryOpsImg from "../assets/images/indian_industry_ops_1790050360620.jpg";
-import enterpriseConsultingImg from "../assets/images/enterprise_consulting_team_1790047798645.jpg";
-import agenticAiImg from "../assets/images/agentic_ai_orchestration_1790754514111.jpg";
+import capErpRolloutImg from "../assets/images/capability_erp_rollout_1795510260185.jpg";
+import capErpAuditImg from "../assets/images/capability_erp_audit_1795510260254.jpg";
 
 const CASE_IMAGES: Record<string, string> = {
   "logistics-global": indianIndustryOpsImg,
-  "medtech-retail": enterpriseConsultingImg,
-  "fintech-enterprise": agenticAiImg,
+  "medtech-retail": capErpRolloutImg,
+  "fintech-enterprise": capErpAuditImg,
 };
 
 const CASE_TECH_BADGES: Record<string, Array<"business-central" | "copilot" | "power-bi" | "azure" | "power-automate" | "dataverse">> = {
