@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import type { PageType } from "../types";
-import heroErpConsultingImg from "../assets/images/hero_erp_consulting_1795510258469.jpg";
+import heroErpManufacturingIsometricImg from "../assets/images/hero_erp_manufacturing_isometric_1795511174656.jpg";
 import { useSiteContent } from "../context/SiteContentContext";
 import { safeAssetUrl } from "../data/siteDefaults";
 
@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const { cms } = useSiteContent();
   const hero = cms.hero;
-  const heroImgSrc = safeAssetUrl(hero.heroImageUrl, heroErpConsultingImg);
+  const heroImgSrc = safeAssetUrl(hero.heroImageUrl, heroErpManufacturingIsometricImg);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const heroImgFailed = failedSrc === heroImgSrc;
 
@@ -98,11 +98,12 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section id="hero" className="relative pt-16 text-left">
       {/* Clean Enterprise Split Hero Stage */}
-      <div className="bg-[#03131c] text-white">
-        <div className="mx-auto max-w-[1480px]">
-          <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+      <div className="relative overflow-hidden bg-[#03131c] text-white">
+        <div aria-hidden="true" className="px-hero-ambient pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-[1480px]">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             {/* Left Proposition Column */}
-            <div className="flex flex-col justify-between px-4 py-14 sm:px-6 sm:py-16 lg:col-span-6 lg:px-8 lg:py-20">
+            <div className="relative z-10 flex flex-col justify-between px-4 py-14 sm:px-6 sm:py-16 lg:col-span-6 lg:px-8 lg:py-20">
               <div className="space-y-6">
                 <p className="text-xs font-semibold tracking-wide text-[#a1b6bf] sm:text-[13px]">
                   {hero.eyebrow}
@@ -157,24 +158,22 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            {/* Right Clean Hardware & Enterprise Infrastructure Photography */}
-            <div className="relative min-h-[280px] bg-[#062536] sm:min-h-[360px] lg:col-span-6 lg:min-h-[520px]">
-              {!heroImgFailed ? (
-                <img
-                  key={heroImgSrc}
-                  src={heroImgSrc}
-                  alt={hero.headline}
-                  referrerPolicy="no-referrer"
-                  onError={() => setFailedSrc(heroImgSrc)}
-                  className="h-full w-full object-cover object-center"
-                />
-              ) : (
-                <div className="h-full w-full bg-gradient-to-br from-[#093c56] via-[#062536] to-[#03131c]" />
-              )}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03131c]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#03131c] lg:via-[#03131c]/20 lg:to-transparent"
-              />
+            {/* Right Enterprise Manufacturing & Cloud ERP 3D Visualization */}
+            <div className="relative flex items-center justify-center px-2 pb-10 sm:px-6 lg:col-span-6 lg:px-0 lg:py-8 lg:pr-4">
+              <div className="px-hero-merge-x relative aspect-video w-full max-w-[780px]">
+                {!heroImgFailed ? (
+                  <img
+                    key={heroImgSrc}
+                    src={heroImgSrc}
+                    alt={hero.headline}
+                    referrerPolicy="no-referrer"
+                    onError={() => setFailedSrc(heroImgSrc)}
+                    className="px-hero-merge-y h-full w-full object-contain object-center"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-gradient-to-br from-[#093c56] via-[#062536] to-[#03131c]" />
+                )}
+              </div>
             </div>
           </div>
         </div>

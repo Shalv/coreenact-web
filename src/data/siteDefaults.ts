@@ -3,6 +3,8 @@ import { CASE_STUDIES } from "./solutionsData";
 import heroEnterpriseCoreImg from "../assets/images/hero_enterprise_core_1795506832726.jpg";
 import heroArchitecturalStudioImg from "../assets/images/hero_architectural_studio_1795509423451.jpg";
 import heroTechArchitectureImg from "../assets/images/hero_tech_architecture_1795509587923.jpg";
+import heroErpManufacturingIsometricImg from "../assets/images/hero_erp_manufacturing_isometric_1795511174656.jpg";
+import heroErpCloudIsometricImg from "../assets/images/hero_erp_cloud_isometric_1795511007290.jpg";
 import heroErpConsultingImg from "../assets/images/hero_erp_consulting_1795510258469.jpg";
 import capErpRolloutImg from "../assets/images/capability_erp_rollout_1795510260185.jpg";
 import capErpAuditImg from "../assets/images/capability_erp_audit_1795510260254.jpg";
@@ -182,6 +184,8 @@ export interface SiteCmsPayload {
 }
 
 export const PRESET_IMAGES: Array<{ label: string; url: string }> = [
+  { label: "Manufacturing & Cloud ERP 3D", url: heroErpManufacturingIsometricImg },
+  { label: "Cloud & ERP Architecture 3D", url: heroErpCloudIsometricImg },
   { label: "ERP Consulting Executive Session", url: heroErpConsultingImg },
   { label: "Multi-Entity ERP Rollout Workshop", url: capErpRolloutImg },
   { label: "ERP Code & Ledger Audit", url: capErpAuditImg },
@@ -242,7 +246,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
       "Unify cloud ERP financials, India GST compliance, Copilot agents, zero-trust governance, and hybrid IT operations—delivered from India and Canada.",
     primaryCtaLabel: "Schedule BC Architecture Review",
     secondaryCtaLabel: "Explore portfolio",
-    heroImageUrl: heroErpConsultingImg,
+    heroImageUrl: heroErpManufacturingIsometricImg,
     stats: [
       { value: "12+", label: "Years NAV & D365" },
       { value: "60 Days", label: "Cloud cutover" },
