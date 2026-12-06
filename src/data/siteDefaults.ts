@@ -51,6 +51,7 @@ export interface CmsSpotlightItem {
   summary: string;
   ctaLabel: string;
   imageUrl: string;
+  href?: string;
 }
 
 export interface CmsPortfolioDomain {
@@ -65,6 +66,7 @@ export interface CmsPortfolioDomain {
   imageUrl: string;
   primaryCtaLabel: string;
   secondaryCtaLabel: string;
+  href?: string;
 }
 
 export interface CmsSpotlights {
@@ -245,7 +247,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
     subtitle:
       "Unify cloud ERP financials, India GST compliance, Copilot agents, zero-trust governance, and hybrid IT operations—delivered from India and Canada.",
     primaryCtaLabel: "Schedule BC Architecture Review",
-    secondaryCtaLabel: "Explore portfolio",
+    secondaryCtaLabel: "Explore products & services",
     heroImageUrl: heroErpManufacturingIsometricImg,
     stats: [
       { value: "12+", label: "Years NAV & D365" },
@@ -262,41 +264,81 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
     ],
   },
   spotlights: {
-    sectionEyebrow: "Latest from Coreenact",
-    sectionTitle: "Business Central & cloud architectures built for scale",
-    portfolioEyebrow: "Platform Portfolio",
-    portfolioTitle: "Technology engineered for every layer of your Microsoft estate",
+    sectionEyebrow: "Products & Services",
+    sectionTitle: "Coreenact platforms & Business Central services built for scale",
+    portfolioEyebrow: "Product & Service Portfolio",
+    portfolioTitle: "Proprietary platforms and Microsoft ERP engineering under one roof",
     items: [
       {
-        kicker: "Cloud ERP · Business Central",
-        title: "Modernize legacy NAV and GP into Dynamics 365 Business Central",
+        kicker: "HRMS Product · EMFLO",
+        title: "EMFLO for HRMS — Payroll, Attendance & Workforce Operations",
         summary:
-          "Refactor custom C/AL logic into upgrade-safe AL extensions, preserve ledgers, and automate India GST in 60 days.",
-        ctaLabel: "Explore Business Central",
+          "Automate employee onboarding, Indian statutory payroll (PF, ESIC, PT, TDS), biometric attendance, leave approvals, and self-service workflows on one modern HRMS.",
+        ctaLabel: "Explore EMFLO HRMS",
+        imageUrl: capErpRolloutImg,
+        href: "https://hremflo.coreenact.com/landing",
+      },
+      {
+        kicker: "Service Platform · Service Hub",
+        title: "Service Hub — Ticket Routing, SLAs & Field Operations",
+        summary:
+          "Unify customer support queues, multi-tier SLA escalations, technician dispatch, asset tracking, and automated resolution workflows inside one hub.",
+        ctaLabel: "Open Service Hub",
+        imageUrl: capCloudOpsImg,
+        href: "https://servicehub.coreenact.com/",
+      },
+      {
+        kicker: "Cloud ERP · Business Central Services",
+        title: "Dynamics 365 Business Central Implementations & Migrations",
+        summary:
+          "Execute 60-day NAV-to-BC cloud cutovers, clean AL extensibility, India GST & e-Invoicing compliance, and 24/7 managed support.",
+        ctaLabel: "Explore BC Services",
         imageUrl: spotlightErpImg,
-      },
-      {
-        kicker: "Copilot Studio · Automation",
-        title: "Put reasoning AI agents inside finance and supply chain queues",
-        summary:
-          "Automate 3-way invoice matching, bank reconciliation, and dispatch exceptions inside Microsoft Teams and Business Central.",
-        ctaLabel: "Explore AI & Copilot",
-        imageUrl: spotlightAiImg,
-      },
-      {
-        kicker: "Education IP · EdCore",
-        title: "Unify multi-campus academics and finance on Dynamics 365",
-        summary:
-          "Run digital admissions, fee gateways, conflict-free timetables, RFID attendance, and GPS fleet tracking on one core.",
-        ctaLabel: "Explore EdCore ERP",
-        imageUrl: spotlightEdcoreImg,
       },
     ],
     domains: [
       {
+        id: "emflo-hrms",
+        tabLabel: "EMFLO for HRMS",
+        eyebrow: "01 · Coreenact HRMS Product",
+        headline: "Complete workforce, payroll, and statutory HR management",
+        description:
+          "Built by Coreenact for growing enterprises, EMFLO unifies core HR records, shift scheduling, automated Indian payroll runs, and employee self-service.",
+        capabilities: [
+          "Automated salary structures, arrears, TDS, PF, ESIC, and PT compliance",
+          "Biometric & geo-tagged attendance, shift rosters, and multi-level leave flows",
+          "Employee self-service portal for payslips, tax declarations, and reimbursements",
+        ],
+        metricValue: "100%",
+        metricLabel: "Payroll & statutory calculation accuracy",
+        imageUrl: capErpRolloutImg,
+        primaryCtaLabel: "Visit EMFLO HRMS",
+        secondaryCtaLabel: "Book EMFLO Demo",
+        href: "https://hremflo.coreenact.com/landing",
+      },
+      {
+        id: "service-hub",
+        tabLabel: "Service Hub",
+        eyebrow: "02 · Coreenact Service Management",
+        headline: "Orchestrate every support ticket, SLA, and field visit",
+        description:
+          "Service Hub gives operations and support teams complete visibility across incident intake, contract SLAs, technician dispatch, and asset history.",
+        capabilities: [
+          "Omnichannel ticket intake with automated priority routing and SLA timers",
+          "Field service scheduling, job sheets, spare-parts tracking, and sign-offs",
+          "Customer portal for real-time ticket status, approvals, and feedback",
+        ],
+        metricValue: "3x",
+        metricLabel: "Faster ticket triage and SLA resolution",
+        imageUrl: capCloudOpsImg,
+        primaryCtaLabel: "Launch Service Hub",
+        secondaryCtaLabel: "Request Service Hub Walkthrough",
+        href: "https://servicehub.coreenact.com/",
+      },
+      {
         id: "cloud-erp",
         tabLabel: "Business Central & Cloud ERP",
-        eyebrow: "01 · Core Business Applications",
+        eyebrow: "03 · Core Business Applications",
         headline: "Single-instance financial clarity across every subsidiary",
         description:
           "Deploy Microsoft Dynamics 365 Business Central and Finance & Operations using a structured 5-phase framework with clean AL extensibility.",
@@ -314,7 +356,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
       {
         id: "ai-copilot",
         tabLabel: "AI & Copilot Agents",
-        eyebrow: "02 · Intelligent Automation",
+        eyebrow: "04 · Intelligent Automation",
         headline: "Reasoning agents inside your Business Central queues",
         description:
           "Connect Microsoft Copilot Studio, Azure OpenAI, and Power Automate to live Business Central tables with human approval on financial postings.",
@@ -332,7 +374,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
       {
         id: "security-audit",
         tabLabel: "Security & ERP Audits",
-        eyebrow: "03 · Governance & Diagnostics",
+        eyebrow: "05 · Governance & Diagnostics",
         headline: "Diagnose bottlenecks and close RBAC gaps before audit day",
         description:
           "Independent audits examine AL/C/AL custom code, SQL indexing, API latency, Segregation of Duties, and license utilization.",
@@ -350,7 +392,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
       {
         id: "cloud-noc",
         tabLabel: "Hybrid Cloud & 24/7 NOC",
-        eyebrow: "04 · Infrastructure & Managed Care",
+        eyebrow: "06 · Infrastructure & Managed Care",
         headline: "Always-on infrastructure engineered for mission-critical uptime",
         description:
           "Resilient Azure and hybrid landing zones, SD-WAN segmentation, disaster recovery drills, and 24/7 Level 1–3 Business Central support.",
@@ -368,7 +410,7 @@ export const DEFAULT_SITE_CMS: SiteCmsPayload = {
       {
         id: "industry-ip",
         tabLabel: "Industry Blueprints & EdCore",
-        eyebrow: "05 · Vertical Accelerators",
+        eyebrow: "07 · Vertical Accelerators",
         headline: "Configured Business Central blueprints for regulated sectors",
         description:
           "Production templates tailored for discrete manufacturing, cold-chain pharma, wholesale distribution, and Coreenact's EdCore ERP.",

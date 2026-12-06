@@ -115,37 +115,50 @@ function mergePayload(raw: unknown): SiteCmsPayload {
           ? src.hero.quickTasks
           : DEFAULT_SITE_CMS.hero.quickTasks,
     },
-    spotlights: {
-      ...DEFAULT_SITE_CMS.spotlights,
-      ...(isPlainObject(src.spotlights) ? src.spotlights : {}),
-      items:
-        Array.isArray(src.spotlights?.items) && src.spotlights.items.length > 0
-          ? src.spotlights.items.map((item, idx) => ({
-              ...DEFAULT_SITE_CMS.spotlights.items[idx % DEFAULT_SITE_CMS.spotlights.items.length],
-              ...item,
-              imageUrl: safeAssetUrl(
-                item.imageUrl,
-                DEFAULT_SITE_CMS.spotlights.items[idx % DEFAULT_SITE_CMS.spotlights.items.length]
-                  .imageUrl
-              ),
-            }))
-          : DEFAULT_SITE_CMS.spotlights.items,
-      domains:
-        Array.isArray(src.spotlights?.domains) && src.spotlights.domains.length > 0
-          ? src.spotlights.domains.map((dom, idx) => ({
-              ...DEFAULT_SITE_CMS.spotlights.domains[
-                idx % DEFAULT_SITE_CMS.spotlights.domains.length
-              ],
-              ...dom,
-              imageUrl: safeAssetUrl(
-                dom.imageUrl,
-                DEFAULT_SITE_CMS.spotlights.domains[
+    spotlights: (() => {
+      const incoming = isPlainObject(src.spotlights) ? src.spotlights : null;
+      const isLegacyUnmodified =
+        incoming &&
+        incoming.sectionEyebrow === "Latest from Coreenact" &&
+        incoming.sectionTitle === "Business Central & cloud architectures built for scale";
+      if (!incoming || isLegacyUnmodified) {
+        return DEFAULT_SITE_CMS.spotlights;
+      }
+      return {
+        ...DEFAULT_SITE_CMS.spotlights,
+        ...incoming,
+        items:
+          Array.isArray(incoming.items) && incoming.items.length > 0
+            ? incoming.items.map((item, idx) => ({
+                ...DEFAULT_SITE_CMS.spotlights.items[
+                  idx % DEFAULT_SITE_CMS.spotlights.items.length
+                ],
+                ...item,
+                imageUrl: safeAssetUrl(
+                  item.imageUrl,
+                  DEFAULT_SITE_CMS.spotlights.items[
+                    idx % DEFAULT_SITE_CMS.spotlights.items.length
+                  ].imageUrl
+                ),
+              }))
+            : DEFAULT_SITE_CMS.spotlights.items,
+        domains:
+          Array.isArray(incoming.domains) && incoming.domains.length > 0
+            ? incoming.domains.map((dom, idx) => ({
+                ...DEFAULT_SITE_CMS.spotlights.domains[
                   idx % DEFAULT_SITE_CMS.spotlights.domains.length
-                ].imageUrl
-              ),
-            }))
-          : DEFAULT_SITE_CMS.spotlights.domains,
-    },
+                ],
+                ...dom,
+                imageUrl: safeAssetUrl(
+                  dom.imageUrl,
+                  DEFAULT_SITE_CMS.spotlights.domains[
+                    idx % DEFAULT_SITE_CMS.spotlights.domains.length
+                  ].imageUrl
+                ),
+              }))
+            : DEFAULT_SITE_CMS.spotlights.domains,
+      };
+    })(),
     capabilities: {
       ...DEFAULT_SITE_CMS.capabilities,
       ...(isPlainObject(src.capabilities) ? src.capabilities : {}),

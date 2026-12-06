@@ -145,7 +145,11 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={scrollToSolutions}
                   className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[#093c56] hover:text-[#062536] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>{hero.secondaryCtaLabel || "Explore portfolio"}</span>
+                  <span>
+                    {hero.secondaryCtaLabel && hero.secondaryCtaLabel !== "Explore portfolio"
+                      ? hero.secondaryCtaLabel
+                      : "Explore products & services"}
+                  </span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

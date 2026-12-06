@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import type { PageType } from "../types";
 import { useSiteContent } from "../context/SiteContentContext";
 import { safeAssetUrl } from "../data/siteDefaults";
@@ -12,6 +12,22 @@ interface LatestSpotlightsSectionProps {
   onOpenContact: (interest?: string) => void;
 }
 
+function safeExternalUrl(url: string | undefined): string | null {
+  const trimmed = (url || "").trim();
+  if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
+    return trimmed;
+  }
+  return null;
+}
+
+function formatHost(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
+
 export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = ({
   onSelectPage,
   onOpenService,
@@ -21,19 +37,27 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
   const { cms } = useSiteContent();
   const { spotlights: cmsSpotlights } = cms;
   const [activeTabId, setActiveTabId] = useState<string>(
-    cmsSpotlights.domains[0]?.id || "cloud-erp"
+    cmsSpotlights.domains[0]?.id || "emflo-hrms"
   );
 
   const spotlightHandlers: Array<() => void> = [
+    () => onOpenContact("EMFLO for HRMS Demo"),
+    () => onOpenContact("Service Hub Walkthrough"),
     () => onOpenSolution("dynamics-365-business-central"),
-    () => onSelectPage("ai-agents"),
-    () => onOpenSolution("edcore-solution"),
   ];
 
   const domainHandlers: Record<
     string,
     { onPrimary: () => void; onSecondary: () => void }
   > = {
+    "emflo-hrms": {
+      onPrimary: () => onOpenContact("EMFLO for HRMS Implementation"),
+      onSecondary: () => onOpenContact("EMFLO for HRMS Demo"),
+    },
+    "service-hub": {
+      onPrimary: () => onOpenContact("Service Hub Platform Setup"),
+      onSecondary: () => onOpenContact("Service Hub Walkthrough"),
+    },
     "cloud-erp": {
       onPrimary: () => onOpenService("erp-consulting"),
       onSecondary: () => onOpenContact("NAV to Business Central Cloud Migration"),
@@ -63,9 +87,11 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
     onPrimary: () => onSelectPage("solutions"),
     onSecondary: () => onOpenContact(activeDomain.headline),
   };
+  const activeDomainHref = safeExternalUrl(activeDomain.href);
 
   const leadItem = cmsSpotlights.items[0];
   const secondaryItems = cmsSpotlights.items.slice(1, 3);
+  const leadHref = leadItem ? safeExternalUrl(leadItem.href) : null;
 
   return (
     <section
@@ -73,9 +99,9 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
       className="bg-[#f7fafb] py-16 sm:py-24 text-left"
     >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Part 1: Asymmetric Bento Spotlight Grid */}
+        {/* Part 1: Products & Services Asymmetric Bento Grid */}
         <div>
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#4c7284]">
                 {cmsSpotlights.sectionEyebrow}
@@ -84,18 +110,28 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
                 {cmsSpotlights.sectionTitle}
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onSelectPage("solutions")}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>Explore Products &amp; BC</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onSelectPage("solutions")}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer whitespace-nowrap"
+              >
+                <span>Products &amp; BC</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectPage("services")}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#515e64] hover:text-[#062536] cursor-pointer whitespace-nowrap"
+              >
+                <span>All Services</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Lead Featured Spotlight Tile (Left 6 Cols) */}
+            {/* Lead Featured Product Tile (Left 6 Cols): EMFLO for HRMS */}
             {leadItem && (
               <article className="lg:col-span-6 group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-[#093c56]/40">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#062536]">
@@ -109,9 +145,16 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                   <div className="space-y-2.5">
-                    <p className="font-mono text-xs font-medium text-[#4c7284]">
-                      {leadItem.kicker}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-mono text-xs font-semibold text-[#4e7b0d]">
+                        {leadItem.kicker}
+                      </p>
+                      {leadHref && (
+                        <span className="font-mono text-[11px] text-[#4c7284]">
+                          {formatHost(leadHref)}
+                        </span>
+                      )}
+                    </div>
                     <h3 className="font-heading text-xl sm:text-2xl font-bold leading-snug text-[#062536] group-hover:text-[#093c56] transition-colors">
                       {leadItem.title}
                     </h3>
@@ -119,24 +162,44 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
                       {leadItem.summary}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100">
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                    {leadHref ? (
+                      <a
+                        href={leadHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#093c56] px-4 py-2.5 text-sm font-semibold text-[#f7fafb] transition-colors hover:bg-[#062536]"
+                      >
+                        <span>{leadItem.ctaLabel}</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={spotlightHandlers[0]}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer"
+                      >
+                        <span>{leadItem.ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={spotlightHandlers[0]}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer"
+                      onClick={() => onOpenContact(`${leadItem.title} — Product Demo`)}
+                      className="text-xs font-semibold text-[#515e64] hover:text-[#093c56] cursor-pointer"
                     >
-                      <span>{leadItem.ctaLabel}</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      Request a demo
                     </button>
                   </div>
                 </div>
               </article>
             )}
 
-            {/* Stacked Horizontal Bento Spotlights (Right 6 Cols) */}
+            {/* Stacked Horizontal Bento Tiles (Right 6 Cols): Service Hub + BC Services */}
             <div className="lg:col-span-6 grid grid-rows-1 sm:grid-rows-2 gap-6">
               {secondaryItems.map((item, idx) => {
                 const handlerIdx = idx + 1;
+                const itemHref = safeExternalUrl(item.href);
                 return (
                   <article
                     key={`${item.title}-${handlerIdx}`}
@@ -153,9 +216,16 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
                     </div>
                     <div className="sm:col-span-7 flex flex-col justify-between p-6">
                       <div className="space-y-2">
-                        <p className="font-mono text-xs font-medium text-[#4c7284]">
-                          {item.kicker}
-                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-mono text-xs font-semibold text-[#4e7b0d]">
+                            {item.kicker}
+                          </p>
+                          {itemHref && (
+                            <span className="font-mono text-[11px] text-[#4c7284]">
+                              {formatHost(itemHref)}
+                            </span>
+                          )}
+                        </div>
                         <h3 className="font-heading text-lg font-bold leading-snug text-[#062536] group-hover:text-[#093c56] transition-colors">
                           {item.title}
                         </h3>
@@ -163,18 +233,37 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
                           {item.summary}
                         </p>
                       </div>
-                      <div className="mt-5">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                        {itemHref ? (
+                          <a
+                            href={itemHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536]"
+                          >
+                            <span>{item.ctaLabel}</span>
+                            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={
+                              spotlightHandlers[
+                                handlerIdx % spotlightHandlers.length
+                              ]
+                            }
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer"
+                          >
+                            <span>{item.ctaLabel}</span>
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                          </button>
+                        )}
                         <button
                           type="button"
-                          onClick={
-                            spotlightHandlers[
-                              handlerIdx % spotlightHandlers.length
-                            ]
-                          }
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer"
+                          onClick={() => onOpenContact(`${item.title} — Walkthrough`)}
+                          className="text-xs font-medium text-[#515e64] hover:text-[#093c56] cursor-pointer"
                         >
-                          <span>{item.ctaLabel}</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                          Book walkthrough
                         </button>
                       </div>
                     </div>
@@ -185,7 +274,7 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
           </div>
         </div>
 
-        {/* Part 2: Tabbed Technology Portfolio Bento */}
+        {/* Part 2: Tabbed Product & Platform Portfolio Bento */}
         <div className="border-t border-slate-200 pt-16 sm:pt-20">
           <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-2">
@@ -200,7 +289,7 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
             {/* Segmented Domain Tabs */}
             <div
               role="tablist"
-              aria-label="Coreenact technology portfolio domains"
+              aria-label="Coreenact product and technology portfolio"
               className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-[#f4f8f8] p-1.5"
             >
               {cmsSpotlights.domains.map((domain) => {
@@ -257,14 +346,26 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-slate-200 pt-6">
-                <button
-                  type="button"
-                  onClick={activeHandlers.onPrimary}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#093c56] px-5 py-2.5 text-xs font-semibold text-[#f7fafb] transition-colors hover:bg-[#062536] cursor-pointer whitespace-nowrap shrink-0 sm:text-sm"
-                >
-                  <span>{activeDomain.primaryCtaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                {activeDomainHref ? (
+                  <a
+                    href={activeDomainHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#093c56] px-5 py-2.5 text-xs font-semibold text-[#f7fafb] transition-colors hover:bg-[#062536] whitespace-nowrap shrink-0 sm:text-sm"
+                  >
+                    <span>{activeDomain.primaryCtaLabel}</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={activeHandlers.onPrimary}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#093c56] px-5 py-2.5 text-xs font-semibold text-[#f7fafb] transition-colors hover:bg-[#062536] cursor-pointer whitespace-nowrap shrink-0 sm:text-sm"
+                  >
+                    <span>{activeDomain.primaryCtaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={activeHandlers.onSecondary}
