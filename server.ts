@@ -1901,6 +1901,245 @@ app.post("/api/agents/visibility-snapshot", async (req, res) => {
   }
 });
 
+// ---------------------------------------------------------------------------
+// Sarvam AI Voice Agent Pipeline (Saaras STT -> sarvam-105b-conversations -> Bulbul TTS)
+// ---------------------------------------------------------------------------
+const SARVAM_API_BASE = "https://api.sarvam.ai";
+const SARVAM_TTS_LANGUAGES = new Set([
+  "bn-IN",
+  "en-IN",
+  "gu-IN",
+  "hi-IN",
+  "kn-IN",
+  "ml-IN",
+  "mr-IN",
+  "od-IN",
+  "pa-IN",
+  "ta-IN",
+  "te-IN",
+]);
+const SARVAM_TTS_SPEAKERS = new Set([
+  "priya",
+  "aditya",
+  "ritu",
+  "shubh",
+  "kavya",
+  "rohan",
+  "neha",
+  "rahul",
+  "pooja",
+  "simran",
+  "dev",
+  "ishita",
+  "shreya",
+  "varun",
+]);
+
+function mapAudioMimeToSarvam(mimeType = ""): {
+  ext: string;
+  cleanMime: string;
+  codec?: string;
+} {
+  const m = mimeType.toLowerCase();
+  if (m.includes("wav")) return { ext: "wav", cleanMime: "audio/wav", codec: "wav" };
+  if (m.includes("mp3") || m.includes("mpeg")) return { ext: "mp3", cleanMime: "audio/mpeg", codec: "mp3" };
+  if (m.includes("ogg")) return { ext: "ogg", cleanMime: "audio/ogg", codec: "ogg" };
+  if (m.includes("mp4") || m.includes("m4a")) return { ext: "m4a", cleanMime: "audio/mp4", codec: "mp4" };
+  return { ext: "webm", cleanMime: "audio/webm", codec: "webm" };
+}
+
+function cleanTextForSpeech(text: string): string {
+  return text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/[*_`#>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 1200);
+}
+
+app.get("/api/sarvam/status", (_req, res) => {
+  res.json({
+    configured: Boolean((process.env.SARVAM_API_KEY || "").trim()),
+    models: {
+      stt: "saaras:v4",
+      llm: "sarvam-105b-conversations",
+      tts: "bulbul:v3",
+    },
+  });
+});
+
+app.post("/api/sarvam/voice-turn", async (req, res) => {
+  const sarvamKey = (process.env.SARVAM_API_KEY || "").trim();
+  if (!sarvamKey) {
+    return res.status(503).json({
+      error: "SARVAM_API_KEY is not configured in .env on the server.",
+    });
+  }
+
+  try {
+    const {
+      audioBase64,
+      audioMimeType = "audio/webm",
+      text,
+      messages = [],
+      languageCode = "unknown",
+      speaker = "priya",
+      systemPrompt,
+    } = req.body || {};
+
+    let userTranscript = typeof text === "string" ? text.trim() : "";
+    let detectedLanguage: string | null = null;
+
+    // 1. Speech-to-Text (Saaras v4) when audio is supplied
+    if (audioBase64 && typeof audioBase64 === "string") {
+      const stripped = audioBase64.replace(/^data:[^;]+;base64,/, "");
+      const audioBuffer = Buffer.from(stripped, "base64");
+      if (audioBuffer.length === 0) {
+        return res.status(400).json({ error: "Recorded audio clip was empty." });
+      }
+
+      const audioInfo = mapAudioMimeToSarvam(audioMimeType);
+      const form = new FormData();
+      const blob = new Blob([audioBuffer], { type: audioInfo.cleanMime });
+      form.append("file", blob, `voice.${audioInfo.ext}`);
+      form.append("model", "saaras:v4");
+      form.append("mode", "transcribe");
+      form.append("language_code", languageCode && languageCode !== "auto" ? languageCode : "unknown");
+      if (audioInfo.codec) {
+        form.append("input_audio_codec", audioInfo.codec);
+      }
+
+      const sttRes = await fetch(`${SARVAM_API_BASE}/speech-to-text`, {
+        method: "POST",
+        headers: {
+          "api-subscription-key": sarvamKey,
+        },
+        body: form,
+      });
+
+      const sttData: any = await sttRes.json().catch(() => ({}));
+      if (!sttRes.ok) {
+        return res.status(sttRes.status).json({
+          error: sttData?.error?.message || sttData?.detail || "Sarvam Speech-to-Text failed.",
+        });
+      }
+
+      userTranscript = String(sttData.transcript || "").trim();
+      detectedLanguage = sttData.language_code || null;
+
+      if (!userTranscript) {
+        return res.status(422).json({
+          error: "Could not detect speech in the audio clip. Please try speaking again.",
+        });
+      }
+    }
+
+    if (!userTranscript) {
+      return res.status(400).json({ error: "Provide either voice audio or a text message." });
+    }
+
+    // 2. Conversational LLM (sarvam-105b-conversations)
+    const targetLang =
+      languageCode && languageCode !== "unknown" && languageCode !== "auto"
+        ? languageCode
+        : detectedLanguage && SARVAM_TTS_LANGUAGES.has(detectedLanguage)
+          ? detectedLanguage
+          : "en-IN";
+
+    const defaultSystem =
+      `You are Coreenact's multilingual Voice Agent built on Sarvam AI. ` +
+      `Reply naturally in plain spoken prose (2 to 4 concise sentences, no markdown bullets, asterisks, or tables) ` +
+      `because your response will be spoken aloud. ` +
+      `Respond in the user's language (preferred BCP-47 code: ${targetLang}). ` +
+      `You can help with Microsoft Dynamics 365 Business Central, NAV cloud migrations, India GST localization, EdCore Education ERP, Copilot AI agents, or general questions.\n\n` +
+      `${COREENACT_WEBSITE_KNOWLEDGE.slice(0, 2600)}`;
+
+    const history: Array<{ role: "user" | "assistant"; content: string }> = Array.isArray(messages)
+      ? messages
+          .filter(
+            (m: any) =>
+              m &&
+              (m.role === "user" || m.role === "assistant") &&
+              typeof m.content === "string" &&
+              m.content.trim().length > 0
+          )
+          .slice(-10)
+          .map((m: any) => ({ role: m.role, content: m.content.trim() }))
+      : [];
+
+    const chatMessages = [
+      { role: "system", content: typeof systemPrompt === "string" && systemPrompt.trim() ? systemPrompt.trim() : defaultSystem },
+      ...history,
+      { role: "user", content: userTranscript },
+    ];
+
+    const chatRes = await fetch(`${SARVAM_API_BASE}/v1/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-subscription-key": sarvamKey,
+      },
+      body: JSON.stringify({
+        model: "sarvam-105b-conversations",
+        messages: chatMessages,
+        temperature: 0.6,
+        max_tokens: 280,
+      }),
+    });
+
+    const chatData: any = await chatRes.json().catch(() => ({}));
+    if (!chatRes.ok) {
+      return res.status(chatRes.status).json({
+        error: chatData?.error?.message || chatData?.detail || "Sarvam chat completion failed.",
+      });
+    }
+
+    const rawReply = String(chatData?.choices?.[0]?.message?.content || "").trim();
+    const spokenReply = cleanTextForSpeech(rawReply) || "Sorry, I didn't catch that. Could you repeat?";
+
+    // 3. Text-to-Speech (Bulbul v3)
+    const chosenSpeaker = SARVAM_TTS_SPEAKERS.has(speaker) ? speaker : "priya";
+    const ttsRes = await fetch(`${SARVAM_API_BASE}/text-to-speech`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "api-subscription-key": sarvamKey,
+      },
+      body: JSON.stringify({
+        text: spokenReply,
+        language_code: targetLang,
+        speaker: chosenSpeaker,
+        model: "bulbul:v3",
+        output_audio_codec: "mp3",
+      }),
+    });
+
+    const ttsData: any = await ttsRes.json().catch(() => ({}));
+    if (!ttsRes.ok) {
+      return res.status(ttsRes.status).json({
+        error: ttsData?.error?.message || ttsData?.detail || "Sarvam Text-to-Speech failed.",
+      });
+    }
+
+    const audioOutBase64 = Array.isArray(ttsData?.audios) && ttsData.audios[0] ? ttsData.audios[0] : "";
+
+    return res.json({
+      transcript: userTranscript,
+      detectedLanguage: detectedLanguage || targetLang,
+      ttsLanguageCode: targetLang,
+      speaker: chosenSpeaker,
+      reply: rawReply || spokenReply,
+      audioBase64: audioOutBase64,
+      mimeType: "audio/mpeg",
+    });
+  } catch (err: any) {
+    console.error("Sarvam Voice Agent error:", err);
+    return res.status(500).json({
+      error: err?.message || "Voice agent request failed.",
+    });
+  }
+});
+
 // 3. Google Maps Grounding Endpoint
 app.post("/api/maps-grounding", async (req, res) => {
   try {

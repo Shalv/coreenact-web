@@ -64,191 +64,240 @@ export const LatestSpotlightsSection: React.FC<LatestSpotlightsSectionProps> = (
     onSecondary: () => onOpenContact(activeDomain.headline),
   };
 
+  const leadItem = cmsSpotlights.items[0];
+  const secondaryItems = cmsSpotlights.items.slice(1, 3);
+
   return (
     <section
       id="latest-spotlights"
-      className="bg-[#ffffff] py-16 sm:py-24 text-left"
+      className="bg-[#f7fafb] py-16 sm:py-24 text-left"
     >
-      <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8 space-y-24">
-        {/* Part 1: 3-Up Editorial Spotlight */}
+      <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Part 1: Asymmetric Bento Spotlight Grid */}
         <div>
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold text-[var(--color-brand)]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#4c7284]">
                 {cmsSpotlights.sectionEyebrow}
               </p>
-              <h2 className="mt-1.5 font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl [text-wrap:balance]">
+              <h2 className="mt-1.5 font-heading text-2xl font-bold tracking-tight text-[#062536] sm:text-3xl lg:text-4xl [text-wrap:balance]">
                 {cmsSpotlights.sectionTitle}
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onSelectPage("solutions")}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-brand)] hover:opacity-80 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Explore Products &amp; BC</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {cmsSpotlights.items.map((item, idx) => (
-              <article
-                key={`${item.title}-${idx}`}
-                className="group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
-                    <img
-                      src={safeAssetUrl(item.imageUrl, spotlightErpImg)}
-                      alt={item.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="mt-5 space-y-2">
-                    <p className="text-xs font-medium text-slate-500">
-                      {item.kicker}
-                    </p>
-                    <h3 className="font-heading text-lg font-bold leading-snug text-slate-900 group-hover:text-[var(--color-brand)] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-600">
-                      {item.summary}
-                    </p>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Lead Featured Spotlight Tile (Left 6 Cols) */}
+            {leadItem && (
+              <article className="lg:col-span-6 group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-[#093c56]/40">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#062536]">
+                  <img
+                    src={safeAssetUrl(leadItem.imageUrl, spotlightErpImg)}
+                    alt={leadItem.title}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </div>
-
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={
-                      spotlightHandlers[idx % spotlightHandlers.length]
-                    }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-brand)] hover:opacity-80 cursor-pointer"
-                  >
-                    <span>{item.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                  <div className="space-y-2.5">
+                    <p className="font-mono text-xs font-medium text-[#4c7284]">
+                      {leadItem.kicker}
+                    </p>
+                    <h3 className="font-heading text-xl sm:text-2xl font-bold leading-snug text-[#062536] group-hover:text-[#093c56] transition-colors">
+                      {leadItem.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#515e64]">
+                      {leadItem.summary}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={spotlightHandlers[0]}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer"
+                    >
+                      <span>{leadItem.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
               </article>
-            ))}
+            )}
+
+            {/* Stacked Horizontal Bento Spotlights (Right 6 Cols) */}
+            <div className="lg:col-span-6 grid grid-rows-1 sm:grid-rows-2 gap-6">
+              {secondaryItems.map((item, idx) => {
+                const handlerIdx = idx + 1;
+                return (
+                  <article
+                    key={`${item.title}-${handlerIdx}`}
+                    className="group grid grid-cols-1 sm:grid-cols-12 items-stretch overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-[#093c56]/40"
+                  >
+                    <div className="sm:col-span-5 min-h-[190px] overflow-hidden bg-[#062536]">
+                      <img
+                        src={safeAssetUrl(item.imageUrl, spotlightErpImg)}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="sm:col-span-7 flex flex-col justify-between p-6">
+                      <div className="space-y-2">
+                        <p className="font-mono text-xs font-medium text-[#4c7284]">
+                          {item.kicker}
+                        </p>
+                        <h3 className="font-heading text-lg font-bold leading-snug text-[#062536] group-hover:text-[#093c56] transition-colors">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#515e64]">
+                          {item.summary}
+                        </p>
+                      </div>
+                      <div className="mt-5">
+                        <button
+                          type="button"
+                          onClick={
+                            spotlightHandlers[
+                              handlerIdx % spotlightHandlers.length
+                            ]
+                          }
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer"
+                        >
+                          <span>{item.ctaLabel}</span>
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Part 2: Underline-Tabbed Technology Portfolio */}
-        <div className="border-t border-slate-200/80 pt-16 sm:pt-20">
-          <div className="mb-8 max-w-2xl space-y-2">
-            <p className="text-xs font-semibold text-[var(--color-brand)]">
-              {cmsSpotlights.portfolioEyebrow}
-            </p>
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl [text-wrap:balance]">
-              {cmsSpotlights.portfolioTitle}
-            </h2>
+        {/* Part 2: Tabbed Technology Portfolio Bento */}
+        <div className="border-t border-slate-200 pt-16 sm:pt-20">
+          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl space-y-2">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#4c7284]">
+                {cmsSpotlights.portfolioEyebrow}
+              </p>
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-[#062536] sm:text-3xl lg:text-4xl [text-wrap:balance]">
+                {cmsSpotlights.portfolioTitle}
+              </h2>
+            </div>
+
+            {/* Segmented Domain Tabs */}
+            <div
+              role="tablist"
+              aria-label="Coreenact technology portfolio domains"
+              className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-[#f4f8f8] p-1.5"
+            >
+              {cmsSpotlights.domains.map((domain) => {
+                const isActive = domain.id === activeDomain.id;
+                return (
+                  <button
+                    key={domain.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTabId(domain.id)}
+                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none ${
+                      isActive
+                        ? "bg-[#093c56] text-[#f7fafb]"
+                        : "text-[#515e64] hover:text-[#062536]"
+                    }`}
+                  >
+                    {domain.tabLabel}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Clean Underline Tabs */}
-          <div
-            role="tablist"
-            aria-label="Coreenact technology portfolio domains"
-            className="mb-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-slate-200"
-          >
-            {cmsSpotlights.domains.map((domain) => {
-              const isActive = domain.id === activeDomain.id;
-              return (
-                <button
-                  key={domain.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTabId(domain.id)}
-                  className={`relative pb-3 text-xs font-semibold transition-colors sm:text-sm cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none ${
-                    isActive
-                      ? "text-[var(--color-brand)]"
-                      : "text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  <span>{domain.tabLabel}</span>
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--color-brand)]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Domain Showcase Panel */}
+          {/* Active Domain Bento Showcase */}
           <div
             role="tabpanel"
-            className="overflow-hidden rounded-xl border border-slate-200/80 bg-[#ffffff]"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
           >
-            <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-              <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
-                <div className="space-y-4">
-                  <div className="text-xs font-mono font-medium text-slate-500">
-                    {activeDomain.eyebrow}
-                  </div>
-                  <h3 className="font-heading text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl [text-wrap:balance]">
-                    {activeDomain.headline}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                    {activeDomain.description}
-                  </p>
-
-                  <ul className="space-y-2.5 pt-2">
-                    {activeDomain.capabilities.map((cap, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2.5 text-sm text-slate-700"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-brand)]" />
-                        <span>{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
+            {/* Left Bento Card: Domain Architecture Narrative */}
+            <div className="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 sm:p-10">
+              <div className="space-y-4">
+                <div className="font-mono text-xs font-semibold text-[#4e7b0d]">
+                  {activeDomain.eyebrow}
                 </div>
+                <h3 className="font-heading text-2xl font-bold tracking-tight text-[#062536] sm:text-3xl [text-wrap:balance]">
+                  {activeDomain.headline}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#515e64] sm:text-base">
+                  {activeDomain.description}
+                </p>
 
-                <div className="mt-8 flex flex-col gap-6 border-t border-slate-200/80 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-heading font-mono tabular-nums text-3xl font-bold text-[var(--color-brand)]">
-                      {activeDomain.metricValue}
-                    </span>
-                    <span className="max-w-[220px] text-xs leading-snug text-slate-500">
-                      {activeDomain.metricLabel}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={activeHandlers.onPrimary}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-brand)] px-5 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0 sm:text-sm"
+                <ul className="space-y-2.5 pt-2">
+                  {activeDomain.capabilities.map((cap, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-sm text-[#3c4a51]"
                     >
-                      <span>{activeDomain.primaryCtaLabel}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={activeHandlers.onSecondary}
-                      className="text-xs font-semibold text-slate-600 hover:text-[var(--color-brand)] cursor-pointer whitespace-nowrap shrink-0 sm:text-sm"
-                    >
-                      {activeDomain.secondaryCtaLabel}
-                    </button>
-                  </div>
-                </div>
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#4e7b0d]" />
+                      <span>{cap}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="relative min-h-[260px] bg-slate-100 lg:col-span-5">
+              <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-slate-200 pt-6">
+                <button
+                  type="button"
+                  onClick={activeHandlers.onPrimary}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#093c56] px-5 py-2.5 text-xs font-semibold text-[#f7fafb] transition-colors hover:bg-[#062536] cursor-pointer whitespace-nowrap shrink-0 sm:text-sm"
+                >
+                  <span>{activeDomain.primaryCtaLabel}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={activeHandlers.onSecondary}
+                  className="text-xs font-semibold text-[#093c56] hover:text-[#062536] cursor-pointer whitespace-nowrap shrink-0 sm:text-sm"
+                >
+                  {activeDomain.secondaryCtaLabel}
+                </button>
+              </div>
+            </div>
+
+            {/* Right Bento Stack: Visual Tile + Metric Anchor Tile */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <div className="relative flex-1 min-h-[240px] overflow-hidden rounded-2xl border border-slate-200 bg-[#062536]">
                 <img
                   src={safeAssetUrl(activeDomain.imageUrl, spotlightErpImg)}
                   alt={activeDomain.headline}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
+              </div>
+
+              <div className="rounded-2xl border border-[#093c56] bg-[#062536] p-6 sm:p-7 flex items-center justify-between gap-4">
+                <div>
+                  <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#a1b6bf]">
+                    Measured Impact
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-[#e1eaeb]">
+                    {activeDomain.metricLabel}
+                  </p>
+                </div>
+                <div className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-[#cce69c] shrink-0">
+                  {activeDomain.metricValue}
+                </div>
               </div>
             </div>
           </div>

@@ -124,6 +124,11 @@ const AdminPortalPage = lazy(() =>
     default: m.AdminPortalPage,
   }))
 );
+const SarvamVoiceAgentWidget = lazy(() =>
+  import("./components/SarvamVoiceAgentWidget").then((m) => ({
+    default: m.SarvamVoiceAgentWidget,
+  }))
+);
 
 /**
  * Reserves roughly the height of a page while its chunk arrives. Lighthouse
@@ -975,6 +980,7 @@ export default function App() {
           shifts when it arrives a moment later. */}
       {currentPage !== "admin" && (
         <Suspense fallback={null}>
+          <SarvamVoiceAgentWidget />
           <WhatsAppLiveChatWidget
             consultantPhone="918448796169"
             displayPhone={cms.contact.phone || "+91 84487 96169"}
