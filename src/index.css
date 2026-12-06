@@ -2713,3 +2713,15 @@ footer a:hover,footer button:hover{color:#c4a476!important}
 .cx-faq-number{font-size:9px;color:#a18456;letter-spacing:.1em}.cx-faq-item strong{font-size:14px;line-height:1.45;font-weight:650}.cx-faq-item>button>svg{color:#96794e;transition:transform .25s}.cx-faq-item.is-open>button>svg{transform:rotate(180deg)}
 .cx-faq-answer{padding:0 40px 22px 48px;color:#68716e;font-size:12px;line-height:1.85;max-width:690px}
 @media(max-width:760px){.cx-faq-inner{grid-template-columns:1fr;gap:35px}.cx-faq-intro h2{font-size:3.2rem}.cx-faq-item>button{grid-template-columns:25px 1fr 18px;gap:9px}.cx-faq-item strong{font-size:12px}.cx-faq-answer{padding-left:34px;padding-right:20px}}
+
+
+.cx-final-cta{position:relative;overflow:hidden;background:#121a1e;color:#f5f1e8;padding:clamp(76px,9vw,132px) clamp(22px,6vw,92px);isolation:isolate}
+.cx-final-cta-bg{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 50%,rgba(182,139,74,.2),transparent 38%),linear-gradient(115deg,#11191d,#1d282b)}
+.cx-final-cta-inner{max-width:1296px;margin:auto;position:relative;z-index:2}
+.cx-final-cta h2{font-family:var(--font-heading,Arial,sans-serif);font-size:clamp(3.2rem,7vw,7rem);font-weight:550;line-height:.95;letter-spacing:-.065em;margin:0;max-width:900px}
+.cx-final-cta-inner>p:not(.cx-eyebrow){max-width:520px;color:#aeb7b3;font-size:14px;line-height:1.8;margin:28px 0 32px}
+.cx-cta-index{display:flex;align-items:center;gap:12px;margin-top:70px;color:#899390;font-size:9px;font-weight:700;letter-spacing:.16em}
+.cx-cta-index i{width:3px;height:3px;background:#b68b4a;border-radius:50%}
+.cx-cta-mark{position:absolute;right:10%;top:50%;transform:translateY(-50%);width:250px;height:250px;border:1px solid rgba(194,160,108,.2);border-radius:50%;display:grid;place-items:center;color:rgba(194,160,108,.6)}
+.cx-cta-mark:before,.cx-cta-mark:after{content:"";position:absolute;border:1px solid rgba(194,160,108,.16);border-radius:50%;inset:20px}.cx-cta-mark:after{inset:42px}
+@media(max-width:760px){.cx-final-cta h2{font-size:clamp(3.2rem,13vw,5rem)}.cx-cta-mark{width:130px;height:130px;right:-35px;top:20%;opacity:.45}.cx-cta-mark svg{width:42px}.cx-cta-index{margin-top:48px;font-size:7px;flex-wrap:wrap}}
