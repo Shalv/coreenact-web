@@ -4,6 +4,8 @@ import { Hero } from "./components/Hero";
 import { LatestSpotlightsSection } from "./components/LatestSpotlightsSection";
 import { CoreCapabilitiesSection } from "./components/CoreCapabilitiesSection";
 import { EnterpriseProofSection } from "./components/EnterpriseProofSection";
+import { HomeFAQ } from "./components/HomeFAQ";
+import { HomeCTA } from "./components/HomeCTA";
 import { SolutionsGrid } from "./components/SolutionsGrid";
 import { CaseStudies } from "./components/CaseStudies";
 import { Footer } from "./components/Footer";
@@ -769,6 +771,9 @@ export default function App() {
               onOpenService={handleOpenService}
               onOpenContact={handleOpenContact}
             />
+
+            <HomeFAQ onOpenContact={handleOpenContact} />
+            <HomeCTA onOpenContact={handleOpenContact} />
           </>
         )}
 
