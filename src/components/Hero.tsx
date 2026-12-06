@@ -1,18 +1,7 @@
-import React, { useState } from "react";
-import {
-  ArrowRight,
-  Bot,
-  BookOpen,
-  FileCheck2,
-  Layers,
-  ShieldCheck,
-  Award,
-  ChevronRight,
-} from "lucide-react";
+import React from "react";
+import { ArrowRight, ArrowUpRight, Bot, BookOpen, FileCheck2, Layers, ShieldCheck, Award, ChevronRight, Workflow, BadgeCheck, Gauge, Compass } from "lucide-react";
 import type { PageType } from "../types";
-import heroErpManufacturingIsometricImg from "../assets/images/hero_erp_manufacturing_isometric_1795511174656.jpg";
 import { useSiteContent } from "../context/SiteContentContext";
-import { safeAssetUrl } from "../data/siteDefaults";
 
 interface HeroProps {
   onOpenCalculator?: () => void;
@@ -22,195 +11,92 @@ interface HeroProps {
   onOpenAddons?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({
-  onOpenContact,
-  onSelectPage,
-  onOpenService,
-  onOpenAddons,
-}) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenContact, onSelectPage, onOpenService, onOpenAddons }) => {
   const { cms } = useSiteContent();
   const hero = cms.hero;
-  const heroImgSrc = safeAssetUrl(hero.heroImageUrl, heroErpManufacturingIsometricImg);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const heroImgFailed = failedSrc === heroImgSrc;
-
-  const scrollToSolutions = () => {
-    document.getElementById("latest-spotlights")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
-
-  const quickTaskRoutes: Array<{
-    Icon: React.ComponentType<{ className?: string }>;
-    onClick: () => void;
-  }> = [
-    {
-      Icon: Layers,
-      onClick: () => (onOpenAddons ? onOpenAddons() : scrollToSolutions()),
-    },
-    {
-      Icon: BookOpen,
-      onClick: () =>
-        onOpenService
-          ? onOpenService("nav-migration")
-          : onOpenContact("NAV to Business Central Cloud Migration"),
-    },
-    {
-      Icon: Bot,
-      onClick: () =>
-        onSelectPage
-          ? onSelectPage("ai-agents")
-          : onOpenContact("Microsoft Copilot & Autonomous Agents"),
-    },
-    {
-      Icon: FileCheck2,
-      onClick: () =>
-        onOpenService
-          ? onOpenService("india-localization")
-          : onOpenContact("India GST & e-Invoicing Localization"),
-    },
-    {
-      Icon: ShieldCheck,
-      onClick: () =>
-        onOpenService
-          ? onOpenService("erp-audit")
-          : onOpenContact("ERP Audit & Health Check"),
-    },
-    {
-      Icon: Award,
-      onClick: () =>
-        onSelectPage
-          ? onSelectPage("case-studies")
-          : onOpenContact("Enterprise Case Studies"),
-    },
+  const scrollToSolutions = () => document.getElementById("latest-spotlights")?.scrollIntoView({ behavior: "smooth" });
+  const quickTaskRoutes = [
+    { Icon: Layers, onClick: () => onOpenAddons ? onOpenAddons() : scrollToSolutions() },
+    { Icon: BookOpen, onClick: () => onOpenService ? onOpenService("nav-migration") : onOpenContact("NAV to Business Central Cloud Migration") },
+    { Icon: Bot, onClick: () => onSelectPage ? onSelectPage("ai-agents") : onOpenContact("Microsoft Copilot & Autonomous Agents") },
+    { Icon: FileCheck2, onClick: () => onOpenService ? onOpenService("india-localization") : onOpenContact("India GST & e-Invoicing Localization") },
+    { Icon: ShieldCheck, onClick: () => onOpenService ? onOpenService("erp-audit") : onOpenContact("ERP Audit & Health Check") },
+    { Icon: Award, onClick: () => onSelectPage ? onSelectPage("case-studies") : onOpenContact("Enterprise Case Studies") },
+  ];
+  const quickTasks = (hero.quickTasks || []).map((qt, idx) => ({ ...qt, ...quickTaskRoutes[idx % quickTaskRoutes.length] }));
+  const steps = [
+    { n: "01", Icon: Compass, title: "Understand the operation", body: "We map business processes, constraints and the outcomes your teams need from the technology." },
+    { n: "02", Icon: Workflow, title: "Architect the right solution", body: "A clear delivery blueprint connects Business Central, data, integrations and automation." },
+    { n: "03", Icon: BadgeCheck, title: "Implement with control", body: "Structured delivery, governed migration and role-based validation keep execution predictable." },
+    { n: "04", Icon: Gauge, title: "Improve continuously", body: "Managed support, adoption and optimisation keep your digital core working as the business evolves." },
   ];
 
-  const quickTasks = hero.quickTasks.map((qt, idx) => {
-    const routeDef = quickTaskRoutes[idx % quickTaskRoutes.length];
-    return {
-      label: qt.label,
-      detail: qt.detail,
-      Icon: routeDef.Icon,
-      onClick: routeDef.onClick,
-    };
-  });
-
   return (
-    <section id="hero" className="relative pt-16 text-left">
-      {/* Clean Enterprise Split Hero Stage */}
-      <div className="relative overflow-hidden bg-[#03131c] text-white">
-        <div aria-hidden="true" className="px-hero-ambient pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto max-w-[1480px]">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-12">
-            {/* Left Proposition Column */}
-            <div className="relative z-10 flex flex-col justify-between px-4 py-14 sm:px-6 sm:py-16 lg:col-span-6 lg:px-8 lg:py-20">
-              <div className="space-y-6">
-                <p className="text-xs font-semibold tracking-wide text-[#a1b6bf] sm:text-[13px]">
-                  {hero.eyebrow}
-                </p>
-
-                <h1 className="font-heading text-[clamp(2.25rem,3.9vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white [text-wrap:balance]">
-                  {hero.headline}
-                </h1>
-
-                <p className="max-w-xl text-base leading-[1.65] text-[#d3dee1] sm:text-[17px]">
-                  {hero.subtitle}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenContact(
-                        hero.primaryCtaLabel ||
-                          "Microsoft Dynamics 365 Business Central Architecture Review"
-                      )
-                    }
-                    className="group inline-flex items-center gap-2.5 rounded-lg bg-[var(--color-accent)] px-6 py-3.5 text-sm font-bold text-[#03131c] transition-opacity duration-150 hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#03131c]"
-                  >
-                    <span>{hero.primaryCtaLabel}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={scrollToSolutions}
-                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#e1eaeb] underline-offset-4 transition-colors duration-150 hover:text-white hover:underline cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>{hero.secondaryCtaLabel}</span>
-                    <ChevronRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Clean Tabular Proof Strip */}
-              <div className="mt-12 grid grid-cols-3 gap-6 border-t border-white/15 pt-6">
-                {hero.stats.map((stat, idx) => (
-                  <div key={`${stat.label}-${idx}`}>
-                    <div className="font-heading tabular-nums text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                      {stat.value}
-                    </div>
-                    <div className="mt-1 text-xs text-[#a1b6bf]">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+    <section id="hero" className="cx-home-hero text-left">
+      <div className="cx-hero-stage">
+        <div className="cx-hero-image" aria-hidden="true" />
+        <div className="cx-hero-grain" aria-hidden="true" />
+        <div className="cx-hero-inner">
+          <div className="cx-hero-copy">
+            <p className="cx-eyebrow"><span /> {hero.eyebrow || "MICROSOFT BUSINESS APPLICATIONS · ENTERPRISE TRANSFORMATION"}</p>
+            <h1>{hero.headline || "Make your business systems work as one."}</h1>
+            <p className="cx-hero-lede">{hero.subtitle || "We help ambitious organisations modernise operations with Microsoft Dynamics 365, intelligent automation and dependable managed services."}</p>
+            <div className="cx-hero-actions">
+              <button type="button" className="cx-button-primary" onClick={() => onOpenContact(hero.primaryCtaLabel || "Microsoft Dynamics 365 Business Central Architecture Review")}>
+                {hero.primaryCtaLabel || "Talk to an ERP expert"} <ArrowUpRight size={17} />
+              </button>
+              <button type="button" className="cx-button-quiet" onClick={scrollToSolutions}>
+                {hero.secondaryCtaLabel || "Explore our capabilities"} <ArrowRight size={16} />
+              </button>
             </div>
-
-            {/* Right Enterprise Manufacturing & Cloud ERP 3D Visualization */}
-            <div className="relative flex items-center justify-center px-2 pb-10 sm:px-6 lg:col-span-6 lg:px-0 lg:py-8 lg:pr-4">
-              <div className="px-hero-merge-x relative aspect-video w-full max-w-[780px]">
-                {!heroImgFailed ? (
-                  <img
-                    key={heroImgSrc}
-                    src={heroImgSrc}
-                    alt={hero.headline}
-                    referrerPolicy="no-referrer"
-                    onError={() => setFailedSrc(heroImgSrc)}
-                    className="px-hero-merge-y h-full w-full object-contain object-center"
-                  />
-                ) : (
-                  <div className="h-full w-full bg-gradient-to-br from-[#093c56] via-[#062536] to-[#03131c]" />
-                )}
-              </div>
+            <div className="cx-hero-trust">
+              <span>BUILT AROUND YOUR BUSINESS</span><i />
+              <span>MICROSOFT TECHNOLOGY</span><i />
+              <span>ACCOUNTABLE DELIVERY</span>
+            </div>
+          </div>
+          <div className="cx-hero-visual">
+            <div className="cx-visual-frame">
+              <div className="cx-visual-kicker">THE CONNECTED ENTERPRISE</div>
+              <div className="cx-orbit cx-orbit-one" /><div className="cx-orbit cx-orbit-two" />
+              <div className="cx-core-node"><span>CORE</span><strong>ERP</strong><small>ONE DIGITAL CORE</small></div>
+              <div className="cx-node cx-node-one"><Layers size={18}/><span>Business Central</span></div>
+              <div className="cx-node cx-node-two"><Bot size={18}/><span>AI & Copilot</span></div>
+              <div className="cx-node cx-node-three"><Workflow size={18}/><span>Power Platform</span></div>
+              <div className="cx-node cx-node-four"><ShieldCheck size={18}/><span>Managed Services</span></div>
+              <div className="cx-visual-foot"><span>01 — INTEGRATE</span><span>02 — AUTOMATE</span><span>03 — SCALE</span></div>
             </div>
           </div>
         </div>
+        <div className="cx-hero-bottom">
+          {(hero.stats || []).slice(0, 3).map((stat, idx) => (
+            <div className="cx-stat" key={stat.label + idx}><strong>{stat.value}</strong><span>{stat.label}</span></div>
+          ))}
+          <div className="cx-stat cx-stat-note"><strong>One partner.</strong><span>From strategy to ongoing optimisation.</span></div>
+        </div>
       </div>
 
-      {/* Full-Width Clean Quick-Navigation Rail */}
-      <div
-        aria-label="Quick navigation tasks"
-        className="border-b border-slate-200/80 bg-[#f7fafb]"
-      >
-        <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 divide-y divide-slate-200/80 sm:grid-cols-3 sm:divide-x lg:grid-cols-6 lg:divide-y-0">
-            {quickTasks.map((task, idx) => {
-              const Icon = task.Icon;
-              return (
-                <button
-                  key={`${task.label}-${idx}`}
-                  type="button"
-                  onClick={task.onClick}
-                  className="group flex flex-col items-start justify-between gap-2.5 px-4 py-4 text-left transition-colors duration-150 hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-brand)]"
-                >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Icon className="h-4 w-4 shrink-0 text-[var(--color-brand)]/80 transition-colors duration-150 group-hover:text-[var(--color-brand)]" />
-                    <ChevronRight className="h-3.5 w-3.5 text-slate-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-brand)]" />
-                  </div>
-                  <div className="w-full min-w-0">
-                    <div className="truncate text-[13px] font-semibold text-slate-900 transition-colors duration-150 group-hover:text-[var(--color-brand)]">
-                      {task.label}
-                    </div>
-                    <div className="mt-0.5 truncate text-xs text-slate-500">
-                      {task.detail}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+      <div className="cx-quick-rail" aria-label="Explore Coreenact capabilities">
+        {quickTasks.map((task, idx) => {
+          const Icon = task.Icon;
+          return <button key={task.label + idx} type="button" onClick={task.onClick}>
+            <span className="cx-quick-icon"><Icon size={18}/></span>
+            <span className="cx-quick-copy"><strong>{task.label}</strong><small>{task.detail}</small></span>
+            <ArrowUpRight size={16} className="cx-quick-arrow"/>
+          </button>;
+        })}
+      </div>
+
+      <div className="cx-process-section">
+        <div className="cx-process-heading">
+          <div><p className="cx-eyebrow cx-eyebrow-dark"><span /> HOW WE DELIVER</p><h2>From business challenge<br/>to measurable change.</h2></div>
+          <p>Technology transformation should feel deliberate, connected and accountable. Our delivery model brings the right expertise together at every step.</p>
+        </div>
+        <div className="cx-process-grid">
+          {steps.map(({ n, Icon, title, body }) => <article className="cx-process-card" key={n}>
+            <div className="cx-process-top"><span>{n}</span><Icon size={20}/></div>
+            <h3>{title}</h3><p>{body}</p><div className="cx-process-line"><span/></div>
+          </article>)}
         </div>
       </div>
     </section>
