@@ -457,10 +457,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </button>
               <span>·</span>
               <button
-                onClick={() => handleLink("contact")}
+                onClick={() => handleLink("terms-and-conditions")}
                 className="hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
               >
-                Terms of Service
+                Terms &amp; Conditions
               </button>
               <span>·</span>
               <button

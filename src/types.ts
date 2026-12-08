@@ -50,6 +50,7 @@ export type PageType =
   | 'resources'
   | 'contact'
   | 'privacy-policy'
+  | 'terms-and-conditions'
   | 'admin';
 
 export interface ServiceItem {

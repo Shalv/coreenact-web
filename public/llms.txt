@@ -19,6 +19,7 @@ The site is a single-page application; every page below has its own stable URL a
 - [About](https://www.coreenact.com/about): Five-phase delivery framework, Microsoft partner competencies, leadership and the industry vertical case studies delivered through it
 - [Contact](https://www.coreenact.com/contact): Offices in Haryana, India and Mississauga, Canada, direct line and the project enquiry form
 - [Privacy Policy](https://www.coreenact.com/privacy-policy): What the website collects (enquiry forms, live chat, browser local storage), who processes it and how to exercise privacy rights
+- [Terms and Conditions](https://www.coreenact.com/terms-and-conditions): Terms governing access to the website, informational resources, acceptable use, intellectual property, and how commercial engagements are contracted
 
 ## Service practices
 

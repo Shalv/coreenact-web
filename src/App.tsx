@@ -98,6 +98,11 @@ const PrivacyPolicyPage = lazy(() =>
     default: m.PrivacyPolicyPage,
   }))
 );
+const TermsAndConditionsPage = lazy(() =>
+  import("./components/TermsAndConditionsPage").then((m) => ({
+    default: m.TermsAndConditionsPage,
+  }))
+);
 const AiAgentsPage = lazy(() =>
   import("./components/AiAgentsPage").then((m) => ({ default: m.AiAgentsPage }))
 );
@@ -411,6 +416,10 @@ export default function App() {
         return "Learn";
       case "contact":
         return "Contact";
+      case "privacy-policy":
+        return "Privacy Policy";
+      case "terms-and-conditions":
+        return "Terms & Conditions";
       case "admin":
         return "CMS Admin";
       default:
@@ -876,6 +885,13 @@ export default function App() {
 
         {currentPage === "privacy-policy" && (
           <PrivacyPolicyPage onOpenContact={() => handleOpenContact()} />
+        )}
+
+        {currentPage === "terms-and-conditions" && (
+          <TermsAndConditionsPage
+            onOpenContact={() => handleOpenContact()}
+            onNavigatePrivacy={() => handleSelectPage("privacy-policy")}
+          />
         )}
 
         {currentPage === "contact" && (

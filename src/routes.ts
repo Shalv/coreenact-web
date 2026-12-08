@@ -24,6 +24,7 @@ export const PAGE_PATHS: Record<PageType, string> = {
   // Legal text is reachable from the footer bar, not the main navigation, so it
   // is a real page with a real URL rather than a modal bolted onto Contact.
   "privacy-policy": "/privacy-policy",
+  "terms-and-conditions": "/terms-and-conditions",
   admin: "/admin",
 };
 
@@ -66,6 +67,7 @@ export const PAGE_TITLES: Record<PageType, string> = {
   resources: "Learn & Release Waves | Coreenact",
   contact: "Contact | Coreenact",
   "privacy-policy": "Privacy Policy | Coreenact",
+  "terms-and-conditions": "Terms & Conditions | Coreenact",
   admin: "CMS Admin Studio | Coreenact",
 };
 
@@ -89,6 +91,7 @@ export const PAGE_DESCRIPTIONS: Record<PageType, string> = {
   resources: "Microsoft Dynamics 365 Business Central learning hub: semi-annual Release Wave briefings, official learn guides, India GST e-Invoicing documentation, AL developer references, and licensing matrices.",
   contact: "Connect with a certified Microsoft Dynamics 365 Business Central architect in Haryana, India or Mississauga, Canada for project scoping, migration audits, or managed support.",
   "privacy-policy": "How Coreenact handles personal data on this website: enquiry forms, live chat, browser local storage, lawful basis, retention periods, sub-processors, and privacy rights.",
+  "terms-and-conditions": "Terms and conditions governing use of the Coreenact website, informational resources, enquiry channels, intellectual property, and commercial engagement contracting.",
   admin: "Authorized Coreenact CMS backend for updating website branding, copy, visuals, and publishing live updates.",
 };
 
