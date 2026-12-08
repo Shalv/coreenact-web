@@ -51,6 +51,7 @@ export type PageType =
   | 'contact'
   | 'privacy-policy'
   | 'terms-and-conditions'
+  | 'data-deletion'
   | 'admin';
 
 export interface ServiceItem {

@@ -464,6 +464,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </button>
               <span>·</span>
               <button
+                onClick={() => handleLink("data-deletion")}
+                className="hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+              >
+                Data Deletion
+              </button>
+              <span>·</span>
+              <button
                 onClick={() => handleLink("contact")}
                 className="hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
               >

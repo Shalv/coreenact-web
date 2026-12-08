@@ -25,6 +25,7 @@ export const PAGE_PATHS: Record<PageType, string> = {
   // is a real page with a real URL rather than a modal bolted onto Contact.
   "privacy-policy": "/privacy-policy",
   "terms-and-conditions": "/terms-and-conditions",
+  "data-deletion": "/data-deletion",
   admin: "/admin",
 };
 
@@ -68,6 +69,7 @@ export const PAGE_TITLES: Record<PageType, string> = {
   contact: "Contact | Coreenact",
   "privacy-policy": "Privacy Policy | Coreenact",
   "terms-and-conditions": "Terms & Conditions | Coreenact",
+  "data-deletion": "User Data Deletion Instructions | Coreenact",
   admin: "CMS Admin Studio | Coreenact",
 };
 
@@ -92,6 +94,7 @@ export const PAGE_DESCRIPTIONS: Record<PageType, string> = {
   contact: "Connect with a certified Microsoft Dynamics 365 Business Central architect in Haryana, India or Mississauga, Canada for project scoping, migration audits, or managed support.",
   "privacy-policy": "How Coreenact handles personal data on this website: enquiry forms, live chat, browser local storage, lawful basis, retention periods, sub-processors, and privacy rights.",
   "terms-and-conditions": "Terms and conditions governing use of the Coreenact website, informational resources, enquiry channels, intellectual property, and commercial engagement contracting.",
+  "data-deletion": "How to request deletion of your personal data or WhatsApp-connected information from Coreenact, what happens after your request, and applicable retention rules.",
   admin: "Authorized Coreenact CMS backend for updating website branding, copy, visuals, and publishing live updates.",
 };
 
